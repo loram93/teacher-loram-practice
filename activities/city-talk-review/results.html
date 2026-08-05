@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Final score and category feedback for the City Talk Review.">
+  <title>Results — City Talk Review | Teacher Loram</title>
+  <link rel="icon" href="../../assets/img/teacher-loram-logo.png">
+  <link rel="stylesheet" href="assets/activity.css">
+</head>
+<body data-page="results">
+
+  <header class="activity-header">
+    <div class="container header-inner">
+      <a class="logo" href="../../" aria-label="Teacher Loram home">
+        <img src="../../assets/img/teacher-loram-logo.png" alt="Teacher Loram">
+      </a>
+      <nav class="header-links" aria-label="Activity navigation">
+        <a class="header-link" href="../../practice-hub/">← Practice Hub</a>
+        <a class="header-link" href="../../">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="course-bar">
+    <div class="container course-bar-inner">
+      <span class="step-counter" id="step-counter">Step 1 of 6</span>
+      <div class="progress-track" aria-label="Activity progress">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <span class="saved-status" id="saved-status">Progress saved locally</span>
+    </div>
+  </div>
+
+  <main class="page-main">
+    <section class="container">
+      <div class="result-card">
+        <span class="eyebrow">Review complete</span>
+        <div class="result-circle" id="total-score">0/20</div>
+        <h1 id="result-title">Your result</h1>
+        <p id="result-text"></p>
+
+        <div class="breakdown">
+          <div>
+            <strong id="grammar-score">0/5</strong>
+            <span>Grammar foundations</span>
+          </div>
+          <div>
+            <strong id="structure-score">0/5</strong>
+            <span>Sentence structure</span>
+          </div>
+          <div>
+            <strong id="comparisons-score">0/5</strong>
+            <span>Comparisons and quantity</span>
+          </div>
+          <div>
+            <strong id="natural-score">0/5</strong>
+            <span>Natural English</span>
+          </div>
+        </div>
+
+        <div class="priority-panel">
+          <h3>First review priority</h3>
+          <p id="priority-text"></p>
+        </div>
+
+        <div class="challenge">
+          <h3>Optional speaking challenge</h3>
+          <p>
+            Give a 60-second recommendation comparing two cities. Include:
+            <strong>both cities</strong>, one comparative, one superlative,
+            <strong>there is / there are</strong>, and the pattern
+            <strong>I would recommend… because…</strong>
+          </p>
+        </div>
+
+        <div class="review-links">
+          <a class="button secondary" href="grammar.html">Review grammar</a>
+          <a class="button secondary" href="structure.html">Review structure</a>
+          <a class="button secondary" href="comparisons.html">Review comparisons</a>
+          <a class="button secondary" href="natural-english.html">Review language</a>
+        </div>
+
+        <div class="page-actions" style="justify-content:center;">
+          <div class="action-group">
+            <button class="button pink" type="button" data-restart>
+              Restart activity
+            </button>
+            <a class="button green" href="../../practice-hub/">
+              Return to Practice Hub
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Teacher Loram · City Talk Review · 20-question personalized practice
+    </div>
+  </footer>
+  <script src="assets/activity.js"></script>
+</body>
+</html>
