@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Match useful vocabulary from a video about minimalism with its meaning.">
+  <title>Vocabulary Matching — Minimalism | Teacher Loram</title>
+  <link rel="icon" href="../../assets/img/teacher-loram-logo.png">
+  <link rel="stylesheet" href="assets/activity.css">
+</head>
+<body data-page="vocabulary">
+
+  <header class="activity-header">
+    <div class="container header-inner">
+      <a class="activity-logo" href="../../" aria-label="Teacher Loram home">
+        <img src="../../assets/img/teacher-loram-logo.png" alt="Teacher Loram">
+      </a>
+      <nav class="header-links" aria-label="Activity navigation">
+        <a class="header-link" href="../../practice-hub/">← Practice Hub</a>
+        <a class="header-link" href="../../">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="course-bar">
+    <div class="container course-bar-inner">
+      <span class="step-counter" id="step-counter">Step 4 of 6</span>
+      <div class="progress-track" aria-label="Activity progress">
+        <div class="progress-bar" id="course-progress"></div>
+      </div>
+      <span class="saved-status" id="saved-status">Progress saved locally</span>
+    </div>
+  </div>
+
+  <main class="page-main">
+    <section class="container">
+      <div class="page-hero single">
+        <div>
+          <span class="eyebrow">Language from the video</span>
+          <h1>Vocabulary Matching</h1>
+          <p class="lead">
+            Match each word or expression with the meaning it has in the video.
+            Every definition should be used once.
+          </p>
+        </div>
+      </div>
+
+      <section class="page-card">
+        <h2>Choose the correct definition.</h2>
+
+        <div class="vocab-table">
+          <div class="vocab-row" data-name="essentials" data-answer="necessary">
+            <span class="vocab-term">essentials</span>
+            <select aria-label="Meaning of essentials"></select>
+          </div>
+          <div class="vocab-row" data-name="ongoing" data-answer="continues">
+            <span class="vocab-term">an ongoing process</span>
+            <select aria-label="Meaning of an ongoing process"></select>
+          </div>
+          <div class="vocab-row" data-name="cluttered" data-answer="crowded">
+            <span class="vocab-term">cluttered</span>
+            <select aria-label="Meaning of cluttered"></select>
+          </div>
+          <div class="vocab-row" data-name="downsize" data-answer="reduce">
+            <span class="vocab-term">downsize</span>
+            <select aria-label="Meaning of downsize"></select>
+          </div>
+          <div class="vocab-row" data-name="add-value" data-answer="benefit">
+            <span class="vocab-term">add value</span>
+            <select aria-label="Meaning of add value"></select>
+          </div>
+          <div class="vocab-row" data-name="cut-back" data-answer="spendLess">
+            <span class="vocab-term">cut back on</span>
+            <select aria-label="Meaning of cut back on"></select>
+          </div>
+          <div class="vocab-row" data-name="disposable-income" data-answer="availableMoney">
+            <span class="vocab-term">disposable income</span>
+            <select aria-label="Meaning of disposable income"></select>
+          </div>
+          <div class="vocab-row" data-name="fresh-start" data-answer="restart">
+            <span class="vocab-term">a fresh start</span>
+            <select aria-label="Meaning of a fresh start"></select>
+          </div>
+        </div>
+
+        <div class="score-summary" id="score-summary"></div>
+        <div class="section-message" id="section-message" aria-live="polite"></div>
+
+        <div class="page-actions">
+          <a class="button secondary" href="details.html">← Details</a>
+          <div class="action-group">
+            <button class="button teal" type="button" id="check-vocabulary">
+              Check vocabulary
+            </button>
+            <a class="button coral disabled" id="next-page" href="shadowing.html">
+              Next: shadowing →
+            </a>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Teacher Loram · Minimalism Listening Path · Video hosted by YouTube
+    </div>
+  </footer>
+  <script src="assets/activity.js"></script>
+</body>
+</html>
