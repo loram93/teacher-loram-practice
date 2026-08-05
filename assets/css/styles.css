@@ -1204,3 +1204,8 @@ h3 {
   .portfolio-native-item:first-child { grid-row: auto; min-height: 250px; }
   .about-photo .photo-note { position: static; max-width: none; margin-top: .75rem; }
 }
+
+
+.activity-card.listening-card {
+  border-top: 7px solid var(--orange);
+}

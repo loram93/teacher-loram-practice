@@ -1,0 +1,2283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Step-by-step B1+/B2 listening activity based on a Friends clip: gist, interpretation, vocabulary and shadowing.">
+  <title>Maid of Honor Auditions — Listening Lab | Teacher Loram</title>
+  <link rel="icon" href="../../assets/img/teacher-loram-logo.png">
+
+  <style>
+    :root {
+      --navy: #0a0655;
+      --navy-2: #252a49;
+      --green: #7cf29d;
+      --green-strong: #00cc66;
+      --pink: #eb0561;
+      --pink-soft: #ff92bb;
+      --orange: #ff7a32;
+      --yellow: #ffd983;
+      --purple: #7676e5;
+      --cream: #f8f4eb;
+      --paper: #fffdf8;
+      --ink: #2b2d42;
+      --muted: #676b7d;
+      --border: rgba(10, 6, 85, 0.14);
+      --success: #08793f;
+      --success-bg: #edfff4;
+      --danger: #a3154f;
+      --danger-bg: #fff1f6;
+      --shadow: 0 20px 55px rgba(10, 6, 85, 0.12);
+      --content: 1220px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 4% 1%, rgba(124, 242, 157, 0.22), transparent 24rem),
+        radial-gradient(circle at 96% 1%, rgba(255, 146, 187, 0.22), transparent 25rem),
+        var(--cream);
+    }
+
+    button,
+    select {
+      font: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: min(var(--content), calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .activity-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--border);
+      background: rgba(248, 244, 235, 0.93);
+      backdrop-filter: blur(16px);
+    }
+
+    .activity-nav-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand img {
+      display: block;
+      width: 175px;
+      max-height: 58px;
+      object-fit: contain;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      padding: 0 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: white;
+      color: var(--navy);
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .activity-header {
+      padding: clamp(2.3rem, 5vw, 4.5rem) 0 1.4rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      margin-bottom: 0.9rem;
+      padding: 0.55rem 0.8rem;
+      border-radius: 999px;
+      background: white;
+      color: var(--navy);
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 22px rgba(10, 6, 85, 0.08);
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: var(--navy);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 14ch;
+      font-size: clamp(2.7rem, 6.5vw, 5.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.055em;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.9rem, 4vw, 3.1rem);
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      line-height: 1.3;
+    }
+
+    .activity-header p {
+      max-width: 760px;
+      margin: 1.1rem 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.2rem;
+    }
+
+    .skill-tags span {
+      padding: 0.42rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: white;
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 850;
+    }
+
+    .step-shell {
+      display: grid;
+      grid-template-columns: minmax(350px, 0.84fr) minmax(0, 1.16fr);
+      gap: clamp(1.2rem, 3vw, 2rem);
+      align-items: start;
+      padding-bottom: 4rem;
+    }
+
+    .media-column {
+      position: sticky;
+      top: 92px;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .video-card {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: #11131a;
+      box-shadow: var(--shadow);
+    }
+
+    .video-shell {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #11131a;
+    }
+
+    #video-player,
+    #video-player iframe {
+      width: 100%;
+      height: 100%;
+    }
+
+    .video-fallback {
+      display: none;
+      position: absolute;
+      inset: 0;
+      place-items: center;
+      padding: 2rem;
+      background: #11131a;
+      color: white;
+      text-align: center;
+    }
+
+    .video-fallback.show {
+      display: grid;
+    }
+
+    .video-fallback a {
+      display: inline-flex;
+      min-height: 44px;
+      margin-top: 1rem;
+      align-items: center;
+      padding: 0 0.9rem;
+      border-radius: 11px;
+      background: var(--pink);
+      color: white;
+      font-weight: 850;
+      text-decoration: none;
+    }
+
+    .video-caption {
+      padding: 0.9rem 1rem;
+      background: white;
+    }
+
+    .video-caption p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.48;
+    }
+
+    .video-caption a {
+      display: inline-block;
+      margin-top: 0.45rem;
+      color: var(--navy);
+      font-size: 0.82rem;
+      font-weight: 850;
+    }
+
+    .journey-card {
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: white;
+      box-shadow: 0 12px 30px rgba(10, 6, 85, 0.06);
+    }
+
+    .journey-card h3 {
+      margin-bottom: 0.85rem;
+    }
+
+    .journey-list {
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .journey-item {
+      display: grid;
+      grid-template-columns: 2rem 1fr auto;
+      gap: 0.7rem;
+      align-items: center;
+      padding: 0.65rem;
+      border-radius: 13px;
+      color: var(--muted);
+    }
+
+    .journey-item.active {
+      background: #f3f0fb;
+      color: var(--navy);
+      font-weight: 850;
+    }
+
+    .journey-item.complete {
+      color: var(--success);
+    }
+
+    .journey-number {
+      display: grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: #ece9f3;
+      color: var(--navy);
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
+    .journey-item.active .journey-number {
+      background: var(--navy);
+      color: white;
+    }
+
+    .journey-item.complete .journey-number {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .journey-status {
+      font-size: 0.78rem;
+      font-weight: 850;
+    }
+
+    .step-column {
+      min-width: 0;
+    }
+
+    .step-progress {
+      margin-bottom: 1rem;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      background: rgba(255, 253, 248, 0.94);
+      box-shadow: 0 12px 30px rgba(10, 6, 85, 0.07);
+    }
+
+    .progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.7rem;
+      color: var(--navy);
+      font-weight: 900;
+    }
+
+    .progress-track {
+      height: 11px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #ece9f3;
+    }
+
+    .progress-bar {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--green-strong), var(--orange), var(--pink));
+      transition: width 0.25s ease;
+    }
+
+    .step-page {
+      display: none;
+      min-height: 620px;
+      padding: clamp(1.35rem, 3vw, 2.2rem);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      background: white;
+      box-shadow: var(--shadow);
+      animation: enterPage 0.22s ease;
+    }
+
+    .step-page.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    @keyframes enterPage {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .step-kicker {
+      margin: 0 0 0.55rem;
+      color: var(--pink);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .step-intro {
+      margin: 0.9rem 0 1.3rem;
+      color: var(--muted);
+      line-height: 1.68;
+    }
+
+    .intro-panel {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .intro-card {
+      padding: 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: #faf9fd;
+    }
+
+    .intro-card p,
+    .intro-card ol {
+      margin: 0.65rem 0 0;
+      color: var(--muted);
+      line-height: 1.62;
+    }
+
+    .intro-card ol {
+      padding-left: 1.25rem;
+    }
+
+    .question-list {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .question {
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: #fff;
+    }
+
+    .question-number {
+      display: inline-grid;
+      place-items: center;
+      width: 1.9rem;
+      height: 1.9rem;
+      margin-right: 0.5rem;
+      border-radius: 50%;
+      background: var(--navy);
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 900;
+      vertical-align: middle;
+    }
+
+    .question-title {
+      display: inline;
+      color: var(--navy);
+      font-weight: 850;
+      line-height: 1.5;
+    }
+
+    .options {
+      display: grid;
+      gap: 0.55rem;
+      margin-top: 0.85rem;
+    }
+
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.78rem 0.85rem;
+      border: 2px solid var(--border);
+      border-radius: 13px;
+      background: white;
+      cursor: pointer;
+      line-height: 1.46;
+    }
+
+    .option:hover {
+      border-color: var(--purple);
+    }
+
+    .option input {
+      margin-top: 0.22rem;
+      accent-color: var(--navy);
+    }
+
+    .option.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #125532;
+    }
+
+    .option.incorrect {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: #78113e;
+    }
+
+    .explanation {
+      display: none;
+      margin-top: 0.75rem;
+      padding: 0.8rem 0.9rem;
+      border-radius: 12px;
+      background: #f4f1fa;
+      color: var(--muted);
+      line-height: 1.53;
+    }
+
+    .explanation.show {
+      display: block;
+    }
+
+    .vocab-table {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .vocab-row {
+      display: grid;
+      grid-template-columns: minmax(150px, 0.48fr) minmax(240px, 1.52fr);
+      gap: 0.85rem;
+      align-items: center;
+      padding: 0.8rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: white;
+    }
+
+    .vocab-term {
+      color: var(--navy);
+      font-weight: 900;
+    }
+
+    .vocab-row select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 2.5rem 0 0.8rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      color: var(--ink);
+      background: white;
+    }
+
+    .vocab-row.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .vocab-row.incorrect {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .clip-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: #faf9fd;
+    }
+
+    .clip-toolbar label {
+      color: var(--navy);
+      font-weight: 850;
+    }
+
+    .clip-toolbar select {
+      min-height: 42px;
+      padding: 0 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: white;
+    }
+
+    .shadow-list {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .shadow-card {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 0.85rem;
+      align-items: center;
+      padding: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: #fff;
+    }
+
+    .clip-button {
+      min-width: 98px;
+      min-height: 42px;
+      border: 0;
+      border-radius: 11px;
+      background: var(--orange);
+      color: white;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .shadow-line {
+      color: var(--navy);
+      font-size: 1rem;
+      font-weight: 850;
+      line-height: 1.42;
+    }
+
+    .shadow-focus {
+      display: block;
+      margin-top: 0.3rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.44;
+    }
+
+    .shadow-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      color: var(--navy);
+      font-size: 0.82rem;
+      font-weight: 850;
+    }
+
+    .shadow-check input {
+      width: 1.1rem;
+      height: 1.1rem;
+      accent-color: var(--green-strong);
+    }
+
+    .recorder {
+      margin-top: 1rem;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #faf9fd;
+    }
+
+    .recorder p {
+      margin: 0.5rem 0 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .recorder-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-top: 0.9rem;
+    }
+
+    .record-status {
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    #recording-playback {
+      display: none;
+      width: min(100%, 470px);
+      margin-top: 0.9rem;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 1.1rem;
+      border: 0;
+      border-radius: 12px;
+      background: var(--navy);
+      color: white;
+      font-weight: 850;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 10px 22px rgba(10, 6, 85, 0.15);
+    }
+
+    .button.pink {
+      background: var(--pink);
+    }
+
+    .button.secondary {
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--navy);
+      box-shadow: none;
+    }
+
+    .button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .step-message {
+      min-height: 1.4rem;
+      margin: 0.75rem 0 0;
+      color: var(--danger);
+      font-weight: 750;
+    }
+
+    .step-navigation {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      margin-top: auto;
+      padding-top: 1.3rem;
+    }
+
+    .step-navigation .right-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.65rem;
+    }
+
+    .result-hero {
+      display: grid;
+      place-items: center;
+      width: 165px;
+      height: 165px;
+      margin: 1.2rem auto;
+      border: 12px solid rgba(10, 6, 85, 0.12);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 30%, white, rgba(255, 255, 255, 0.75)),
+        linear-gradient(135deg, rgba(124, 242, 157, 0.45), rgba(255, 146, 187, 0.38));
+      color: var(--navy);
+      font-size: 2.15rem;
+      font-weight: 950;
+    }
+
+    .result-copy {
+      text-align: center;
+    }
+
+    .result-copy p {
+      max-width: 650px;
+      margin: 0.8rem auto 0;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .breakdown {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 1.2rem;
+    }
+
+    .breakdown div {
+      padding: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #faf9fd;
+      text-align: center;
+    }
+
+    .breakdown strong {
+      display: block;
+      color: var(--navy);
+      font-size: 1.2rem;
+    }
+
+    .breakdown span {
+      display: block;
+      margin-top: 0.25rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .footer {
+      padding: 2rem 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      .step-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .media-column {
+        position: static;
+      }
+
+      .journey-card {
+        display: none;
+      }
+
+      .step-page {
+        min-height: 0;
+      }
+    }
+
+    @media (max-width: 690px) {
+      .activity-nav-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        padding-block: 0.8rem;
+      }
+
+      .brand img {
+        width: 145px;
+      }
+
+      .vocab-row,
+      .shadow-card {
+        grid-template-columns: 1fr;
+      }
+
+      .clip-button {
+        width: 100%;
+      }
+
+      .breakdown {
+        grid-template-columns: 1fr;
+      }
+
+      .step-navigation {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .step-navigation .button,
+      .step-navigation .right-actions,
+      .step-navigation .right-actions .button {
+        width: 100%;
+      }
+    }
+  
+
+    /* Drag-and-drop vocabulary matching */
+    .drag-match {
+      display: grid;
+      grid-template-columns: minmax(250px, 0.82fr) minmax(0, 1.18fr);
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .definition-bank-wrap {
+      position: sticky;
+      top: 92px;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: #faf9fd;
+    }
+
+    .definition-bank-wrap h3 {
+      margin-bottom: 0.35rem;
+    }
+
+    .drag-help {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .definition-bank {
+      display: grid;
+      gap: 0.65rem;
+      margin-top: 0.9rem;
+      min-height: 80px;
+      padding: 0.35rem;
+      border-radius: 14px;
+    }
+
+    .definition-card {
+      width: 100%;
+      padding: 0.78rem 0.85rem;
+      border: 2px solid var(--border);
+      border-radius: 13px;
+      background: white;
+      color: var(--navy);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 780;
+      line-height: 1.45;
+      text-align: left;
+      cursor: grab;
+      box-shadow: 0 7px 16px rgba(10, 6, 85, 0.07);
+      transition:
+        transform 0.12s ease,
+        border-color 0.12s ease,
+        box-shadow 0.12s ease,
+        opacity 0.12s ease;
+      touch-action: manipulation;
+    }
+
+    .definition-card:hover {
+      transform: translateY(-1px);
+      border-color: var(--purple);
+      box-shadow: 0 10px 22px rgba(10, 6, 85, 0.11);
+    }
+
+    .definition-card:active {
+      cursor: grabbing;
+    }
+
+    .definition-card.dragging {
+      opacity: 0.45;
+    }
+
+    .definition-card.selected-card {
+      border-color: var(--orange);
+      background: #fff7ee;
+      box-shadow: 0 0 0 4px rgba(255, 122, 50, 0.13);
+    }
+
+    .match-grid {
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: minmax(135px, 0.42fr) minmax(0, 1.58fr);
+      gap: 0.8rem;
+      align-items: stretch;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: white;
+    }
+
+    .match-row .vocab-term {
+      display: flex;
+      align-items: center;
+      color: var(--navy);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .drop-zone {
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      padding: 0.45rem;
+      border: 2px dashed #c8c2d8;
+      border-radius: 12px;
+      background: #faf9fd;
+      transition:
+        border-color 0.12s ease,
+        background 0.12s ease,
+        transform 0.12s ease;
+      cursor: pointer;
+    }
+
+    .drop-zone.drag-over,
+    .drop-zone.tap-target {
+      border-color: var(--orange);
+      background: #fff7ee;
+      transform: scale(1.01);
+    }
+
+    .drop-placeholder {
+      width: 100%;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    .drop-zone .definition-card {
+      margin: 0;
+      cursor: grab;
+      box-shadow: none;
+    }
+
+    .match-row.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .match-row.incorrect {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .match-feedback {
+      grid-column: 1 / -1;
+      margin-top: 0.2rem;
+      color: var(--danger);
+      font-size: 0.84rem;
+      font-weight: 750;
+    }
+
+    .drag-match.locked .definition-card,
+    .drag-match.locked .drop-zone {
+      cursor: default;
+    }
+
+    @media (max-width: 840px) {
+      .drag-match {
+        grid-template-columns: 1fr;
+      }
+
+      .definition-bank-wrap {
+        position: static;
+      }
+
+      .definition-bank {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 590px) {
+      .definition-bank {
+        grid-template-columns: 1fr;
+      }
+
+      .match-row {
+        grid-template-columns: 1fr;
+      }
+
+      .match-row .vocab-term {
+        justify-content: center;
+        text-align: center;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+  <header class="activity-nav">
+    <div class="container activity-nav-inner">
+      <a class="brand" href="../../" aria-label="Teacher Loram home">
+        <img src="../../assets/img/teacher-loram-logo.png" alt="Teacher Loram">
+      </a>
+
+      <nav class="nav-actions" aria-label="Activity navigation">
+        <a class="nav-link" href="../../practice-hub/">← Practice Hub</a>
+        <a class="nav-link" href="../../">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container activity-header">
+      <span class="eyebrow">B1+/B2 Listening Lab</span>
+      <h1>Maid of Honor Auditions</h1>
+
+      <p>
+        Rachel and Phoebe compete to become Monica’s maid of honor. Move through
+        the activity one step at a time and receive feedback before continuing.
+      </p>
+
+      <div class="skill-tags">
+        <span>Listening for gist</span>
+        <span>Interpretation</span>
+        <span>Vocabulary</span>
+        <span>Shadowing</span>
+      </div>
+    </section>
+
+    <section class="container step-shell">
+      <aside class="media-column">
+        <div class="video-card">
+          <div class="video-shell">
+            <div id="video-player" aria-label="Embedded YouTube video player"></div>
+
+            <div class="video-fallback" id="video-fallback">
+              <div>
+                <strong>The embedded player is unavailable.</strong>
+                <p>Open the clip on YouTube and return to the activity.</p>
+                <a href="https://www.youtube.com/watch?v=_sZ14xpERV4"
+                  target="_blank" rel="noopener noreferrer">Open video</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-caption">
+            <p>
+              Friends clip hosted by YouTube. You can replay the video while moving
+              through the activity. The source captions may be slightly delayed, so
+              turn them off if they interfere with your listening.
+            </p>
+            <a href="https://www.youtube.com/watch?v=_sZ14xpERV4"
+              target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
+          </div>
+        </div>
+
+        <div class="journey-card">
+          <h3>Your listening journey</h3>
+
+          <div class="journey-list">
+            <div class="journey-item active" data-journey="0">
+              <span class="journey-number">1</span>
+              <span>Introduction</span>
+              <span class="journey-status">Now</span>
+            </div>
+            <div class="journey-item" data-journey="1">
+              <span class="journey-number">2</span>
+              <span>Listening for Gist</span>
+              <span class="journey-status">Locked</span>
+            </div>
+            <div class="journey-item" data-journey="2">
+              <span class="journey-number">3</span>
+              <span>Detailed Information</span>
+              <span class="journey-status">Locked</span>
+            </div>
+            <div class="journey-item" data-journey="3">
+              <span class="journey-number">4</span>
+              <span>Vocabulary</span>
+              <span class="journey-status">Locked</span>
+            </div>
+            <div class="journey-item" data-journey="4">
+              <span class="journey-number">5</span>
+              <span>Shadowing Studio</span>
+              <span class="journey-status">Locked</span>
+            </div>
+            <div class="journey-item" data-journey="5">
+              <span class="journey-number">6</span>
+              <span>Your Result</span>
+              <span class="journey-status">Locked</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <div class="step-column">
+        <div class="step-progress">
+          <div class="progress-top">
+            <span id="step-label">Step 1 of 6</span>
+            <span id="score-label">Score: 0/16</span>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+        </div>
+
+        <section class="step-page active" data-step="0">
+          <p class="step-kicker">Step 1 · Before you listen</p>
+          <h2>Get ready for the competition.</h2>
+
+          <p class="step-intro">
+            In this scene, Rachel and Phoebe complete a series of fictional wedding
+            challenges. The judges score their responses and decide who is better
+            prepared to become Monica’s maid of honor.
+          </p>
+
+          <div class="intro-panel">
+            <article class="intro-card">
+              <h3>Watch the video once without pausing.</h3>
+              <p>
+                Focus on the overall situation, the characters’ strategies and how
+                the competition changes.
+              </p>
+            </article>
+
+            <article class="intro-card">
+              <h3>Do not try to understand every word.</h3>
+              <p>
+                You will watch again for details. During the first viewing, notice
+                who seems confident, who surprises the judges and what creates the humour.
+              </p>
+            </article>
+
+            <article class="intro-card">
+              <h3>Activity sequence</h3>
+              <ol>
+                <li>Listening for the gist</li>
+                <li>Listening for detailed information</li>
+                <li>Vocabulary matching</li>
+                <li>Shadowing and pronunciation</li>
+              </ol>
+            </article>
+          </div>
+
+          <div class="step-navigation">
+            <span></span>
+            <div class="right-actions">
+              <button class="button pink" type="button" data-next>
+                Start the activity →
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="step-page" data-step="1">
+          <p class="step-kicker">Step 2 · First viewing</p>
+          <h2>Listening for the Gist</h2>
+
+          <p class="step-intro">
+            Choose the best answer for each question. Complete all three questions
+            and check your answers before moving forward.
+          </p>
+
+          <div class="question-list" data-section="gist">
+            <article class="question" data-answer="b"
+              data-explanation="The entire scene is structured as an audition: Rachel and Phoebe are tested through hypothetical maid-of-honor situations and speeches.">
+              <span class="question-number">1</span>
+              <p class="question-title">What is the main situation in the clip?</p>
+
+              <div class="options">
+                <label class="option"><input type="radio" name="gist-1" value="a">
+                  They are organizing the complete wedding schedule.</label>
+                <label class="option"><input type="radio" name="gist-1" value="b">
+                  Rachel and Phoebe are competing to become Monica’s maid of honor.</label>
+                <label class="option"><input type="radio" name="gist-1" value="c">
+                  They are rehearsing parts for a theatre performance.</label>
+              </div>
+
+              <div class="explanation"></div>
+            </article>
+
+            <article class="question" data-answer="a"
+              data-explanation="The comedy comes from treating exaggerated wedding problems as if they were part of a serious, highly competitive examination.">
+              <span class="question-number">2</span>
+              <p class="question-title">What mainly creates the humour?</p>
+
+              <div class="options">
+                <label class="option"><input type="radio" name="gist-2" value="a">
+                  Absurd wedding situations are treated like a serious competition.</label>
+                <label class="option"><input type="radio" name="gist-2" value="b">
+                  None of the characters understands what a wedding is.</label>
+                <label class="option"><input type="radio" name="gist-2" value="c">
+                  The characters keep using formal technical language.</label>
+              </div>
+
+              <div class="explanation"></div>
+            </article>
+
+            <article class="question" data-answer="c"
+              data-explanation="Rachel appears to take the lead after her heartfelt speech, but Phoebe’s unexpected final joke immediately makes her competitive again.">
+              <span class="question-number">3</span>
+              <p class="question-title">How does the competition develop?</p>
+
+              <div class="options">
+                <label class="option"><input type="radio" name="gist-3" value="a">
+                  Phoebe remains clearly ahead from beginning to end.</label>
+                <label class="option"><input type="radio" name="gist-3" value="b">
+                  The judges lose interest and cancel the audition.</label>
+                <label class="option"><input type="radio" name="gist-3" value="c">
+                  The advantage shifts as each woman uses a different strength.</label>
+              </div>
+
+              <div class="explanation"></div>
+            </article>
+          </div>
+
+          <div class="step-message" id="gist-message" aria-live="polite"></div>
+
+          <div class="step-navigation">
+            <button class="button secondary" type="button" data-previous>← Previous</button>
+
+            <div class="right-actions">
+              <button class="button" type="button" data-check="gist">
+                Check answers
+              </button>
+              <button class="button pink" type="button" data-next disabled>
+                Next step →
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="step-page" data-step="2">
+          <p class="step-kicker">Step 3 · Second viewing</p>
+          <h2>Listening for Detailed Information</h2>
+
+          <p class="step-intro">
+            Watch again and interpret the characters’ choices. These questions ask
+            what their responses reveal, not only what words they say.
+          </p>
+
+          <div class="question-list" data-section="details">
+            <article class="question" data-answer="c"
+              data-explanation="Rachel first reassures Monica, then uses her own failed-wedding experience and the practical issue of losing the gifts.">
+              <span class="question-number">1</span>
+              <p class="question-title">How does Rachel deal with Monica’s cold feet?</p>
+
+              <div class="options">
+                <label class="option"><input type="radio" name="detail-1" value="a">
+                  She ignores Monica’s emotions and changes the subject.</label>
+                <label class="option"><input type="radio" name="detail-1" value="b">
+                  She threatens Monica with serious consequences.</label>
+                <label class="option"><input type="radio" name="detail-1" value="c">
+                  She combines emotional reassurance with personal and practical reasoning.</label>
+              </div>
+
+              <div class="explanation"></div>
+            </article>
+
+            <article class="question" data-answer="b"
+              data-explanation="The judges praise Rachel because her answer is not purely generic: she connects the advice to something she has personally experienced.">
+              <span class="question-number">2</span>
+              <p class="question-title">
+                What do the judges value when they say Rachel is “drawing on” her experience?
+              </p>
+
+              <div class="options">
+                <label class="option"><input type="radio" name="detail-2" value="a">
+                  Her ability to memorize formal wedding rules.</label>
+                <label class="option"><input type="radio" name="detail-2" value="b">
+                  Her ability to make her advice relevant and authentic.</label>
+                <label class="option"><input type="radio" name="detail-2" value="c">
+                  Her willingness to avoid answering the situation directly.</label>
+              </div>
+
+              <div class="explanation"></div>
+            </article>
+
+            <article class="question" data-answer="a"
+              data-explanation="Rachel believes the scoring is inconsistent: Phoebe receives a perfect score even though her solution creates a public disturbance during the ceremony.">
+              <span class="question-number">3</span>
+              <p class="question-title">Why does Rachel object to Phoebe’s perfect score?</p>
+
+              <div class="options">
+                <label class="option"><input type="radio" name="detail-3" value="a">
+                  Phoebe solves the problem by creating another scene during the ceremony.</label>
+                <label class="option"><input type="radio" name="detail-3" value="b">
+                  Phoebe refuses to participate in the ceremony.</label>
+                <label class="option"><input type="radio" name="detail-3" value="c">
+                  Phoebe repeats Rachel’s answer word for word.</label>
+              </div>
+
+              <div class="explanation"></div>
+            </article>
+
+            <article class="question" data-answer="c"
+              data-explanation="Rachel recognizes that the dictionary definition is a predictable speech opening. She abandons it because it sounds impersonal and weak.">
+              <span class="question-number">4</span>
+              <p class="question-title">
+                Why does Rachel abandon the “Webster’s Dictionary” opening?
+              </p>
+
+              <div class="options">
+                <label class="option"><input type="radio" name="detail-4" value="a">
+                  She cannot remember what the word marriage means.</label>
+                <label class="option"><input type="radio" name="detail-4" value="b">
+                  The judges tell her dictionary definitions are forbidden.</label>
+                <label class="option"><input type="radio" name="detail-4" value="c">
+                  She realizes that it sounds clichéd and emotionally disconnected.</label>
+              </div>
+
+              <div class="explanation"></div>
+            </article>
+
+            <article class="question" data-answer="b"
+              data-explanation="After Rachel’s strong, sincere speech, Phoebe shocks the room with a provocative personal joke. The surprise restores her competitive position.">
+              <span class="question-number">5</span>
+              <p class="question-title">Why is Phoebe described as “back in the game”?</p>
+
+              <div class="options">
+                <label class="option"><input type="radio" name="detail-5" value="a">
+                  She delivers a more traditional and formal speech than Rachel.</label>
+                <label class="option"><input type="radio" name="detail-5" value="b">
+                  Her unexpected joke captures attention and makes her competitive again.</label>
+                <label class="option"><input type="radio" name="detail-5" value="c">
+                  She asks the judges to restart the entire audition.</label>
+              </div>
+
+              <div class="explanation"></div>
+            </article>
+          </div>
+
+          <div class="step-message" id="details-message" aria-live="polite"></div>
+
+          <div class="step-navigation">
+            <button class="button secondary" type="button" data-previous>← Previous</button>
+
+            <div class="right-actions">
+              <button class="button" type="button" data-check="details">
+                Check answers
+              </button>
+              <button class="button pink" type="button" data-next disabled>
+                Next step →
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="step-page" data-step="3">
+          <p class="step-kicker">Step 4 · Language from the scene</p>
+          <h2>Vocabulary Matching</h2>
+
+          <p class="step-intro">
+            Match each expression with its meaning. Use each definition only once.
+          </p>
+
+          <div class="drag-match" id="drag-match">
+            <div class="definition-bank-wrap">
+              <h3>Definition bank</h3>
+              <p class="drag-help">
+                Drag each definition to the correct expression. On a phone or
+                tablet, tap a card and then tap the destination box.
+              </p>
+
+              <div class="definition-bank" id="definition-bank"
+                aria-label="Definition cards">
+                <button class="definition-card" type="button" draggable="true"
+                  data-value="dramatic">
+                  behave loudly or dramatically in public
+                </button>
+
+                <button class="definition-card" type="button" draggable="true"
+                  data-value="begin">
+                  begin an important journey, activity or period
+                </button>
+
+                <button class="definition-card" type="button" draggable="true"
+                  data-value="use">
+                  use experience, knowledge or a resource
+                </button>
+
+                <button class="definition-card" type="button" draggable="true"
+                  data-value="toast">
+                  lift a drink in order to make a toast
+                </button>
+
+                <button class="definition-card" type="button" draggable="true"
+                  data-value="imagined">
+                  imagined for discussion rather than actually happening
+                </button>
+
+                <button class="definition-card" type="button" draggable="true"
+                  data-value="abandon">
+                  abandon someone or an event unexpectedly
+                </button>
+
+                <button class="definition-card" type="button" draggable="true"
+                  data-value="expectation">
+                  a feeling of excited or nervous expectation
+                </button>
+
+                <button class="definition-card" type="button" draggable="true"
+                  data-value="nervous">
+                  become nervous and reconsider a major decision
+                </button>
+              </div>
+            </div>
+
+            <div class="match-grid" aria-label="Vocabulary matching destinations">
+              <div class="match-row" data-answer="imagined">
+                <span class="vocab-term">hypothetical</span>
+                <div class="drop-zone" data-drop-zone
+                  aria-label="Definition for hypothetical">
+                  <span class="drop-placeholder">Drop a definition here</span>
+                </div>
+              </div>
+
+              <div class="match-row" data-answer="nervous">
+                <span class="vocab-term">get cold feet</span>
+                <div class="drop-zone" data-drop-zone
+                  aria-label="Definition for get cold feet">
+                  <span class="drop-placeholder">Drop a definition here</span>
+                </div>
+              </div>
+
+              <div class="match-row" data-answer="expectation">
+                <span class="vocab-term">anticipation</span>
+                <div class="drop-zone" data-drop-zone
+                  aria-label="Definition for anticipation">
+                  <span class="drop-placeholder">Drop a definition here</span>
+                </div>
+              </div>
+
+              <div class="match-row" data-answer="use">
+                <span class="vocab-term">draw on</span>
+                <div class="drop-zone" data-drop-zone
+                  aria-label="Definition for draw on">
+                  <span class="drop-placeholder">Drop a definition here</span>
+                </div>
+              </div>
+
+              <div class="match-row" data-answer="abandon">
+                <span class="vocab-term">run out on</span>
+                <div class="drop-zone" data-drop-zone
+                  aria-label="Definition for run out on">
+                  <span class="drop-placeholder">Drop a definition here</span>
+                </div>
+              </div>
+
+              <div class="match-row" data-answer="dramatic">
+                <span class="vocab-term">make a scene</span>
+                <div class="drop-zone" data-drop-zone
+                  aria-label="Definition for make a scene">
+                  <span class="drop-placeholder">Drop a definition here</span>
+                </div>
+              </div>
+
+              <div class="match-row" data-answer="toast">
+                <span class="vocab-term">raise a glass</span>
+                <div class="drop-zone" data-drop-zone
+                  aria-label="Definition for raise a glass">
+                  <span class="drop-placeholder">Drop a definition here</span>
+                </div>
+              </div>
+
+              <div class="match-row" data-answer="begin">
+                <span class="vocab-term">embark on</span>
+                <div class="drop-zone" data-drop-zone
+                  aria-label="Definition for embark on">
+                  <span class="drop-placeholder">Drop a definition here</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-message" id="vocabulary-message" aria-live="polite"></div>
+
+          <div class="step-navigation">
+            <button class="button secondary" type="button" data-previous>← Previous</button>
+
+            <div class="right-actions">
+              <button class="button" type="button" id="check-vocabulary">
+                Check vocabulary
+              </button>
+              <button class="button pink" type="button" data-next disabled>
+                Next step →
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="step-page" data-step="4">
+          <p class="step-kicker">Step 5 · Pronunciation and fluency</p>
+          <h2>Shadowing Studio</h2>
+
+          <p class="step-intro">
+            Play each short extract, listen once and then speak at almost the same
+            time as the character. Mark every line as practised to finish this step.
+          </p>
+
+          <div class="clip-toolbar">
+            <label for="playback-speed">Clip speed:</label>
+            <select id="playback-speed">
+              <option value="0.75">0.75× — practise slowly</option>
+              <option value="1" selected>1× — original speed</option>
+            </select>
+
+            <strong id="shadow-progress" style="color: var(--success);">
+              0/5 lines practised
+            </strong>
+          </div>
+
+          <div class="shadow-list">
+            <article class="shadow-card">
+              <button class="clip-button" type="button" data-start="0" data-end="4.2">
+                ▶ 00:00
+              </button>
+              <div>
+                <span class="shadow-line">“All right, this is how it’s gonna work.”</span>
+                <span class="shadow-focus">
+                  Focus: gonna / main stress on RIGHT and WORK
+                </span>
+              </div>
+              <label class="shadow-check"><input type="checkbox" class="shadow-done">
+                Practised</label>
+            </article>
+
+            <article class="shadow-card">
+              <button class="clip-button" type="button" data-start="38" data-end="42.8">
+                ▶ 00:38
+              </button>
+              <div>
+                <span class="shadow-line">“Getting cold feet is very common.”</span>
+                <span class="shadow-focus">
+                  Focus: link getting‿cold / stress COLD FEET and COMMON
+                </span>
+              </div>
+              <label class="shadow-check"><input type="checkbox" class="shadow-done">
+                Practised</label>
+            </article>
+
+            <article class="shadow-card">
+              <button class="clip-button" type="button" data-start="43" data-end="48.2">
+                ▶ 00:43
+              </button>
+              <div>
+                <span class="shadow-line">
+                  “You just have to remember that you love Chandler.”
+                </span>
+                <span class="shadow-focus">
+                  Focus: have to → /hæftə/ / stress REMEMBER and LOVE
+                </span>
+              </div>
+              <label class="shadow-check"><input type="checkbox" class="shadow-done">
+                Practised</label>
+            </article>
+
+            <article class="shadow-card">
+              <button class="clip-button" type="button" data-start="132" data-end="141">
+                ▶ 02:12
+              </button>
+              <div>
+                <span class="shadow-line">
+                  “I’ve known them separately, and I’ve known them together.”
+                </span>
+                <span class="shadow-focus">
+                  Focus: contrast SEPArately / toGETHer
+                </span>
+              </div>
+              <label class="shadow-check"><input type="checkbox" class="shadow-done">
+                Practised</label>
+            </article>
+
+            <article class="shadow-card">
+              <button class="clip-button" type="button" data-start="144" data-end="152.5">
+                ▶ 02:24
+              </button>
+              <div>
+                <span class="shadow-line">
+                  “I would like to raise my glass to Monica and Chandler.”
+                </span>
+                <span class="shadow-focus">
+                  Focus: would like to → /wəd laɪk tə/ / stress RAISE and GLASS
+                </span>
+              </div>
+              <label class="shadow-check"><input type="checkbox" class="shadow-done">
+                Practised</label>
+            </article>
+          </div>
+
+          <div class="recorder">
+            <h3>Optional browser recording</h3>
+            <p>
+              Record one or more lines and listen back. The recording stays in your
+              browser and is not uploaded or stored.
+            </p>
+
+            <div class="recorder-actions">
+              <button class="button pink" type="button" id="start-recording">
+                ● Start recording
+              </button>
+              <button class="button secondary" type="button" id="stop-recording" disabled>
+                Stop
+              </button>
+              <span class="record-status" id="record-status">Ready</span>
+            </div>
+
+            <audio id="recording-playback" controls></audio>
+          </div>
+
+          <div class="step-message" id="shadowing-message" aria-live="polite"></div>
+
+          <div class="step-navigation">
+            <button class="button secondary" type="button" data-previous>← Previous</button>
+
+            <div class="right-actions">
+              <button class="button pink" type="button" data-next disabled>
+                See my result →
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="step-page" data-step="5">
+          <p class="step-kicker">Step 6 · Activity complete</p>
+
+          <div class="result-copy">
+            <h2 id="result-title">Your listening result</h2>
+            <div class="result-hero" id="result-score">0/16</div>
+            <p id="result-message"></p>
+          </div>
+
+          <div class="breakdown">
+            <div><strong id="gist-breakdown">0/3</strong><span>Gist</span></div>
+            <div><strong id="details-breakdown">0/5</strong><span>Interpretation</span></div>
+            <div><strong id="vocabulary-breakdown">0/8</strong><span>Vocabulary</span></div>
+          </div>
+
+          <div class="intro-panel">
+            <article class="intro-card">
+              <h3>Next listening strategy</h3>
+              <p id="strategy-message">
+                Rewatch the scene once more and focus on the expressions you matched
+                in the vocabulary section.
+              </p>
+            </article>
+
+            <article class="intro-card">
+              <h3>Shadowing reminder</h3>
+              <p>
+                Progress comes from repetition. Choose one line and repeat it three
+                more times, paying attention to rhythm rather than individual sounds.
+              </p>
+            </article>
+          </div>
+
+          <div class="step-navigation">
+            <button class="button secondary" type="button" data-previous>← Previous</button>
+
+            <div class="right-actions">
+              <button class="button secondary" type="button" id="restart-activity">
+                Try again
+              </button>
+              <a class="button pink" href="../../practice-hub/">
+                Return to Practice Hub
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Teacher Loram · Listening Lab · Video remains hosted by YouTube
+    </div>
+  </footer>
+
+  <script>
+    const videoId = "_sZ14xpERV4";
+    let player = null;
+    let playerReady = false;
+    let clipTimer = null;
+
+    const fallback = document.getElementById("video-fallback");
+
+    window.onYouTubeIframeAPIReady = function () {
+      player = new YT.Player("video-player", {
+        host: "https://www.youtube-nocookie.com",
+        videoId,
+        playerVars: {
+          playsinline: 1,
+          rel: 0
+        },
+        events: {
+          onReady: () => {
+            playerReady = true;
+          },
+          onError: () => {
+            fallback.classList.add("show");
+          }
+        }
+      });
+    };
+
+    const apiScript = document.createElement("script");
+    apiScript.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(apiScript);
+
+    const pages = [...document.querySelectorAll(".step-page")];
+    const journeyItems = [...document.querySelectorAll(".journey-item")];
+
+    const scores = {
+      gist: 0,
+      details: 0,
+      vocabulary: 0
+    };
+
+    const checkedSections = new Set();
+    const completedSteps = new Set([0]);
+    let currentStep = 0;
+
+    function totalScore() {
+      return Object.values(scores).reduce((sum, value) => sum + value, 0);
+    }
+
+    function updateInterface() {
+      pages.forEach((page, index) => {
+        page.classList.toggle("active", index === currentStep);
+      });
+
+      journeyItems.forEach((item, index) => {
+        item.classList.remove("active", "complete");
+        const status = item.querySelector(".journey-status");
+
+        if (index === currentStep) {
+          item.classList.add("active");
+          status.textContent = "Now";
+        } else if (completedSteps.has(index)) {
+          item.classList.add("complete");
+          status.textContent = "Done";
+        } else if (index < currentStep) {
+          item.classList.add("complete");
+          status.textContent = "Done";
+        } else {
+          status.textContent = "Locked";
+        }
+      });
+
+      document.getElementById("step-label").textContent =
+        `Step ${currentStep + 1} of ${pages.length}`;
+
+      document.getElementById("score-label").textContent =
+        `Score: ${totalScore()}/16`;
+
+      document.getElementById("progress-bar").style.width =
+        `${(currentStep / (pages.length - 1)) * 100}%`;
+
+      window.scrollTo({
+        top: document.querySelector(".step-shell").offsetTop - 82,
+        behavior: "smooth"
+      });
+    }
+
+    function moveToStep(targetStep) {
+      if (targetStep < 0 || targetStep >= pages.length) return;
+      currentStep = targetStep;
+
+      if (currentStep === pages.length - 1) {
+        renderResult();
+      }
+
+      updateInterface();
+    }
+
+    document.querySelectorAll("[data-next]").forEach((button) => {
+      button.addEventListener("click", () => {
+        completedSteps.add(currentStep);
+        moveToStep(currentStep + 1);
+      });
+    });
+
+    document.querySelectorAll("[data-previous]").forEach((button) => {
+      button.addEventListener("click", () => {
+        moveToStep(currentStep - 1);
+      });
+    });
+
+    function checkQuestionSection(sectionName) {
+      if (checkedSections.has(sectionName)) return;
+
+      const section = document.querySelector(`[data-section="${sectionName}"]`);
+      const questions = [...section.querySelectorAll(".question")];
+      const message = document.getElementById(`${sectionName}-message`);
+      const unanswered = questions.some(
+        (question) => !question.querySelector('input[type="radio"]:checked')
+      );
+
+      if (unanswered) {
+        message.textContent = "Please answer every question before checking.";
+        return;
+      }
+
+      let sectionScore = 0;
+
+      questions.forEach((question) => {
+        const correctAnswer = question.dataset.answer;
+        const selected = question.querySelector('input[type="radio"]:checked');
+
+        [...question.querySelectorAll(".option")].forEach((option) => {
+          const input = option.querySelector("input");
+          input.disabled = true;
+
+          if (input.value === correctAnswer) {
+            option.classList.add("correct");
+          }
+
+          if (input.checked && input.value !== correctAnswer) {
+            option.classList.add("incorrect");
+          }
+        });
+
+        if (selected.value === correctAnswer) {
+          sectionScore += 1;
+        }
+
+        const explanation = question.querySelector(".explanation");
+        explanation.textContent = question.dataset.explanation;
+        explanation.classList.add("show");
+      });
+
+      scores[sectionName] = sectionScore;
+      checkedSections.add(sectionName);
+
+      const maxScore = sectionName === "gist" ? 3 : 5;
+      message.style.color = "var(--success)";
+      message.textContent =
+        `${sectionScore}/${maxScore} correct. Review the explanations before continuing.`;
+
+      const page = section.closest(".step-page");
+      page.querySelector("[data-check]").disabled = true;
+      page.querySelector("[data-next]").disabled = false;
+      document.getElementById("score-label").textContent =
+        `Score: ${totalScore()}/16`;
+    }
+
+    document.querySelectorAll("[data-check]").forEach((button) => {
+      button.addEventListener("click", () => {
+        checkQuestionSection(button.dataset.check);
+      });
+    });
+
+    const dragMatch = document.getElementById("drag-match");
+    const definitionBank = document.getElementById("definition-bank");
+    const definitionCards = [...document.querySelectorAll(".definition-card")];
+    const dropZones = [...document.querySelectorAll("[data-drop-zone]")];
+    const matchRows = [...document.querySelectorAll(".match-row")];
+
+    let draggedCard = null;
+    let selectedCard = null;
+    let vocabularyLocked = false;
+
+    function restorePlaceholder(zone) {
+      if (!zone.querySelector(".definition-card")) {
+        const placeholder = document.createElement("span");
+        placeholder.className = "drop-placeholder";
+        placeholder.textContent = "Drop a definition here";
+        zone.appendChild(placeholder);
+      }
+    }
+
+    function removePlaceholder(zone) {
+      const placeholder = zone.querySelector(".drop-placeholder");
+      if (placeholder) placeholder.remove();
+    }
+
+    function clearTapTargets() {
+      dropZones.forEach((zone) => zone.classList.remove("tap-target"));
+    }
+
+    function selectCard(card) {
+      if (vocabularyLocked) return;
+
+      if (selectedCard === card) {
+        card.classList.remove("selected-card");
+        selectedCard = null;
+        clearTapTargets();
+        return;
+      }
+
+      definitionCards.forEach((item) => item.classList.remove("selected-card"));
+      selectedCard = card;
+      card.classList.add("selected-card");
+      dropZones.forEach((zone) => zone.classList.add("tap-target"));
+    }
+
+    function placeCard(card, destination) {
+      if (vocabularyLocked || !card || !destination) return;
+
+      const origin = card.parentElement;
+      const existingCard = destination.querySelector(".definition-card");
+
+      if (existingCard && existingCard !== card) {
+        removePlaceholder(origin);
+        origin.appendChild(existingCard);
+        restorePlaceholder(destination);
+      }
+
+      removePlaceholder(destination);
+      destination.appendChild(card);
+      restorePlaceholder(origin);
+
+      card.classList.remove("selected-card", "dragging");
+      selectedCard = null;
+      draggedCard = null;
+      clearTapTargets();
+    }
+
+    definitionCards.forEach((card) => {
+      card.addEventListener("dragstart", (event) => {
+        if (vocabularyLocked) {
+          event.preventDefault();
+          return;
+        }
+
+        draggedCard = card;
+        card.classList.add("dragging");
+        event.dataTransfer.effectAllowed = "move";
+        event.dataTransfer.setData("text/plain", card.dataset.value);
+      });
+
+      card.addEventListener("dragend", () => {
+        card.classList.remove("dragging");
+        dropZones.forEach((zone) => zone.classList.remove("drag-over"));
+        draggedCard = null;
+      });
+
+      card.addEventListener("click", () => {
+        selectCard(card);
+      });
+    });
+
+    dropZones.forEach((zone) => {
+      zone.addEventListener("dragover", (event) => {
+        if (vocabularyLocked) return;
+        event.preventDefault();
+        event.dataTransfer.dropEffect = "move";
+        zone.classList.add("drag-over");
+      });
+
+      zone.addEventListener("dragleave", () => {
+        zone.classList.remove("drag-over");
+      });
+
+      zone.addEventListener("drop", (event) => {
+        if (vocabularyLocked) return;
+        event.preventDefault();
+        zone.classList.remove("drag-over");
+        placeCard(draggedCard, zone);
+      });
+
+      zone.addEventListener("click", (event) => {
+        if (vocabularyLocked) return;
+
+        const clickedCard = event.target.closest(".definition-card");
+
+        if (clickedCard) {
+          selectCard(clickedCard);
+          return;
+        }
+
+        if (selectedCard) {
+          placeCard(selectedCard, zone);
+        }
+      });
+    });
+
+    definitionBank.addEventListener("dragover", (event) => {
+      if (vocabularyLocked) return;
+      event.preventDefault();
+      event.dataTransfer.dropEffect = "move";
+    });
+
+    definitionBank.addEventListener("drop", (event) => {
+      if (vocabularyLocked) return;
+      event.preventDefault();
+
+      if (draggedCard) {
+        const origin = draggedCard.parentElement;
+        definitionBank.appendChild(draggedCard);
+        restorePlaceholder(origin);
+        draggedCard.classList.remove("dragging");
+        draggedCard = null;
+      }
+    });
+
+    definitionBank.addEventListener("click", (event) => {
+      if (vocabularyLocked || !selectedCard) return;
+
+      if (!event.target.closest(".definition-card")) {
+        const origin = selectedCard.parentElement;
+        definitionBank.appendChild(selectedCard);
+        restorePlaceholder(origin);
+        selectedCard.classList.remove("selected-card");
+        selectedCard = null;
+        clearTapTargets();
+      }
+    });
+
+    document.getElementById("check-vocabulary").addEventListener("click", () => {
+      if (checkedSections.has("vocabulary")) return;
+
+      const message = document.getElementById("vocabulary-message");
+      const incomplete = dropZones.some(
+        (zone) => !zone.querySelector(".definition-card")
+      );
+
+      if (incomplete) {
+        message.textContent =
+          "Place one definition beside every expression before checking.";
+        return;
+      }
+
+      let sectionScore = 0;
+      vocabularyLocked = true;
+      dragMatch.classList.add("locked");
+
+      matchRows.forEach((row) => {
+        const card = row.querySelector(".definition-card");
+        const isCorrect = card.dataset.value === row.dataset.answer;
+
+        card.draggable = false;
+        row.classList.add(isCorrect ? "correct" : "incorrect");
+
+        if (isCorrect) {
+          sectionScore += 1;
+        } else {
+          const correctCard = definitionCards.find(
+            (item) => item.dataset.value === row.dataset.answer
+          );
+
+          const note = document.createElement("div");
+          note.className = "match-feedback";
+          note.textContent =
+            `Correct definition: ${correctCard.textContent.trim()}`;
+          row.appendChild(note);
+        }
+      });
+
+      scores.vocabulary = sectionScore;
+      checkedSections.add("vocabulary");
+
+      message.style.color = "var(--success)";
+      message.textContent = `${sectionScore}/8 correct.`;
+
+      document.getElementById("check-vocabulary").disabled = true;
+      document.querySelector('[data-step="3"] [data-next]').disabled = false;
+      document.getElementById("score-label").textContent =
+        `Score: ${totalScore()}/16`;
+    });
+
+
+    document.querySelectorAll(".clip-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        if (!playerReady || !player) {
+          fallback.classList.add("show");
+          return;
+        }
+
+        if (clipTimer) clearTimeout(clipTimer);
+
+        const start = Number(button.dataset.start);
+        const end = Number(button.dataset.end);
+        const speed = Number(document.getElementById("playback-speed").value);
+
+        try {
+          player.setPlaybackRate(speed);
+        } catch (error) {
+          // Some embedded players expose only selected playback rates.
+        }
+
+        player.seekTo(start, true);
+        player.playVideo();
+
+        clipTimer = setTimeout(() => {
+          if (player && typeof player.pauseVideo === "function") {
+            player.pauseVideo();
+          }
+        }, ((end - start) / speed) * 1000);
+      });
+    });
+
+    const shadowChecks = [...document.querySelectorAll(".shadow-done")];
+
+    function updateShadowing() {
+      const completed = shadowChecks.filter((check) => check.checked).length;
+
+      document.getElementById("shadow-progress").textContent =
+        `${completed}/${shadowChecks.length} lines practised`;
+
+      const nextButton =
+        document.querySelector('[data-step="4"] [data-next]');
+
+      nextButton.disabled = completed !== shadowChecks.length;
+
+      const message = document.getElementById("shadowing-message");
+
+      if (completed === shadowChecks.length) {
+        message.style.color = "var(--success)";
+        message.textContent =
+          "Shadowing complete. You can now view your final result.";
+        completedSteps.add(4);
+      } else {
+        message.style.color = "var(--muted)";
+        message.textContent =
+          "Mark all five lines as practised to continue.";
+      }
+    }
+
+    shadowChecks.forEach((check) => {
+      check.addEventListener("change", updateShadowing);
+    });
+
+    let mediaRecorder = null;
+    let recordingChunks = [];
+    let recordingStream = null;
+    let recordingUrl = null;
+
+    const startRecording = document.getElementById("start-recording");
+    const stopRecording = document.getElementById("stop-recording");
+    const recordStatus = document.getElementById("record-status");
+    const playback = document.getElementById("recording-playback");
+
+    startRecording.addEventListener("click", async () => {
+      if (!navigator.mediaDevices || !window.MediaRecorder) {
+        recordStatus.textContent =
+          "Recording is not supported in this browser.";
+        return;
+      }
+
+      try {
+        recordingStream =
+          await navigator.mediaDevices.getUserMedia({ audio: true });
+
+        recordingChunks = [];
+        mediaRecorder = new MediaRecorder(recordingStream);
+
+        mediaRecorder.addEventListener("dataavailable", (event) => {
+          if (event.data.size > 0) {
+            recordingChunks.push(event.data);
+          }
+        });
+
+        mediaRecorder.addEventListener("stop", () => {
+          const blob = new Blob(recordingChunks, {
+            type: mediaRecorder.mimeType
+          });
+
+          if (recordingUrl) {
+            URL.revokeObjectURL(recordingUrl);
+          }
+
+          recordingUrl = URL.createObjectURL(blob);
+          playback.src = recordingUrl;
+          playback.style.display = "block";
+
+          recordingStream.getTracks().forEach((track) => track.stop());
+          recordingStream = null;
+          recordStatus.textContent =
+            "Recording ready — listen and compare.";
+        });
+
+        mediaRecorder.start();
+        startRecording.disabled = true;
+        stopRecording.disabled = false;
+        recordStatus.textContent = "Recording…";
+      } catch (error) {
+        recordStatus.textContent =
+          "Microphone permission was not granted. Shadowing can still be completed.";
+      }
+    });
+
+    stopRecording.addEventListener("click", () => {
+      if (mediaRecorder && mediaRecorder.state === "recording") {
+        mediaRecorder.stop();
+        startRecording.disabled = false;
+        stopRecording.disabled = true;
+      }
+    });
+
+    function renderResult() {
+      const score = totalScore();
+      const percentage = Math.round((score / 16) * 100);
+
+      document.getElementById("result-score").textContent = `${score}/16`;
+      document.getElementById("gist-breakdown").textContent =
+        `${scores.gist}/3`;
+      document.getElementById("details-breakdown").textContent =
+        `${scores.details}/5`;
+      document.getElementById("vocabulary-breakdown").textContent =
+        `${scores.vocabulary}/8`;
+
+      const title = document.getElementById("result-title");
+      const message = document.getElementById("result-message");
+      const strategy = document.getElementById("strategy-message");
+
+      if (percentage >= 88) {
+        title.textContent = "Excellent listening!";
+        message.textContent =
+          "You understood the scene, interpreted the characters’ strategies and handled the key expressions very accurately.";
+        strategy.textContent =
+          "Watch the scene once more without subtitles and notice how much easier the language feels after the activity.";
+      } else if (percentage >= 69) {
+        title.textContent = "Strong work!";
+        message.textContent =
+          "You understood the main ideas well. Rewatch the moments connected to the questions you missed.";
+        strategy.textContent =
+          "Replay the detailed-information moments and listen for the characters’ intentions, not only individual words.";
+      } else {
+        title.textContent = "Keep listening strategically!";
+        message.textContent =
+          "You completed the full listening sequence. Use shorter sections and repeat them before trying the complete clip again.";
+        strategy.textContent =
+          "Revisit the gist questions first, then replay one detailed-information section at a time.";
+      }
+
+      completedSteps.add(5);
+    }
+
+    document.getElementById("restart-activity").addEventListener("click", () => {
+      window.location.reload();
+    });
+
+    updateShadowing();
+    updateInterface();
+  </script>
+</body>
+</html>
