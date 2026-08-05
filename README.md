@@ -1,23 +1,40 @@
-# Teacher Loram Practice Hub
+# Teacher Loram Website
 
-A static GitHub Pages website containing interactive English practice activities.
+A static website designed for GitHub Pages.
 
-## Structure
+## Main sections
 
-- `/index.html` — practice hub homepage
-- `/activities/no-or-any/` — NO or ANY? quick review
-- `/activities/mixed-tenses/` — B2 mixed verb tenses activity
+- `/` — landing page
+- `/meet-the-teacher/` — teacher profile, methodology, portfolio, clubs and testimonials
+- `/practice-hub/` — activity library
+- `/activities/no-or-any/` — NO or ANY? interactive review
+- `/activities/mixed-tenses/` — B2 mixed-tenses conversation activity
+
+## Technology
+
+- Semantic HTML
+- Shared responsive CSS
+- Small vanilla JavaScript navigation
+- Self-contained activity pages
+- Optimized WebP portfolio images
+- No database or build process required
 
 ## Local preview
 
-Open `index.html` in a browser, or run a local server:
+From the repository root:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`.
+Open:
 
-## Deployment
+```text
+http://localhost:8000
+```
 
-The repository is designed for GitHub Pages using the `main` branch and repository root.
+## Documentation
+
+- `docs/DEPLOYMENT.md`
+- `docs/ADD_NEW_ACTIVITY.md`
+- `docs/EDIT_WEBSITE_CONTENT.md`
