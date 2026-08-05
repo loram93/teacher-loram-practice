@@ -1209,3 +1209,8 @@ h3 {
 .activity-card.listening-card {
   border-top: 7px solid var(--orange);
 }
+
+
+.activity-card.jobs-card {
+  border-top: 7px solid var(--green-strong);
+}

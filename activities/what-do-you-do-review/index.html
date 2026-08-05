@@ -1,0 +1,2513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Interactive five-page job vocabulary and grammar review by Teacher Loram.">
+  <title>What Do You Do? — Online Review | Teacher Loram</title>
+  <link rel="icon" href="../../assets/img/teacher-loram-logo.png">
+
+  <style>
+    :root {
+      --navy: #0a0655;
+      --green: #7cf29d;
+      --green-strong: #00b95c;
+      --pink: #eb0561;
+      --pink-soft: #ff92bb;
+      --orange: #ff7a32;
+      --purple: #7676e5;
+      --cream: #f8f4eb;
+      --paper: #fffdf8;
+      --ink: #2b2d42;
+      --muted: #686b7d;
+      --border: rgba(10, 6, 85, 0.14);
+      --success: #08793f;
+      --success-bg: #edfff4;
+      --danger: #a3154f;
+      --danger-bg: #fff1f6;
+      --hint: #fff7df;
+      --shadow: 0 20px 55px rgba(10, 6, 85, 0.12);
+      --content: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 4% 2%, rgba(124, 242, 157, 0.38), transparent 27rem),
+        radial-gradient(circle at 96% 3%, rgba(255, 146, 187, 0.36), transparent 28rem),
+        radial-gradient(circle at 82% 94%, rgba(255, 122, 50, 0.22), transparent 24rem),
+        linear-gradient(180deg, #f9f2e7 0%, #f8f4eb 52%, #f5ecdf 100%);
+    }
+
+    button,
+    select,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      touch-action: manipulation;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: min(var(--content), calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .site-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--border);
+      background: rgba(248, 244, 235, 0.93);
+      backdrop-filter: blur(16px);
+    }
+
+    .site-bar-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand img {
+      display: block;
+      width: 175px;
+      max-height: 58px;
+      object-fit: contain;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      padding: 0 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: white;
+      color: var(--navy);
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .hero {
+      padding: clamp(2.8rem, 6vw, 5rem) 0 1.6rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      margin-bottom: 0.95rem;
+      padding: 0.54rem 0.8rem;
+      border-radius: 999px;
+      background: white;
+      color: var(--navy);
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 22px rgba(10, 6, 85, 0.08);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      color: var(--navy);
+    }
+
+    h1 {
+      max-width: 13ch;
+      margin: 0;
+      font-size: clamp(2.8rem, 7vw, 5.8rem);
+      line-height: 0.95;
+      letter-spacing: -0.055em;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4.5vw, 3.35rem);
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1.22rem;
+      line-height: 1.3;
+    }
+
+    h4 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .hero p {
+      max-width: 790px;
+      margin: 1.1rem 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.2rem;
+    }
+
+    .skill-tags span {
+      padding: 0.42rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: white;
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 850;
+    }
+
+    .progress-panel {
+      position: sticky;
+      top: 84px;
+      z-index: 30;
+      margin-bottom: 1rem;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      background: rgba(255, 249, 239, 0.96);
+      box-shadow: 0 12px 30px rgba(10, 6, 85, 0.08);
+      backdrop-filter: blur(14px);
+    }
+
+    .progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.7rem;
+      color: var(--navy);
+      font-weight: 900;
+    }
+
+    .progress-track {
+      height: 11px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #ece9f3;
+    }
+
+    .progress-bar {
+      width: 20%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--green-strong), var(--orange), var(--pink));
+      transition: width 0.25s ease;
+    }
+
+    .page-shell {
+      padding-bottom: 5rem;
+    }
+
+    .activity-page {
+      display: none;
+      min-height: 650px;
+      padding: clamp(1.35rem, 3.5vw, 2.5rem);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.98), rgba(255,253,248,0.96));
+      box-shadow: var(--shadow);
+      animation: enter 0.22s ease;
+    }
+
+    .activity-page.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    @keyframes enter {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-kicker {
+      margin: 0 0 0.55rem;
+      color: var(--pink);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .page-intro {
+      max-width: 820px;
+      margin: 0.9rem 0 1.35rem;
+      color: var(--muted);
+      line-height: 1.68;
+    }
+
+    .subsection {
+      margin-top: 1.6rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .subsection-head {
+      margin-bottom: 1rem;
+    }
+
+    .subsection-head p {
+      margin: 0.45rem 0 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 1.1rem;
+      border: 0;
+      border-radius: 12px;
+      background: var(--navy);
+      color: white;
+      font-weight: 850;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 10px 22px rgba(10, 6, 85, 0.15);
+    }
+
+    .button.pink {
+      background: var(--pink);
+    }
+
+    .button.orange {
+      background: var(--orange);
+    }
+
+    .button.secondary {
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--navy);
+      box-shadow: none;
+    }
+
+    .button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .page-navigation {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      margin-top: auto;
+      padding-top: 1.5rem;
+    }
+
+    .page-navigation .right-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.65rem;
+    }
+
+    .feedback {
+      min-height: 1.45rem;
+      margin: 0.8rem 0 0;
+      color: var(--danger);
+      font-weight: 780;
+      line-height: 1.5;
+    }
+
+    .feedback.success {
+      color: var(--success);
+    }
+
+    /* Shared drag-and-drop cards */
+    .drag-layout {
+      display: grid;
+      grid-template-columns: minmax(250px, 0.78fr) minmax(0, 1.22fr);
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .card-bank-wrap {
+      position: sticky;
+      top: 168px;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: #faf9fd;
+    }
+
+    .card-bank-wrap p {
+      margin: 0.4rem 0 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .card-bank {
+      display: grid;
+      gap: 0.62rem;
+      min-height: 72px;
+      margin-top: 0.85rem;
+      padding: 0.3rem;
+      border-radius: 13px;
+    }
+
+    .drag-card,
+    .word-token {
+      width: 100%;
+      padding: 0.74rem 0.82rem;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: white;
+      color: var(--navy);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 790;
+      line-height: 1.42;
+      text-align: left;
+      cursor: grab;
+      box-shadow: 0 7px 16px rgba(10, 6, 85, 0.07);
+      transition:
+        transform 0.12s ease,
+        border-color 0.12s ease,
+        box-shadow 0.12s ease,
+        opacity 0.12s ease;
+    }
+
+    .word-token {
+      width: auto;
+      text-align: center;
+    }
+
+    .drag-card:hover,
+    .word-token:hover {
+      transform: translateY(-1px);
+      border-color: var(--purple);
+      box-shadow: 0 10px 22px rgba(10, 6, 85, 0.11);
+    }
+
+    .drag-card.dragging,
+    .word-token.dragging {
+      opacity: 0.42;
+    }
+
+    .drag-card.selected,
+    .word-token.selected {
+      border-color: var(--orange);
+      background: #fff7ee;
+      box-shadow: 0 0 0 4px rgba(255, 122, 50, 0.13);
+    }
+
+    .match-grid {
+      display: grid;
+      gap: 0.68rem;
+    }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: minmax(160px, 0.46fr) minmax(0, 1.54fr);
+      gap: 0.8rem;
+      align-items: stretch;
+      padding: 0.76rem;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: white;
+    }
+
+    .prompt-label {
+      display: flex;
+      align-items: center;
+      color: var(--navy);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .drop-zone {
+      min-height: 60px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.44rem;
+      border: 2px dashed #c8c2d8;
+      border-radius: 12px;
+      background: #faf9fd;
+      cursor: pointer;
+      transition:
+        border-color 0.12s ease,
+        background 0.12s ease,
+        transform 0.12s ease;
+    }
+
+    .drop-zone.drag-over,
+    .drop-zone.tap-target {
+      border-color: var(--orange);
+      background: #fff7ee;
+      transform: scale(1.005);
+    }
+
+    .drop-placeholder {
+      width: 100%;
+      color: var(--muted);
+      font-size: 0.84rem;
+      text-align: center;
+    }
+
+    .match-row.correct,
+    .builder-row.correct,
+    .pattern-row.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .match-row.incorrect,
+    .builder-row.incorrect,
+    .pattern-row.incorrect {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    /* Activity 1 extension */
+    .extension-box {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: var(--hint);
+    }
+
+    .extension-box.show {
+      display: block;
+    }
+
+    .extension-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-top: 0.8rem;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .extension-line input {
+      flex: 1 1 300px;
+      min-height: 44px;
+      padding: 0 0.8rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: white;
+    }
+
+    /* Activity 2 */
+    .pattern-list {
+      display: grid;
+      gap: 0.72rem;
+    }
+
+    .pattern-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(180px, 0.58fr);
+      gap: 0.8rem;
+      align-items: center;
+      padding: 0.88rem;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: white;
+    }
+
+    .pattern-sentence {
+      color: var(--navy);
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .pattern-row select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 0.75rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      color: var(--ink);
+    }
+
+    .pattern-feedback {
+      grid-column: 1 / -1;
+      min-height: 1.1rem;
+      color: var(--danger);
+      font-size: 0.86rem;
+      font-weight: 780;
+    }
+
+    .pattern-row.correct .pattern-feedback {
+      color: var(--success);
+    }
+
+    /* Activity 3 */
+    .builder-list {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .builder-row {
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: white;
+    }
+
+    .builder-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .sentence-number {
+      display: grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: var(--navy);
+      color: white;
+      font-size: 0.84rem;
+      font-weight: 900;
+    }
+
+    .hint-button {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.45rem 0.7rem;
+      background: white;
+      color: var(--navy);
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sentence-hint {
+      display: none;
+      margin: 0 0 0.7rem;
+      padding: 0.62rem 0.72rem;
+      border-radius: 10px;
+      background: var(--hint);
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .sentence-hint.show {
+      display: block;
+    }
+
+    .token-pool,
+    .answer-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.48rem;
+      min-height: 57px;
+      padding: 0.55rem;
+      border-radius: 12px;
+    }
+
+    .token-pool {
+      border: 1px solid var(--border);
+      background: #faf9fd;
+    }
+
+    .answer-strip {
+      margin-top: 0.62rem;
+      border: 2px dashed #c8c2d8;
+      background: white;
+    }
+
+    .answer-strip::before {
+      content: "Build the sentence here:";
+      width: 100%;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .builder-feedback {
+      margin-top: 0.55rem;
+      color: var(--danger);
+      font-size: 0.85rem;
+      font-weight: 780;
+    }
+
+    /* Activity 4 reading */
+    .reading-text {
+      padding: clamp(1.1rem, 3vw, 1.7rem);
+      border-left: 7px solid var(--green-strong);
+      border-radius: 0 20px 20px 0;
+      background: #faf9fd;
+    }
+
+    .reading-text p {
+      margin: 0;
+      line-height: 1.75;
+    }
+
+    .reading-text p + p {
+      margin-top: 0.95rem;
+    }
+
+    .target-collocation {
+      padding: 0.08rem 0.18rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .target-collocation:hover {
+      background: rgba(124, 242, 157, 0.35);
+    }
+
+    .target-collocation.selected {
+      background: var(--green);
+      color: var(--navy);
+      box-shadow: 0 0 0 2px rgba(0, 185, 92, 0.15);
+    }
+
+    .selection-counter {
+      margin-top: 0.75rem;
+      color: var(--navy);
+      font-weight: 850;
+    }
+
+    .question-list {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .question {
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: white;
+    }
+
+    .question p {
+      margin: 0;
+      color: var(--navy);
+      font-weight: 850;
+      line-height: 1.5;
+    }
+
+    .options {
+      display: grid;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.72rem 0.8rem;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      line-height: 1.45;
+    }
+
+    .option input {
+      margin-top: 0.2rem;
+      accent-color: var(--navy);
+    }
+
+    .option.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .option.incorrect {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .category-layout {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.65fr) minmax(0, 1.35fr);
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .category-bank {
+      min-height: 100px;
+    }
+
+    .category-zones {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem;
+    }
+
+    .category-box {
+      min-height: 260px;
+      padding: 0.85rem;
+      border: 2px dashed #c8c2d8;
+      border-radius: 16px;
+      background: #faf9fd;
+    }
+
+    .category-box h4 {
+      margin-bottom: 0.75rem;
+      text-align: center;
+    }
+
+    .category-box .drag-card + .drag-card {
+      margin-top: 0.5rem;
+    }
+
+    .drag-card.category-wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    /* Activity 5 */
+    .personal-response {
+      display: none;
+      margin-top: 1.2rem;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: #faf9fd;
+    }
+
+    .personal-response.show {
+      display: block;
+    }
+
+    .response-grid {
+      display: grid;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .response-item label {
+      display: block;
+      margin-bottom: 0.38rem;
+      color: var(--navy);
+      font-weight: 850;
+    }
+
+    .response-item textarea {
+      width: 100%;
+      min-height: 74px;
+      resize: vertical;
+      padding: 0.72rem 0.8rem;
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      background: white;
+      line-height: 1.5;
+    }
+
+    .completion-panel {
+      display: none;
+      margin-top: 1.3rem;
+      padding: clamp(1.3rem, 3vw, 2rem);
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(124, 242, 157, 0.2), transparent 14rem),
+        var(--navy);
+      color: white;
+      text-align: center;
+    }
+
+    .completion-panel.show {
+      display: block;
+    }
+
+    .completion-panel h3 {
+      color: white;
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+    }
+
+    .completion-panel p {
+      max-width: 650px;
+      margin: 0.7rem auto 0;
+      color: rgba(255,255,255,.78);
+      line-height: 1.6;
+    }
+
+    .completion-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.7rem;
+      margin-top: 1rem;
+    }
+
+    .footer {
+      padding: 2rem 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .drag-layout,
+      .category-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .card-bank-wrap {
+        position: static;
+      }
+
+      .card-bank {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 700px) {
+      .site-bar-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        padding-block: 0.8rem;
+      }
+
+      .brand img {
+        width: 145px;
+      }
+
+      .progress-panel {
+        top: 127px;
+      }
+
+      .match-row,
+      .pattern-row {
+        grid-template-columns: 1fr;
+      }
+
+      .category-zones {
+        grid-template-columns: 1fr;
+      }
+
+      .page-navigation {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .page-navigation .button,
+      .page-navigation .right-actions,
+      .page-navigation .right-actions .button {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .card-bank {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-bar">
+    <div class="container site-bar-inner">
+      <a class="brand" href="../../" aria-label="Teacher Loram home">
+        <img src="../../assets/img/teacher-loram-logo.png" alt="Teacher Loram">
+      </a>
+
+      <nav class="nav-actions" aria-label="Activity navigation">
+        <a class="nav-link" href="../../practice-hub/">← Practice Hub</a>
+        <a class="nav-link" href="../../">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero">
+      <span class="eyebrow">Online Review · Jobs and Work</span>
+      <h1>What Do You Do?</h1>
+
+      <p>
+        Recycle job collocations, question patterns, sentence order and the
+        difference between routines and temporary situations. Complete one
+        activity per page.
+      </p>
+
+      <div class="skill-tags">
+        <span>work as / in / for / with / on</span>
+        <span>job collocations</span>
+        <span>sentence order</span>
+        <span>present simple vs continuous</span>
+        <span>reading</span>
+      </div>
+    </section>
+
+    <section class="container page-shell">
+      <div class="progress-panel">
+        <div class="progress-top">
+          <span id="page-label">1 of 5</span>
+          <span id="page-name">Build the collocations</span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+      </div>
+
+      <!-- PAGE 1 -->
+      <section class="activity-page active" data-page="0"
+        data-title="Build the collocations">
+        <p class="page-kicker">Activity 1</p>
+        <h2>Build the collocations</h2>
+
+        <p class="page-intro">
+          Drag each ending to the correct verb or expression. On a phone or
+          tablet, tap a card and then tap its destination.
+        </p>
+
+        <div class="drag-layout">
+          <div class="card-bank-wrap">
+            <h3>Draggable cards</h3>
+            <p>Use every ending once.</p>
+
+            <div class="card-bank" id="collocation-bank"
+              data-drop-container data-group="collocations">
+              <button class="drag-card" type="button" draggable="true"
+                data-id="project" data-group="collocations">a new project</button>
+              <button class="drag-card" type="button" draggable="true"
+                data-id="customers" data-group="collocations">customers and enquiries</button>
+              <button class="drag-card" type="button" draggable="true"
+                data-id="essential" data-group="collocations">essential work</button>
+              <button class="drag-card" type="button" draggable="true"
+                data-id="company" data-group="collocations">my own company</button>
+              <button class="drag-card" type="button" draggable="true"
+                data-id="part-time" data-group="collocations">part-time</button>
+              <button class="drag-card" type="button" draggable="true"
+                data-id="fashion" data-group="collocations">the fashion industry</button>
+              <button class="drag-card" type="button" draggable="true"
+                data-id="government" data-group="collocations">the government</button>
+              <button class="drag-card" type="button" draggable="true"
+                data-id="wage" data-group="collocations">the minimum wage</button>
+            </div>
+          </div>
+
+          <div class="match-grid" id="collocation-grid">
+            <div class="match-row" data-answer="customers">
+              <span class="prompt-label">deal with</span>
+              <div class="drop-zone" data-drop-container data-single="true"
+                data-group="collocations">
+                <span class="drop-placeholder">Drop an ending here</span>
+              </div>
+            </div>
+
+            <div class="match-row" data-answer="wage">
+              <span class="prompt-label">earn</span>
+              <div class="drop-zone" data-drop-container data-single="true"
+                data-group="collocations">
+                <span class="drop-placeholder">Drop an ending here</span>
+              </div>
+            </div>
+
+            <div class="match-row" data-answer="essential">
+              <span class="prompt-label">do</span>
+              <div class="drop-zone" data-drop-container data-single="true"
+                data-group="collocations">
+                <span class="drop-placeholder">Drop an ending here</span>
+              </div>
+            </div>
+
+            <div class="match-row" data-answer="government">
+              <span class="prompt-label">work for</span>
+              <div class="drop-zone" data-drop-container data-single="true"
+                data-group="collocations">
+                <span class="drop-placeholder">Drop an ending here</span>
+              </div>
+            </div>
+
+            <div class="match-row" data-answer="company">
+              <span class="prompt-label">run</span>
+              <div class="drop-zone" data-drop-container data-single="true"
+                data-group="collocations">
+                <span class="drop-placeholder">Drop an ending here</span>
+              </div>
+            </div>
+
+            <div class="match-row" data-answer="part-time">
+              <span class="prompt-label">work</span>
+              <div class="drop-zone" data-drop-container data-single="true"
+                data-group="collocations">
+                <span class="drop-placeholder">Drop an ending here</span>
+              </div>
+            </div>
+
+            <div class="match-row" data-answer="fashion">
+              <span class="prompt-label">work in</span>
+              <div class="drop-zone" data-drop-container data-single="true"
+                data-group="collocations">
+                <span class="drop-placeholder">Drop an ending here</span>
+              </div>
+            </div>
+
+            <div class="match-row" data-answer="project">
+              <span class="prompt-label">work on</span>
+              <div class="drop-zone" data-drop-container data-single="true"
+                data-group="collocations">
+                <span class="drop-placeholder">Drop an ending here</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feedback" id="activity-1-feedback" aria-live="polite"></div>
+
+        <div class="extension-box" id="activity-1-extension">
+          <h3>One more step</h3>
+          <p>Complete the sentence with a true or invented answer.</p>
+
+          <label class="extension-line">
+            <span>In my job, I</span>
+            <input id="job-extension" type="text"
+              placeholder="deal with customers and enquiries...">
+          </label>
+        </div>
+
+        <div class="page-navigation">
+          <span></span>
+
+          <div class="right-actions">
+            <button class="button" type="button" id="check-collocations">
+              Check matches
+            </button>
+            <button class="button pink" type="button" data-next disabled>
+              Next activity →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2 -->
+      <section class="activity-page" data-page="1"
+        data-title="Choose the correct pattern">
+        <p class="page-kicker">Activity 2</p>
+        <h2>Choose the correct pattern</h2>
+
+        <p class="page-intro">
+          Select the correct word or phrase for each gap. A correct answer reveals
+          the complete pattern automatically.
+        </p>
+
+        <div class="pattern-list" id="pattern-list">
+          <div class="pattern-row" data-answer="as"
+            data-pattern="work as + profession">
+            <span class="pattern-sentence">I work ___ an English teacher.</span>
+            <select aria-label="I work blank an English teacher">
+              <option value="">Choose</option>
+              <option value="as">as</option>
+              <option value="in">in</option>
+              <option value="with">with</option>
+            </select>
+            <div class="pattern-feedback"></div>
+          </div>
+
+          <div class="pattern-row" data-answer="in"
+            data-pattern="work in + sector">
+            <span class="pattern-sentence">My sister works ___ healthcare.</span>
+            <select aria-label="My sister works blank healthcare">
+              <option value="">Choose</option>
+              <option value="for">for</option>
+              <option value="in">in</option>
+              <option value="on">on</option>
+            </select>
+            <div class="pattern-feedback"></div>
+          </div>
+
+          <div class="pattern-row" data-answer="for"
+            data-pattern="work for + employer">
+            <span class="pattern-sentence">He works ___ a private company.</span>
+            <select aria-label="He works blank a private company">
+              <option value="">Choose</option>
+              <option value="for">for</option>
+              <option value="as">as</option>
+              <option value="with">with</option>
+            </select>
+            <div class="pattern-feedback"></div>
+          </div>
+
+          <div class="pattern-row" data-answer="with"
+            data-pattern="work with + people">
+            <span class="pattern-sentence">We work ___ children and teenagers.</span>
+            <select aria-label="We work blank children and teenagers">
+              <option value="">Choose</option>
+              <option value="with">with</option>
+              <option value="on">on</option>
+              <option value="as">as</option>
+            </select>
+            <div class="pattern-feedback"></div>
+          </div>
+
+          <div class="pattern-row" data-answer="on"
+            data-pattern="work on + project">
+            <span class="pattern-sentence">I’m working ___ a new report this week.</span>
+            <select aria-label="I'm working blank a new report">
+              <option value="">Choose</option>
+              <option value="for">for</option>
+              <option value="on">on</option>
+              <option value="in">in</option>
+            </select>
+            <div class="pattern-feedback"></div>
+          </div>
+
+          <div class="pattern-row" data-answer="with"
+            data-pattern="deal with + responsibilities or problems">
+            <span class="pattern-sentence">Receptionists usually deal ___ enquiries.</span>
+            <select aria-label="Receptionists usually deal blank enquiries">
+              <option value="">Choose</option>
+              <option value="for">for</option>
+              <option value="with">with</option>
+              <option value="on">on</option>
+            </select>
+            <div class="pattern-feedback"></div>
+          </div>
+
+          <div class="pattern-row" data-answer="do"
+            data-pattern="do + work / task">
+            <span class="pattern-sentence">Nurses ___ essential work.</span>
+            <select aria-label="Nurses blank essential work">
+              <option value="">Choose</option>
+              <option value="do">do</option>
+              <option value="make">make</option>
+              <option value="run">run</option>
+            </select>
+            <div class="pattern-feedback"></div>
+          </div>
+
+          <div class="pattern-row" data-answer="run"
+            data-pattern="run + company / business">
+            <span class="pattern-sentence">My parents ___ their own restaurant.</span>
+            <select aria-label="My parents blank their own restaurant">
+              <option value="">Choose</option>
+              <option value="work">work</option>
+              <option value="run">run</option>
+              <option value="deal">deal</option>
+            </select>
+            <div class="pattern-feedback"></div>
+          </div>
+
+          <div class="pattern-row" data-answer="earns"
+            data-pattern="earn + wage / salary / amount">
+            <span class="pattern-sentence">She ___ the minimum wage at the moment.</span>
+            <select aria-label="She blank the minimum wage">
+              <option value="">Choose</option>
+              <option value="earns">earns</option>
+              <option value="does">does</option>
+              <option value="works">works</option>
+            </select>
+            <div class="pattern-feedback"></div>
+          </div>
+
+          <div class="pattern-row" data-answer="part-time"
+            data-pattern="work part-time">
+            <span class="pattern-sentence">
+              He works ___ because he is also studying.
+            </span>
+            <select aria-label="He works blank because he is also studying">
+              <option value="">Choose</option>
+              <option value="part-time">part-time</option>
+              <option value="part time job">part time job</option>
+              <option value="in part-time">in part-time</option>
+            </select>
+            <div class="pattern-feedback"></div>
+          </div>
+        </div>
+
+        <div class="feedback" id="activity-2-feedback" aria-live="polite">
+          0 of 10 patterns complete.
+        </div>
+
+        <div class="page-navigation">
+          <button class="button secondary" type="button" data-previous>
+            ← Previous
+          </button>
+
+          <div class="right-actions">
+            <button class="button pink" type="button" data-next disabled>
+              Next activity →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3 -->
+      <section class="activity-page" data-page="2"
+        data-title="Put the sentences in order">
+        <p class="page-kicker">Activity 3</p>
+        <h2>Put the sentences in order</h2>
+
+        <p class="page-intro">
+          Move the word blocks into the answer strip. You can drag them or tap
+          each block in the order you want to use it.
+        </p>
+
+        <div class="builder-list" id="builder-list">
+          <article class="builder-row" data-answer="i|work|in|education"
+            data-group="sentence-1">
+            <div class="builder-top">
+              <span class="sentence-number">1</span>
+              <button class="hint-button" type="button"
+                data-hint-button>Show hint</button>
+            </div>
+            <div class="sentence-hint">I work...</div>
+            <div class="token-pool" data-drop-container data-group="sentence-1">
+              <button class="word-token" type="button" draggable="true"
+                data-id="education" data-group="sentence-1">education</button>
+              <button class="word-token" type="button" draggable="true"
+                data-id="work" data-group="sentence-1">work</button>
+              <button class="word-token" type="button" draggable="true"
+                data-id="i" data-group="sentence-1">I</button>
+              <button class="word-token" type="button" draggable="true"
+                data-id="in" data-group="sentence-1">in</button>
+            </div>
+            <div class="answer-strip" data-drop-container data-group="sentence-1"></div>
+            <div class="builder-feedback"></div>
+          </article>
+
+          <article class="builder-row" data-answer="she|deals|with|customers|every day"
+            data-group="sentence-2">
+            <div class="builder-top">
+              <span class="sentence-number">2</span>
+              <button class="hint-button" type="button"
+                data-hint-button>Show hint</button>
+            </div>
+            <div class="sentence-hint">She deals...</div>
+            <div class="token-pool" data-drop-container data-group="sentence-2">
+              <button class="word-token" type="button" draggable="true"
+                data-id="customers" data-group="sentence-2">customers</button>
+              <button class="word-token" type="button" draggable="true"
+                data-id="every day" data-group="sentence-2">every day</button>
+              <button class="word-token" type="button" draggable="true"
+                data-id="deals" data-group="sentence-2">deals</button>
+              <button class="word-token" type="button" draggable="true"
+                data-id="she" data-group="sentence-2">She</button>
+              <button class="word-token" type="button" draggable="true"
+                data-id="with" data-group="sentence-2">with</button>
+            </div>
+            <div class="answer-strip" data-drop-container data-group="sentence-2"></div>
+            <div class="builder-feedback"></div>
+          </article>
+
+          <article class="builder-row"
+            data-answer="we’re|working|on|a new project|at the moment"
+            data-group="sentence-3">
+            <div class="builder-top">
+              <span class="sentence-number">3</span>
+              <button class="hint-button" type="button"
+                data-hint-button>Show hint</button>
+            </div>
+            <div class="sentence-hint">We’re working...</div>
+            <div class="token-pool" data-drop-container data-group="sentence-3">
+              <button class="word-token" type="button" draggable="true"
+                data-id="a new project" data-group="sentence-3">a new project</button>
+              <button class="word-token" type="button" draggable="true"
+                data-id="at the moment" data-group="sentence-3">at the moment</button>
+              <button class="word-token" type="button" draggable="true"
+                data-id="on" data-group="sentence-3">on</button>
+              <button class="word-token" type="button" draggable="true"
+                data-id="working" data-group="sentence-3">working</button>
+              <button class="word-token" type="button" draggable="true"
+                data-id="we’re" data-group="sentence-3">we’re</button>
+            </div>
+            <div class="answer-strip" data-drop-container data-group="sentence-3"></div>
+            <div class="builder-feedback"></div>
+          </article>
+
+          <article class="builder-row" data-answer="i|run|my own company"
+            data-group="sentence-4">
+            <div class="builder-top">
+              <span class="sentence-number">4</span>
+              <button class="hint-button" type="button"
+                data-hint-button>Show hint</button>
+            </div>
+            <div class="sentence-hint">I run...</div>
+            <div class="token-pool" data-drop-container data-group="sentence-4">
+              <button class="word-token" type="button" draggable="true"
+                data-id="my own company" data-group="sentence-4">my own company</button>
+              <button class="word-token" type="button" draggable="true"
+                data-id="run" data-group="sentence-4">run</button>
+              <button class="word-token" type="button" draggable="true"
+                data-id="i" data-group="sentence-4">I</button>
+            </div>
+            <div class="answer-strip" data-drop-container data-group="sentence-4"></div>
+            <div class="builder-feedback"></div>
+          </article>
+
+          <article class="builder-row"
+            data-answer="i|enjoy|it|because|the hours|are flexible"
+            data-group="sentence-5">
+            <div class="builder-top">
+              <span class="sentence-number">5</span>
+              <button class="hint-button" type="button"
+                data-hint-button>Show hint</button>
+            </div>
+            <div class="sentence-hint">I enjoy...</div>
+            <div class="token-pool" data-drop-container data-group="sentence-5">
+              <button class="word-token" type="button" draggable="true"
+                data-id="because" data-group="sentence-5">because</button>
+              <button class="word-token" type="button" draggable="true"
+                data-id="enjoy" data-group="sentence-5">enjoy</button>
+              <button class="word-token" type="button" draggable="true"
+                data-id="the hours" data-group="sentence-5">the hours</button>
+              <button class="word-token" type="button" draggable="true"
+                data-id="i" data-group="sentence-5">I</button>
+              <button class="word-token" type="button" draggable="true"
+                data-id="are flexible" data-group="sentence-5">are flexible</button>
+              <button class="word-token" type="button" draggable="true"
+                data-id="it" data-group="sentence-5">it</button>
+            </div>
+            <div class="answer-strip" data-drop-container data-group="sentence-5"></div>
+            <div class="builder-feedback"></div>
+          </article>
+
+          <article class="builder-row"
+            data-answer="he|doesn’t|usually|work|late"
+            data-group="sentence-6">
+            <div class="builder-top">
+              <span class="sentence-number">6</span>
+              <button class="hint-button" type="button"
+                data-hint-button>Show hint</button>
+            </div>
+            <div class="sentence-hint">He doesn’t...</div>
+            <div class="token-pool" data-drop-container data-group="sentence-6">
+              <button class="word-token" type="button" draggable="true"
+                data-id="usually" data-group="sentence-6">usually</button>
+              <button class="word-token" type="button" draggable="true"
+                data-id="work" data-group="sentence-6">work</button>
+              <button class="word-token" type="button" draggable="true"
+                data-id="he" data-group="sentence-6">he</button>
+              <button class="word-token" type="button" draggable="true"
+                data-id="doesn’t" data-group="sentence-6">doesn’t</button>
+              <button class="word-token" type="button" draggable="true"
+                data-id="late" data-group="sentence-6">late</button>
+            </div>
+            <div class="answer-strip" data-drop-container data-group="sentence-6"></div>
+            <div class="builder-feedback"></div>
+          </article>
+
+          <article class="builder-row"
+            data-answer="i|have|worked|for myself|since 2024"
+            data-group="sentence-7">
+            <div class="builder-top">
+              <span class="sentence-number">7</span>
+              <button class="hint-button" type="button"
+                data-hint-button>Show hint</button>
+            </div>
+            <div class="sentence-hint">I have worked...</div>
+            <div class="token-pool" data-drop-container data-group="sentence-7">
+              <button class="word-token" type="button" draggable="true"
+                data-id="since 2024" data-group="sentence-7">since 2024</button>
+              <button class="word-token" type="button" draggable="true"
+                data-id="for myself" data-group="sentence-7">for myself</button>
+              <button class="word-token" type="button" draggable="true"
+                data-id="worked" data-group="sentence-7">worked</button>
+              <button class="word-token" type="button" draggable="true"
+                data-id="i" data-group="sentence-7">I</button>
+              <button class="word-token" type="button" draggable="true"
+                data-id="have" data-group="sentence-7">have</button>
+            </div>
+            <div class="answer-strip" data-drop-container data-group="sentence-7"></div>
+            <div class="builder-feedback"></div>
+          </article>
+
+          <article class="builder-row"
+            data-answer="one difficult thing|about the job|is|the long hours"
+            data-group="sentence-8">
+            <div class="builder-top">
+              <span class="sentence-number">8</span>
+              <button class="hint-button" type="button"
+                data-hint-button>Show hint</button>
+            </div>
+            <div class="sentence-hint">One difficult thing...</div>
+            <div class="token-pool" data-drop-container data-group="sentence-8">
+              <button class="word-token" type="button" draggable="true"
+                data-id="the long hours" data-group="sentence-8">the long hours</button>
+              <button class="word-token" type="button" draggable="true"
+                data-id="one difficult thing" data-group="sentence-8">one difficult thing</button>
+              <button class="word-token" type="button" draggable="true"
+                data-id="is" data-group="sentence-8">is</button>
+              <button class="word-token" type="button" draggable="true"
+                data-id="about the job" data-group="sentence-8">about the job</button>
+            </div>
+            <div class="answer-strip" data-drop-container data-group="sentence-8"></div>
+            <div class="builder-feedback"></div>
+          </article>
+        </div>
+
+        <div class="feedback" id="activity-3-feedback" aria-live="polite"></div>
+
+        <div class="page-navigation">
+          <button class="button secondary" type="button" data-previous>
+            ← Previous
+          </button>
+
+          <div class="right-actions">
+            <button class="button" type="button" id="check-sentences">
+              Check sentences
+            </button>
+            <button class="button pink" type="button" data-next disabled>
+              Next activity →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 4 -->
+      <section class="activity-page" data-page="3"
+        data-title="A busy month at work">
+        <p class="page-kicker">Activity 4</p>
+        <h2>Reading: A busy month at work</h2>
+
+        <p class="page-intro">
+          Read about Carla’s job. Then complete the comprehension, collocation
+          and tense tasks.
+        </p>
+
+        <article class="reading-text">
+          <h3>Carla’s job</h3>
+
+          <p>
+            Carla <span class="target-collocation">works as a health and safety
+            assistant</span> <span class="target-collocation">for a private
+            construction company</span>. She has worked there since 2023. She
+            <span class="target-collocation">works full-time</span> and normally
+            visits different construction sites during the week.
+          </p>
+
+          <p>
+            Carla <span class="target-collocation">deals with employees’ questions</span>
+            and safety problems. She also checks equipment, prepares reports and
+            <span class="target-collocation">does safety training</span> with new
+            workers. She enjoys her job because she believes she
+            <span class="target-collocation">does essential work</span> and helps
+            prevent accidents.
+          </p>
+
+          <p>
+            Her normal working hours are from 8:00 a.m. to 5:00 p.m. However,
+            this month is different. The company is opening a new factory, so
+            Carla is <span class="target-collocation">working on a large safety
+            project</span>. At the moment, she is organizing training sessions
+            and preparing new safety documents. She is also working late twice
+            a week.
+          </p>
+
+          <p>
+            Carla <span class="target-collocation">gets on well with her
+            co-workers</span>. She says they are friendly and helpful, but
+            everyone is very busy at the moment. One difficult thing about her
+            job is dealing with stressful situations. However, she says the work
+            is interesting because every day is different.
+          </p>
+        </article>
+
+        <div class="subsection">
+          <div class="subsection-head">
+            <h3>Part A — Choose the best answer</h3>
+          </div>
+
+          <div class="question-list" id="reading-questions">
+            <article class="question" data-answer="b">
+              <p>1. What is the best title for the text?</p>
+              <div class="options">
+                <label class="option"><input type="radio" name="reading-1" value="a">
+                  A. How to open a construction company</label>
+                <label class="option"><input type="radio" name="reading-1" value="b">
+                  B. Carla’s job and her current project</label>
+                <label class="option"><input type="radio" name="reading-1" value="c">
+                  C. Why office jobs are stressful</label>
+              </div>
+            </article>
+
+            <article class="question" data-answer="c">
+              <p>2. Who does Carla work for?</p>
+              <div class="options">
+                <label class="option"><input type="radio" name="reading-2" value="a">
+                  A. The government</label>
+                <label class="option"><input type="radio" name="reading-2" value="b">
+                  B. A hospital</label>
+                <label class="option"><input type="radio" name="reading-2" value="c">
+                  C. A private construction company</label>
+              </div>
+            </article>
+
+            <article class="question" data-answer="b">
+              <p>3. What does Carla normally do?</p>
+              <div class="options">
+                <label class="option"><input type="radio" name="reading-3" value="a">
+                  A. She designs factories.</label>
+                <label class="option"><input type="radio" name="reading-3" value="b">
+                  B. She checks equipment and prepares reports.</label>
+                <label class="option"><input type="radio" name="reading-3" value="c">
+                  C. She delivers construction materials.</label>
+              </div>
+            </article>
+
+            <article class="question" data-answer="a">
+              <p>4. Why is she working late this month?</p>
+              <div class="options">
+                <label class="option"><input type="radio" name="reading-4" value="a">
+                  A. She is working on a new safety project.</label>
+                <label class="option"><input type="radio" name="reading-4" value="b">
+                  B. Her co-workers are on holiday.</label>
+                <label class="option"><input type="radio" name="reading-4" value="c">
+                  C. She wants to earn more money.</label>
+              </div>
+            </article>
+
+            <article class="question" data-answer="a">
+              <p>5. How long has Carla worked for the company?</p>
+              <div class="options">
+                <label class="option"><input type="radio" name="reading-5" value="a">
+                  A. Since 2023</label>
+                <label class="option"><input type="radio" name="reading-5" value="b">
+                  B. For one month</label>
+                <label class="option"><input type="radio" name="reading-5" value="c">
+                  C. Since she left school</label>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-head">
+            <h3>Part B — Find the collocations</h3>
+            <p>Click or tap any six collocations in the text.</p>
+          </div>
+
+          <div class="selection-counter" id="collocation-counter">
+            0 of 6 expressions selected
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-head">
+            <h3>Part C — Routine or happening now?</h3>
+            <p>
+              Drag each sentence into the correct category. On touch screens,
+              tap a sentence and then tap a category.
+            </p>
+          </div>
+
+          <div class="category-layout">
+            <div class="card-bank-wrap">
+              <h3>Sentence bank</h3>
+
+              <div class="card-bank category-bank" id="tense-bank"
+                data-drop-container data-group="tense">
+                <button class="drag-card" type="button" draggable="true"
+                  data-id="r1" data-category="routine" data-group="tense">
+                  She works full-time.
+                </button>
+                <button class="drag-card" type="button" draggable="true"
+                  data-id="n1" data-category="now" data-group="tense">
+                  She is working on a large safety project.
+                </button>
+                <button class="drag-card" type="button" draggable="true"
+                  data-id="r2" data-category="routine" data-group="tense">
+                  She visits different construction sites.
+                </button>
+                <button class="drag-card" type="button" draggable="true"
+                  data-id="n2" data-category="now" data-group="tense">
+                  She is organizing training sessions.
+                </button>
+                <button class="drag-card" type="button" draggable="true"
+                  data-id="r3" data-category="routine" data-group="tense">
+                  She prepares reports.
+                </button>
+                <button class="drag-card" type="button" draggable="true"
+                  data-id="n3" data-category="now" data-group="tense">
+                  She is preparing new safety documents.
+                </button>
+                <button class="drag-card" type="button" draggable="true"
+                  data-id="r4" data-category="routine" data-group="tense">
+                  She gets on well with her co-workers.
+                </button>
+                <button class="drag-card" type="button" draggable="true"
+                  data-id="n4" data-category="now" data-group="tense">
+                  She is working late twice a week.
+                </button>
+              </div>
+            </div>
+
+            <div class="category-zones">
+              <div class="category-box" data-drop-container
+                data-group="tense" data-category-zone="routine">
+                <h4>Usually or generally true</h4>
+              </div>
+
+              <div class="category-box" data-drop-container
+                data-group="tense" data-category-zone="now">
+                <h4>Happening now or temporarily</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feedback" id="activity-4-feedback" aria-live="polite"></div>
+
+        <div class="page-navigation">
+          <button class="button secondary" type="button" data-previous>
+            ← Previous
+          </button>
+
+          <div class="right-actions">
+            <button class="button" type="button" id="check-reading">
+              Check all three parts
+            </button>
+            <button class="button pink" type="button" data-next disabled>
+              Next activity →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 5 -->
+      <section class="activity-page" data-page="4"
+        data-title="Job interview">
+        <p class="page-kicker">Activity 5</p>
+        <h2>Job interview: match and personalize</h2>
+
+        <p class="page-intro">
+          Match Carla’s answers to the correct job questions. Then answer the
+          same questions about your real or imaginary job.
+        </p>
+
+        <div class="drag-layout">
+          <div class="card-bank-wrap">
+            <h3>Carla’s answers</h3>
+            <p>Match each answer with its question.</p>
+
+            <div class="card-bank" id="interview-bank"
+              data-drop-container data-group="interview">
+              <button class="drag-card" type="button" draggable="true"
+                data-id="difficult" data-group="interview">
+                One difficult thing about my job is dealing with stressful situations.
+              </button>
+              <button class="drag-card" type="button" draggable="true"
+                data-id="current" data-group="interview">
+                I’m working on a large safety project.
+              </button>
+              <button class="drag-card" type="button" draggable="true"
+                data-id="role" data-group="interview">
+                I work as a health and safety assistant.
+              </button>
+              <button class="drag-card" type="button" draggable="true"
+                data-id="responsibilities" data-group="interview">
+                I deal with employees’ questions and safety problems.
+              </button>
+              <button class="drag-card" type="button" draggable="true"
+                data-id="employer" data-group="interview">
+                I work for a private construction company.
+              </button>
+            </div>
+          </div>
+
+          <div class="match-grid" id="interview-grid">
+            <div class="match-row" data-answer="role">
+              <span class="prompt-label">What do you do?</span>
+              <div class="drop-zone" data-drop-container data-single="true"
+                data-group="interview">
+                <span class="drop-placeholder">Drop Carla’s answer here</span>
+              </div>
+            </div>
+
+            <div class="match-row" data-answer="employer">
+              <span class="prompt-label">Who do you work for?</span>
+              <div class="drop-zone" data-drop-container data-single="true"
+                data-group="interview">
+                <span class="drop-placeholder">Drop Carla’s answer here</span>
+              </div>
+            </div>
+
+            <div class="match-row" data-answer="responsibilities">
+              <span class="prompt-label">What do you deal with?</span>
+              <div class="drop-zone" data-drop-container data-single="true"
+                data-group="interview">
+                <span class="drop-placeholder">Drop Carla’s answer here</span>
+              </div>
+            </div>
+
+            <div class="match-row" data-answer="current">
+              <span class="prompt-label">
+                What are you working on at the moment?
+              </span>
+              <div class="drop-zone" data-drop-container data-single="true"
+                data-group="interview">
+                <span class="drop-placeholder">Drop Carla’s answer here</span>
+              </div>
+            </div>
+
+            <div class="match-row" data-answer="difficult">
+              <span class="prompt-label">
+                What is one difficult thing about your job?
+              </span>
+              <div class="drop-zone" data-drop-container data-single="true"
+                data-group="interview">
+                <span class="drop-placeholder">Drop Carla’s answer here</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feedback" id="activity-5-feedback" aria-live="polite"></div>
+
+        <div class="personal-response" id="personal-response">
+          <h3>Your turn</h3>
+          <p>
+            Answer every question. You may write about your own job, studies or
+            an imaginary professional situation.
+          </p>
+
+          <div class="response-grid">
+            <div class="response-item">
+              <label for="answer-role">What do you do?</label>
+              <textarea id="answer-role"
+                placeholder="I work as... / I’m a... / I study..."></textarea>
+            </div>
+
+            <div class="response-item">
+              <label for="answer-employer">Who do you work for?</label>
+              <textarea id="answer-employer"
+                placeholder="I work for... / I work for myself..."></textarea>
+            </div>
+
+            <div class="response-item">
+              <label for="answer-deal">What do you deal with?</label>
+              <textarea id="answer-deal"
+                placeholder="I deal with..."></textarea>
+            </div>
+
+            <div class="response-item">
+              <label for="answer-current">
+                What are you working on at the moment?
+              </label>
+              <textarea id="answer-current"
+                placeholder="I’m working on..."></textarea>
+            </div>
+
+            <div class="response-item">
+              <label for="answer-difficult">
+                What is one difficult thing about your job?
+              </label>
+              <textarea id="answer-difficult"
+                placeholder="One difficult thing about my job is..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="completion-panel" id="completion-panel">
+          <h3>Review complete!</h3>
+          <p>
+            Excellent! You recycled job collocations, sentence patterns, reading
+            strategies and the contrast between routines and temporary situations.
+          </p>
+
+          <div class="completion-actions">
+            <button class="button secondary" type="button" id="restart-activity">
+              Start again
+            </button>
+            <a class="button pink" href="../../practice-hub/">
+              Return to Practice Hub
+            </a>
+          </div>
+        </div>
+
+        <div class="page-navigation" id="activity-5-navigation">
+          <button class="button secondary" type="button" data-previous>
+            ← Previous
+          </button>
+
+          <div class="right-actions">
+            <button class="button" type="button" id="check-interview">
+              Check matches
+            </button>
+            <button class="button pink" type="button" id="complete-review" disabled>
+              Complete review
+            </button>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Teacher Loram · Online Review · What Do You Do?
+    </div>
+  </footer>
+
+  <script>
+    const pages = [...document.querySelectorAll(".activity-page")];
+    const pageTitles = pages.map((page) => page.dataset.title);
+    let currentPage = 0;
+
+    function updatePageInterface() {
+      pages.forEach((page, index) => {
+        page.classList.toggle("active", index === currentPage);
+      });
+
+      document.getElementById("page-label").textContent =
+        `${currentPage + 1} of ${pages.length}`;
+      document.getElementById("page-name").textContent =
+        pageTitles[currentPage];
+      document.getElementById("progress-bar").style.width =
+        `${((currentPage + 1) / pages.length) * 100}%`;
+
+      window.scrollTo({
+        top: document.querySelector(".page-shell").offsetTop - 82,
+        behavior: "smooth"
+      });
+    }
+
+    document.querySelectorAll("[data-next]").forEach((button) => {
+      button.addEventListener("click", () => {
+        if (currentPage < pages.length - 1) {
+          currentPage += 1;
+          updatePageInterface();
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-previous]").forEach((button) => {
+      button.addEventListener("click", () => {
+        if (currentPage > 0) {
+          currentPage -= 1;
+          updatePageInterface();
+        }
+      });
+    });
+
+    // ---------------------------------------------------------------
+    // Generic drag + tap interaction
+    // ---------------------------------------------------------------
+    let draggedElement = null;
+    let selectedElement = null;
+
+    const draggableSelector = ".drag-card, .word-token";
+    const containers = [...document.querySelectorAll("[data-drop-container]")];
+    const draggableElements = [...document.querySelectorAll(draggableSelector)];
+
+    function containerGroup(container) {
+      return container.dataset.group || "";
+    }
+
+    function elementGroup(element) {
+      return element.dataset.group || "";
+    }
+
+    function isLocked(element) {
+      return Boolean(
+        element.closest("[data-locked='true']") ||
+        element.disabled
+      );
+    }
+
+    function clearSelected() {
+      if (selectedElement) {
+        selectedElement.classList.remove("selected");
+      }
+
+      selectedElement = null;
+      containers.forEach((container) => {
+        container.classList.remove("tap-target");
+      });
+    }
+
+    function addPlaceholder(container) {
+      if (
+        container.classList.contains("drop-zone") &&
+        !container.querySelector(draggableSelector) &&
+        !container.querySelector(".drop-placeholder")
+      ) {
+        const placeholder = document.createElement("span");
+        placeholder.className = "drop-placeholder";
+        placeholder.textContent =
+          container.closest("#interview-grid")
+            ? "Drop Carla’s answer here"
+            : "Drop an ending here";
+        container.appendChild(placeholder);
+      }
+    }
+
+    function removePlaceholder(container) {
+      const placeholder = container.querySelector(".drop-placeholder");
+
+      if (placeholder) {
+        placeholder.remove();
+      }
+    }
+
+    function placeElement(element, destination) {
+      if (!element || !destination || isLocked(element)) return;
+
+      if (elementGroup(element) !== containerGroup(destination)) return;
+
+      const origin = element.parentElement;
+
+      if (destination.dataset.single === "true") {
+        const existing = destination.querySelector(draggableSelector);
+
+        if (existing && existing !== element) {
+          removePlaceholder(origin);
+          origin.appendChild(existing);
+          addPlaceholder(destination);
+        }
+      }
+
+      removePlaceholder(destination);
+      destination.appendChild(element);
+      addPlaceholder(origin);
+      clearSelected();
+    }
+
+    draggableElements.forEach((element) => {
+      element.addEventListener("dragstart", (event) => {
+        if (isLocked(element)) {
+          event.preventDefault();
+          return;
+        }
+
+        draggedElement = element;
+        element.classList.add("dragging");
+        event.dataTransfer.effectAllowed = "move";
+        event.dataTransfer.setData("text/plain", element.dataset.id || "");
+      });
+
+      element.addEventListener("dragend", () => {
+        element.classList.remove("dragging");
+        draggedElement = null;
+
+        containers.forEach((container) => {
+          container.classList.remove("drag-over");
+        });
+      });
+
+      element.addEventListener("click", (event) => {
+        event.stopPropagation();
+
+        if (isLocked(element)) return;
+
+        if (selectedElement === element) {
+          clearSelected();
+          return;
+        }
+
+        clearSelected();
+        selectedElement = element;
+        element.classList.add("selected");
+
+        containers
+          .filter((container) =>
+            containerGroup(container) === elementGroup(element)
+          )
+          .forEach((container) => {
+            container.classList.add("tap-target");
+          });
+      });
+    });
+
+    containers.forEach((container) => {
+      container.addEventListener("dragover", (event) => {
+        if (
+          draggedElement &&
+          elementGroup(draggedElement) === containerGroup(container)
+        ) {
+          event.preventDefault();
+          event.dataTransfer.dropEffect = "move";
+          container.classList.add("drag-over");
+        }
+      });
+
+      container.addEventListener("dragleave", () => {
+        container.classList.remove("drag-over");
+      });
+
+      container.addEventListener("drop", (event) => {
+        event.preventDefault();
+        container.classList.remove("drag-over");
+        placeElement(draggedElement, container);
+      });
+
+      container.addEventListener("click", (event) => {
+        if (event.target.closest(draggableSelector)) return;
+
+        if (selectedElement) {
+          placeElement(selectedElement, container);
+        }
+      });
+    });
+
+    // ---------------------------------------------------------------
+    // Activity 1
+    // ---------------------------------------------------------------
+    const collocationRows = [
+      ...document.querySelectorAll("#collocation-grid .match-row")
+    ];
+    let collocationsCorrect = false;
+
+    document.getElementById("check-collocations").addEventListener("click", () => {
+      const feedback = document.getElementById("activity-1-feedback");
+      const incomplete = collocationRows.some(
+        (row) => !row.querySelector(draggableSelector)
+      );
+
+      collocationRows.forEach((row) => {
+        row.classList.remove("correct", "incorrect");
+      });
+
+      if (incomplete) {
+        feedback.className = "feedback";
+        feedback.textContent =
+          "Use every card before checking your answers.";
+        return;
+      }
+
+      let allCorrect = true;
+
+      collocationRows.forEach((row) => {
+        const card = row.querySelector(draggableSelector);
+        const correct = card.dataset.id === row.dataset.answer;
+
+        row.classList.add(correct ? "correct" : "incorrect");
+
+        if (!correct) {
+          allCorrect = false;
+        }
+      });
+
+      if (!allCorrect) {
+        feedback.className = "feedback";
+        feedback.textContent =
+          "Try again. Think about the complete phrase, not only the individual words.";
+        return;
+      }
+
+      collocationsCorrect = true;
+      feedback.className = "feedback success";
+      feedback.textContent =
+        "Great! These words are normally used together. Complete the sentence below.";
+      document.getElementById("activity-1-extension").classList.add("show");
+      document.getElementById("check-collocations").disabled = true;
+
+      collocationRows.forEach((row) => {
+        row.dataset.locked = "true";
+        row.querySelector(draggableSelector).draggable = false;
+      });
+    });
+
+    const extensionInput = document.getElementById("job-extension");
+
+    extensionInput.addEventListener("input", () => {
+      const nextButton =
+        document.querySelector('[data-page="0"] [data-next]');
+
+      nextButton.disabled =
+        !collocationsCorrect || extensionInput.value.trim().length < 4;
+    });
+
+    // ---------------------------------------------------------------
+    // Activity 2
+    // ---------------------------------------------------------------
+    const patternRows = [
+      ...document.querySelectorAll("#pattern-list .pattern-row")
+    ];
+
+    function updatePatternProgress() {
+      const completed = patternRows.filter(
+        (row) => row.classList.contains("correct")
+      ).length;
+
+      const feedback = document.getElementById("activity-2-feedback");
+      feedback.className =
+        completed === patternRows.length
+          ? "feedback success"
+          : "feedback";
+
+      feedback.textContent =
+        completed === patternRows.length
+          ? "Excellent! All ten patterns are correct."
+          : `${completed} of ${patternRows.length} patterns complete.`;
+
+      document.querySelector('[data-page="1"] [data-next]').disabled =
+        completed !== patternRows.length;
+    }
+
+    patternRows.forEach((row) => {
+      const select = row.querySelector("select");
+      const feedback = row.querySelector(".pattern-feedback");
+
+      select.addEventListener("change", () => {
+        row.classList.remove("correct", "incorrect");
+
+        if (!select.value) {
+          feedback.textContent = "";
+          updatePatternProgress();
+          return;
+        }
+
+        if (select.value === row.dataset.answer) {
+          row.classList.add("correct");
+          feedback.textContent = `✓ ${row.dataset.pattern}`;
+          select.disabled = true;
+        } else {
+          row.classList.add("incorrect");
+          feedback.textContent =
+            "Try again. Think about the complete pattern.";
+        }
+
+        updatePatternProgress();
+      });
+    });
+
+    // ---------------------------------------------------------------
+    // Activity 3
+    // ---------------------------------------------------------------
+    document.querySelectorAll("[data-hint-button]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const row = button.closest(".builder-row");
+        const hint = row.querySelector(".sentence-hint");
+        const visible = hint.classList.toggle("show");
+        button.textContent = visible ? "Hide hint" : "Show hint";
+      });
+    });
+
+    const builderRows = [...document.querySelectorAll(".builder-row")];
+
+    document.getElementById("check-sentences").addEventListener("click", () => {
+      const feedback = document.getElementById("activity-3-feedback");
+      const incomplete = builderRows.some((row) => {
+        const pool = row.querySelector(".token-pool");
+        return pool.querySelector(".word-token");
+      });
+
+      builderRows.forEach((row) => {
+        row.classList.remove("correct", "incorrect");
+        row.querySelector(".builder-feedback").textContent = "";
+      });
+
+      if (incomplete) {
+        feedback.className = "feedback";
+        feedback.textContent =
+          "Move every word block into an answer strip before checking.";
+        return;
+      }
+
+      let allCorrect = true;
+
+      builderRows.forEach((row) => {
+        const answer = [...row.querySelectorAll(".answer-strip .word-token")]
+          .map((token) => token.dataset.id)
+          .join("|");
+
+        const correct = answer === row.dataset.answer;
+        row.classList.add(correct ? "correct" : "incorrect");
+
+        if (correct) {
+          row.dataset.locked = "true";
+          row.querySelectorAll(".word-token").forEach((token) => {
+            token.draggable = false;
+          });
+          row.querySelector(".builder-feedback").textContent = "Correct!";
+        } else {
+          allCorrect = false;
+          row.querySelector(".builder-feedback").textContent =
+            "Try again. Check the subject, verb and complement.";
+        }
+      });
+
+      if (!allCorrect) {
+        feedback.className = "feedback";
+        feedback.textContent =
+          "Some sentences need another look. Use the hints when necessary.";
+        return;
+      }
+
+      feedback.className = "feedback success";
+      feedback.textContent =
+        "Excellent! English sentences normally need a clear subject, verb and complement.";
+      document.getElementById("check-sentences").disabled = true;
+      document.querySelector('[data-page="2"] [data-next]').disabled = false;
+    });
+
+    // ---------------------------------------------------------------
+    // Activity 4
+    // ---------------------------------------------------------------
+    const targetCollocations = [
+      ...document.querySelectorAll(".target-collocation")
+    ];
+
+    function updateCollocationCounter() {
+      const selected = targetCollocations.filter((item) =>
+        item.classList.contains("selected")
+      ).length;
+
+      document.getElementById("collocation-counter").textContent =
+        `${Math.min(selected, 6)} of 6 expressions selected`;
+    }
+
+    targetCollocations.forEach((item) => {
+      item.setAttribute("role", "button");
+      item.setAttribute("tabindex", "0");
+
+      const toggle = () => {
+        item.classList.toggle("selected");
+        updateCollocationCounter();
+      };
+
+      item.addEventListener("click", toggle);
+      item.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          toggle();
+        }
+      });
+    });
+
+    const readingQuestions = [
+      ...document.querySelectorAll("#reading-questions .question")
+    ];
+
+    document.getElementById("check-reading").addEventListener("click", () => {
+      const feedback = document.getElementById("activity-4-feedback");
+
+      const unanswered = readingQuestions.some(
+        (question) =>
+          !question.querySelector('input[type="radio"]:checked')
+      );
+
+      const selectedCollocations = targetCollocations.filter((item) =>
+        item.classList.contains("selected")
+      ).length;
+
+      const tenseCards = [
+        ...document.querySelectorAll(
+          '#tense-bank .drag-card, [data-category-zone] .drag-card'
+        )
+      ];
+
+      const cardsInBank = document.querySelectorAll(
+        "#tense-bank .drag-card"
+      ).length;
+
+      if (unanswered || selectedCollocations < 6 || cardsInBank > 0) {
+        feedback.className = "feedback";
+        feedback.textContent =
+          "Complete all five questions, select six expressions and sort every sentence.";
+        return;
+      }
+
+      let questionsCorrect = true;
+
+      readingQuestions.forEach((question) => {
+        const selected =
+          question.querySelector('input[type="radio"]:checked');
+        const correctAnswer = question.dataset.answer;
+
+        question.querySelectorAll(".option").forEach((option) => {
+          option.classList.remove("correct", "incorrect");
+          const input = option.querySelector("input");
+
+          if (input.value === correctAnswer) {
+            option.classList.add("correct");
+          }
+
+          if (input.checked && input.value !== correctAnswer) {
+            option.classList.add("incorrect");
+          }
+        });
+
+        if (selected.value !== correctAnswer) {
+          questionsCorrect = false;
+        }
+      });
+
+      let categoriesCorrect = true;
+
+      tenseCards.forEach((card) => {
+        card.classList.remove("category-wrong");
+        const categoryBox = card.closest("[data-category-zone]");
+        const correct =
+          categoryBox &&
+          categoryBox.dataset.categoryZone === card.dataset.category;
+
+        if (!correct) {
+          categoriesCorrect = false;
+          card.classList.add("category-wrong");
+        }
+      });
+
+      if (!questionsCorrect || !categoriesCorrect) {
+        feedback.className = "feedback";
+        feedback.textContent =
+          "Try again. Correct the highlighted answers and check the tense categories.";
+        return;
+      }
+
+      feedback.className = "feedback success";
+      feedback.textContent =
+        "Great reading! You identified the main ideas, collocations and tense contrast.";
+      document.getElementById("check-reading").disabled = true;
+      document.querySelector('[data-page="3"] [data-next]').disabled = false;
+
+      readingQuestions.forEach((question) => {
+        question.querySelectorAll("input").forEach((input) => {
+          input.disabled = true;
+        });
+      });
+
+      document.querySelectorAll(
+        '#tense-bank .drag-card, [data-category-zone] .drag-card'
+      ).forEach((card) => {
+        card.draggable = false;
+      });
+
+      document.querySelector(".category-layout").dataset.locked = "true";
+    });
+
+    // ---------------------------------------------------------------
+    // Activity 5
+    // ---------------------------------------------------------------
+    const interviewRows = [
+      ...document.querySelectorAll("#interview-grid .match-row")
+    ];
+    let interviewCorrect = false;
+
+    document.getElementById("check-interview").addEventListener("click", () => {
+      const feedback = document.getElementById("activity-5-feedback");
+      const incomplete = interviewRows.some(
+        (row) => !row.querySelector(".drag-card")
+      );
+
+      interviewRows.forEach((row) => {
+        row.classList.remove("correct", "incorrect");
+      });
+
+      if (incomplete) {
+        feedback.className = "feedback";
+        feedback.textContent =
+          "Match all five answers before checking.";
+        return;
+      }
+
+      let allCorrect = true;
+
+      interviewRows.forEach((row) => {
+        const card = row.querySelector(".drag-card");
+        const correct = card.dataset.id === row.dataset.answer;
+        row.classList.add(correct ? "correct" : "incorrect");
+
+        if (!correct) {
+          allCorrect = false;
+        }
+      });
+
+      if (!allCorrect) {
+        feedback.className = "feedback";
+        feedback.textContent =
+          "Try again. Look at the grammar and meaning of each question.";
+        return;
+      }
+
+      interviewCorrect = true;
+      feedback.className = "feedback success";
+      feedback.textContent =
+        "Excellent! Now answer the same questions about you.";
+      document.getElementById("personal-response").classList.add("show");
+      document.getElementById("check-interview").disabled = true;
+
+      interviewRows.forEach((row) => {
+        row.dataset.locked = "true";
+        row.querySelector(".drag-card").draggable = false;
+      });
+    });
+
+    const responseFields = [
+      ...document.querySelectorAll("#personal-response textarea")
+    ];
+
+    function updateFinalButton() {
+      const complete =
+        interviewCorrect &&
+        responseFields.every(
+          (field) => field.value.trim().length >= 3
+        );
+
+      document.getElementById("complete-review").disabled = !complete;
+    }
+
+    responseFields.forEach((field) => {
+      field.addEventListener("input", updateFinalButton);
+    });
+
+    document.getElementById("complete-review").addEventListener("click", () => {
+      document.getElementById("completion-panel").classList.add("show");
+      document.getElementById("activity-5-navigation").style.display = "none";
+      document.getElementById("progress-bar").style.width = "100%";
+      document.getElementById("page-label").textContent = "5 of 5 · Complete";
+      document.getElementById("page-name").textContent = "Review finished";
+      document.getElementById("completion-panel").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    });
+
+    document.getElementById("restart-activity").addEventListener("click", () => {
+      window.location.reload();
+    });
+
+    updatePatternProgress();
+    updateCollocationCounter();
+    updatePageInterface();
+  </script>
+</body>
+</html>

@@ -38,3 +38,6 @@ http://localhost:8000
 - `docs/DEPLOYMENT.md`
 - `docs/ADD_NEW_ACTIVITY.md`
 - `docs/EDIT_WEBSITE_CONTENT.md`
+
+- `docs/UPDATE_MEET_V3.md` — nova página Meet the Teacher
+- `docs/IMAGE_MANIFEST.md` — curadoria das imagens
