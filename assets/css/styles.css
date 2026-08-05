@@ -1219,3 +1219,8 @@ h3 {
 .activity-card.shopping-card {
   border-top: 7px solid var(--pink);
 }
+
+
+.activity-card.possessions-card {
+  border-top: 7px solid var(--orange);
+}

@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="A four-page B1 vocabulary, grammar and reading application about possessions, decluttering and minimalism.">
+  <title>What Stays, What Goes? | Teacher Loram</title>
+  <link rel="icon" href="../../assets/img/teacher-loram-logo.png">
+
+  <style>
+    :root {
+      --navy: #0a0655;
+      --green: #7cf29d;
+      --green-strong: #00b95c;
+      --pink: #eb0561;
+      --pink-soft: #ff92bb;
+      --orange: #ff7a32;
+      --yellow: #ffd983;
+      --purple: #7676e5;
+      --cream: #f8f4eb;
+      --ink: #2b2d42;
+      --muted: #676b7d;
+      --border: rgba(10, 6, 85, 0.14);
+      --success: #08793f;
+      --success-bg: #edfff4;
+      --danger: #a3154f;
+      --danger-bg: #fff1f6;
+      --shadow: 0 20px 55px rgba(10, 6, 85, 0.13);
+      --content: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 4% 2%, rgba(124, 242, 157, 0.45), transparent 29rem),
+        radial-gradient(circle at 96% 2%, rgba(255, 146, 187, 0.42), transparent 30rem),
+        radial-gradient(circle at 82% 96%, rgba(255, 122, 50, 0.27), transparent 26rem),
+        linear-gradient(180deg, #faf0e3 0%, #f8f4eb 52%, #f3e7d8 100%);
+    }
+
+    button,
+    select,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      touch-action: manipulation;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: min(var(--content), calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .site-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--border);
+      background: rgba(250, 240, 227, 0.92);
+      backdrop-filter: blur(16px);
+    }
+
+    .site-bar-inner {
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand img {
+      display: block;
+      width: 245px;
+      max-height: 78px;
+      object-fit: contain;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      padding: 0 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: white;
+      color: var(--navy);
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .hero {
+      padding: clamp(2.8rem, 6vw, 5rem) 0 1.6rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      margin-bottom: 0.95rem;
+      padding: 0.54rem 0.8rem;
+      border-radius: 999px;
+      background: white;
+      color: var(--navy);
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 22px rgba(10, 6, 85, 0.08);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      color: var(--navy);
+    }
+
+    h1 {
+      max-width: 13ch;
+      margin: 0;
+      font-size: clamp(2.8rem, 7vw, 5.8rem);
+      line-height: 0.95;
+      letter-spacing: -0.055em;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4.5vw, 3.35rem);
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      line-height: 1.3;
+    }
+
+    h4 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .hero p {
+      max-width: 850px;
+      margin: 1.1rem 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.2rem;
+    }
+
+    .skill-tags span {
+      padding: 0.42rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: white;
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 850;
+    }
+
+    .progress-panel {
+      position: sticky;
+      top: 104px;
+      z-index: 30;
+      margin-bottom: 1rem;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      background: rgba(255, 248, 238, 0.96);
+      box-shadow: 0 12px 30px rgba(10, 6, 85, 0.09);
+      backdrop-filter: blur(14px);
+    }
+
+    .progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.7rem;
+      color: var(--navy);
+      font-weight: 900;
+    }
+
+    .progress-track {
+      height: 11px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e8e3ef;
+    }
+
+    .progress-bar {
+      width: 25%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--green-strong), var(--orange), var(--pink));
+      transition: width 0.25s ease;
+    }
+
+    .page-shell {
+      padding-bottom: 5rem;
+    }
+
+    .activity-page {
+      display: none;
+      min-height: 680px;
+      padding: clamp(1.35rem, 3.5vw, 2.5rem);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.98), rgba(255,252,246,0.96));
+      box-shadow: var(--shadow);
+      animation: enter 0.22s ease;
+    }
+
+    .activity-page.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    @keyframes enter {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-kicker {
+      margin: 0 0 0.55rem;
+      color: var(--pink);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .page-intro {
+      max-width: 860px;
+      margin: 0.9rem 0 1.35rem;
+      color: var(--muted);
+      line-height: 1.68;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 1.1rem;
+      border: 0;
+      border-radius: 12px;
+      background: var(--navy);
+      color: white;
+      font-weight: 850;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 10px 22px rgba(10, 6, 85, 0.15);
+    }
+
+    .button.pink {
+      background: var(--pink);
+    }
+
+    .button.orange {
+      background: var(--orange);
+    }
+
+    .button.secondary {
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--navy);
+      box-shadow: none;
+    }
+
+    .button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .page-navigation {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      margin-top: auto;
+      padding-top: 1.5rem;
+    }
+
+    .page-navigation .right-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.65rem;
+    }
+
+    .feedback {
+      min-height: 1.45rem;
+      margin: 0.85rem 0 0;
+      color: var(--danger);
+      font-weight: 780;
+      line-height: 1.5;
+    }
+
+    .feedback.success {
+      color: var(--success);
+    }
+
+    .question-list {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .question {
+      padding: 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: white;
+    }
+
+    .question p {
+      margin: 0;
+      color: var(--navy);
+      font-weight: 850;
+      line-height: 1.48;
+    }
+
+    .options {
+      display: grid;
+      gap: 0.48rem;
+      margin-top: 0.72rem;
+    }
+
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.58rem;
+      padding: 0.7rem 0.78rem;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      line-height: 1.42;
+    }
+
+    .option input {
+      margin-top: 0.2rem;
+      accent-color: var(--navy);
+    }
+
+    .option.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .option.incorrect {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    /* Page 1 — Listing lab */
+    .listing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .listing-card {
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: #faf9fd;
+    }
+
+    .item-icon {
+      display: grid;
+      place-items: center;
+      width: 3rem;
+      height: 3rem;
+      margin-bottom: 0.75rem;
+      border-radius: 14px;
+      background: white;
+      font-size: 1.55rem;
+      box-shadow: 0 7px 16px rgba(10, 6, 85, 0.07);
+    }
+
+    .listing-card p {
+      margin: 0.45rem 0 0.9rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .listing-fields {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .listing-fields label {
+      color: var(--navy);
+      font-size: 0.84rem;
+      font-weight: 850;
+    }
+
+    .listing-fields select {
+      width: 100%;
+      min-height: 44px;
+      margin-top: 0.32rem;
+      padding: 0 0.72rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: white;
+    }
+
+    .listing-card.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .listing-card.incorrect {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .mini-feedback {
+      min-height: 1rem;
+      margin-top: 0.65rem;
+      color: var(--danger);
+      font-size: 0.84rem;
+      font-weight: 780;
+    }
+
+    .listing-card.correct .mini-feedback {
+      color: var(--success);
+    }
+
+    /* Page 2 — Timeline detective */
+    .timeline-layout {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.78fr) minmax(0, 1.22fr);
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .timeline-rules {
+      position: sticky;
+      top: 188px;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: #faf9fd;
+    }
+
+    .rule-strip {
+      display: grid;
+      gap: 0.65rem;
+      margin-top: 0.9rem;
+    }
+
+    .rule-card {
+      padding: 0.75rem;
+      border-radius: 13px;
+      background: white;
+      line-height: 1.48;
+    }
+
+    .rule-card strong {
+      color: var(--navy);
+    }
+
+    .case-list {
+      display: grid;
+      gap: 0.78rem;
+    }
+
+    .case-card {
+      padding: 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: white;
+    }
+
+    .case-head {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .case-number {
+      display: grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--navy);
+      color: white;
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
+    .case-card h3 {
+      font-size: 1rem;
+    }
+
+    .case-card > p {
+      margin: 0.65rem 0 0.78rem;
+      color: var(--muted);
+      line-height: 1.52;
+    }
+
+    .case-card select {
+      width: 100%;
+      min-height: 46px;
+      padding: 0 0.72rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: white;
+    }
+
+    .case-card.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .case-card.incorrect {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    /* Page 3 — Reading */
+    .reading-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(330px, 0.96fr);
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .reading-card {
+      position: sticky;
+      top: 188px;
+      padding: clamp(1rem, 2.8vw, 1.6rem);
+      border-left: 8px solid var(--green-strong);
+      border-radius: 0 20px 20px 0;
+      background: #faf9fd;
+    }
+
+    .reading-card h3 {
+      margin-bottom: 0.9rem;
+    }
+
+    .reading-card p {
+      margin: 0;
+      line-height: 1.75;
+    }
+
+    .reading-card p + p {
+      margin-top: 0.95rem;
+    }
+
+    .highlight {
+      padding: 0.03rem 0.16rem;
+      border-radius: 4px;
+      background: rgba(124, 242, 157, 0.34);
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .evidence-box,
+    .vocab-box {
+      margin-top: 1rem;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: #faf9fd;
+    }
+
+    .evidence-box p,
+    .vocab-box p {
+      margin: 0.45rem 0 0.85rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .evidence-list {
+      display: grid;
+      gap: 0.58rem;
+    }
+
+    .evidence-chip {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.72rem;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: white;
+      line-height: 1.45;
+    }
+
+    .evidence-chip input {
+      margin-top: 0.22rem;
+      accent-color: var(--green-strong);
+    }
+
+    .vocab-grid {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .vocab-row {
+      display: grid;
+      grid-template-columns: minmax(130px, 0.42fr) minmax(0, 1.58fr);
+      gap: 0.7rem;
+      align-items: center;
+      padding: 0.74rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: white;
+    }
+
+    .vocab-row strong {
+      color: var(--navy);
+    }
+
+    .vocab-row select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 0.72rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: white;
+    }
+
+    .vocab-row.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .vocab-row.incorrect {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    /* Page 4 — Moving day */
+    .decision-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(240px, 0.82fr);
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .decision-card {
+      min-height: 455px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(1.3rem, 4vw, 2.5rem);
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(255,146,187,.2), transparent 13rem),
+        var(--navy);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    .decision-number {
+      color: var(--green);
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .decision-card h3 {
+      margin-top: 0.7rem;
+      color: white;
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+    }
+
+    .decision-card p {
+      margin: 0.85rem 0 0;
+      color: rgba(255,255,255,.76);
+      line-height: 1.65;
+    }
+
+    .decision-options {
+      display: grid;
+      gap: 0.65rem;
+      margin-top: 1.2rem;
+    }
+
+    .decision-button {
+      padding: 0.82rem;
+      border: 2px solid rgba(255,255,255,.2);
+      border-radius: 13px;
+      background: rgba(255,255,255,.08);
+      color: white;
+      font-weight: 800;
+      line-height: 1.4;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .decision-button:hover:not(:disabled) {
+      border-color: var(--green);
+      background: rgba(255,255,255,.13);
+    }
+
+    .decision-button.correct-choice {
+      border-color: var(--green);
+      background: rgba(124,242,157,.18);
+    }
+
+    .decision-button.wrong-choice {
+      border-color: var(--pink-soft);
+      background: rgba(255,146,187,.16);
+    }
+
+    .decision-feedback {
+      min-height: 3.1rem;
+      margin-top: 1rem;
+      color: var(--green);
+      font-weight: 800;
+      line-height: 1.55;
+    }
+
+    .score-card {
+      position: sticky;
+      top: 188px;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: #faf9fd;
+    }
+
+    .smart-score {
+      display: grid;
+      place-items: center;
+      width: 150px;
+      height: 150px;
+      margin: 1rem auto;
+      border: 10px solid rgba(10,6,85,.11);
+      border-radius: 50%;
+      background: white;
+      color: var(--navy);
+      font-size: 1.8rem;
+      font-weight: 950;
+    }
+
+    .score-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+      text-align: center;
+    }
+
+    .exit-ticket {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: #fff7df;
+    }
+
+    .exit-ticket.show {
+      display: block;
+    }
+
+    .exit-ticket label {
+      display: block;
+      color: var(--navy);
+      font-weight: 850;
+      line-height: 1.5;
+    }
+
+    .exit-ticket textarea {
+      width: 100%;
+      min-height: 90px;
+      margin-top: 0.65rem;
+      padding: 0.75rem;
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      background: white;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .completion-panel {
+      display: none;
+      margin-top: 1.2rem;
+      padding: clamp(1.3rem, 3vw, 2rem);
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(124,242,157,.22), transparent 14rem),
+        var(--navy);
+      color: white;
+      text-align: center;
+    }
+
+    .completion-panel.show {
+      display: block;
+    }
+
+    .completion-panel h3 {
+      color: white;
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+    }
+
+    .completion-panel p {
+      max-width: 690px;
+      margin: 0.7rem auto 0;
+      color: rgba(255,255,255,.78);
+      line-height: 1.6;
+    }
+
+    .completion-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.7rem;
+      margin-top: 1rem;
+    }
+
+    .footer {
+      padding: 2rem 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 960px) {
+      .timeline-layout,
+      .reading-layout,
+      .decision-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-rules,
+      .reading-card,
+      .score-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .site-bar-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        min-height: auto;
+        padding-block: 0.9rem;
+      }
+
+      .brand img {
+        width: 195px;
+        max-height: 68px;
+      }
+
+      .progress-panel {
+        top: 142px;
+      }
+
+      .listing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .vocab-row {
+        grid-template-columns: 1fr;
+      }
+
+      .page-navigation {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .page-navigation .button,
+      .page-navigation .right-actions,
+      .page-navigation .right-actions .button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-bar">
+    <div class="container site-bar-inner">
+      <a class="brand" href="../../" aria-label="Teacher Loram home">
+        <img src="../../assets/img/teacher-loram-logo.png" alt="Teacher Loram">
+      </a>
+
+      <nav class="nav-actions" aria-label="Activity navigation">
+        <a class="nav-link" href="../../practice-hub/">← Practice Hub</a>
+        <a class="nav-link" href="../../">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero">
+      <span class="eyebrow">B1 Vocabulary, Grammar & Reading</span>
+      <h1>What Stays, What Goes?</h1>
+
+      <p>
+        Apply the language of possessions and minimalism in four new contexts:
+        create second-hand listings, investigate ownership timelines, read about
+        a one-year decluttering experiment and make decisions for moving day.
+      </p>
+
+      <div class="skill-tags">
+        <span>barely used</span>
+        <span>worn out</span>
+        <span>hand-me-down</span>
+        <span>repairable</span>
+        <span>hold on to</span>
+        <span>part with</span>
+        <span>for / since</span>
+        <span>ever / never</span>
+      </div>
+    </section>
+
+    <section class="container page-shell">
+      <div class="progress-panel">
+        <div class="progress-top">
+          <span id="page-label">1 of 4</span>
+          <span id="page-name">Second-hand listing lab</span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+      </div>
+
+      <!-- PAGE 1 -->
+      <section class="activity-page active" data-page="0"
+        data-title="Second-hand listing lab">
+        <p class="page-kicker">Activity 1 · Vocabulary application</p>
+        <h2>Second-hand listing lab</h2>
+
+        <p class="page-intro">
+          Six people want to sell, donate, repair or recycle an object. Read each
+          description and choose the best condition label and the most sensible
+          action. This activity expands the class vocabulary beyond basic
+          “old” and “new.”
+        </p>
+
+        <div class="listing-grid" id="listing-grid">
+          <article class="listing-card" data-condition="barely-used" data-action="sell">
+            <div class="item-icon">🎧</div>
+            <h3>Wireless headphones</h3>
+            <p>
+              Lara bought them last month and used them twice. They work perfectly
+              and have no marks.
+            </p>
+            <div class="listing-fields">
+              <label>
+                Condition
+                <select class="condition-select">
+                  <option value="">Choose</option>
+                  <option value="brand-new">brand-new</option>
+                  <option value="barely-used">barely used</option>
+                  <option value="worn-out">worn out</option>
+                  <option value="outdated">outdated</option>
+                </select>
+              </label>
+              <label>
+                Best action
+                <select class="action-select">
+                  <option value="">Choose</option>
+                  <option value="sell">sell them online</option>
+                  <option value="repair">have them repaired</option>
+                  <option value="recycle">recycle them responsibly</option>
+                  <option value="keep">hold on to them for sentimental reasons</option>
+                </select>
+              </label>
+            </div>
+            <div class="mini-feedback"></div>
+          </article>
+
+          <article class="listing-card" data-condition="worn-out" data-action="recycle">
+            <div class="item-icon">👟</div>
+            <h3>Running shoes</h3>
+            <p>
+              They have holes in the soles, the material is torn and they are no
+              longer safe to wear.
+            </p>
+            <div class="listing-fields">
+              <label>
+                Condition
+                <select class="condition-select">
+                  <option value="">Choose</option>
+                  <option value="in-good-condition">in good condition</option>
+                  <option value="barely-used">barely used</option>
+                  <option value="worn-out">worn out</option>
+                  <option value="brand-new">brand-new</option>
+                </select>
+              </label>
+              <label>
+                Best action
+                <select class="action-select">
+                  <option value="">Choose</option>
+                  <option value="sell">sell them for a high price</option>
+                  <option value="donate">donate them as they are</option>
+                  <option value="recycle">recycle them responsibly</option>
+                  <option value="keep">keep wearing them</option>
+                </select>
+              </label>
+            </div>
+            <div class="mini-feedback"></div>
+          </article>
+
+          <article class="listing-card" data-condition="repairable" data-action="repair">
+            <div class="item-icon">🪑</div>
+            <h3>Wooden chair</h3>
+            <p>
+              One leg is loose, but the wood is strong. A carpenter can fix it
+              cheaply.
+            </p>
+            <div class="listing-fields">
+              <label>
+                Condition
+                <select class="condition-select">
+                  <option value="">Choose</option>
+                  <option value="damaged">damaged beyond use</option>
+                  <option value="repairable">repairable</option>
+                  <option value="outdated">outdated</option>
+                  <option value="barely-used">barely used</option>
+                </select>
+              </label>
+              <label>
+                Best action
+                <select class="action-select">
+                  <option value="">Choose</option>
+                  <option value="repair">have it repaired</option>
+                  <option value="throw">throw it away immediately</option>
+                  <option value="sell">advertise it as brand-new</option>
+                  <option value="recycle">put it in electronic recycling</option>
+                </select>
+              </label>
+            </div>
+            <div class="mini-feedback"></div>
+          </article>
+
+          <article class="listing-card" data-condition="hand-me-down" data-action="keep">
+            <div class="item-icon">⌚</div>
+            <h3>Grandfather’s watch</h3>
+            <p>
+              It does not have much market value, but it has been in the family
+              for three generations.
+            </p>
+            <div class="listing-fields">
+              <label>
+                Best description
+                <select class="condition-select">
+                  <option value="">Choose</option>
+                  <option value="hand-me-down">a family hand-me-down</option>
+                  <option value="outdated">a useless outdated object</option>
+                  <option value="barely-used">a barely used purchase</option>
+                  <option value="worn-out">a worn-out everyday object</option>
+                </select>
+              </label>
+              <label>
+                Best action
+                <select class="action-select">
+                  <option value="">Choose</option>
+                  <option value="sell">sell it quickly</option>
+                  <option value="keep">hold on to it because of its sentimental value</option>
+                  <option value="donate">donate it without asking the family</option>
+                  <option value="recycle">recycle it as ordinary metal</option>
+                </select>
+              </label>
+            </div>
+            <div class="mini-feedback"></div>
+          </article>
+
+          <article class="listing-card" data-condition="outdated" data-action="recycle">
+            <div class="item-icon">💻</div>
+            <h3>Desktop computer</h3>
+            <p>
+              It is fifteen years old, cannot run modern software and takes up a
+              lot of space.
+            </p>
+            <div class="listing-fields">
+              <label>
+                Condition
+                <select class="condition-select">
+                  <option value="">Choose</option>
+                  <option value="brand-new">brand-new</option>
+                  <option value="outdated">outdated</option>
+                  <option value="barely-used">barely used</option>
+                  <option value="in-good-condition">in perfect modern condition</option>
+                </select>
+              </label>
+              <label>
+                Best action
+                <select class="action-select">
+                  <option value="">Choose</option>
+                  <option value="sell">sell it as a modern gaming computer</option>
+                  <option value="recycle">take it to an electronics recycling centre</option>
+                  <option value="donate">give it to someone without checking if it works</option>
+                  <option value="keep">keep it because it takes up space</option>
+                </select>
+              </label>
+            </div>
+            <div class="mini-feedback"></div>
+          </article>
+
+          <article class="listing-card" data-condition="in-good-condition" data-action="donate">
+            <div class="item-icon">📚</div>
+            <h3>Children’s books</h3>
+            <p>
+              The owner has finished reading them. They are clean, complete and
+              still useful for another family.
+            </p>
+            <div class="listing-fields">
+              <label>
+                Condition
+                <select class="condition-select">
+                  <option value="">Choose</option>
+                  <option value="damaged">badly damaged</option>
+                  <option value="in-good-condition">in good condition</option>
+                  <option value="outdated">technologically outdated</option>
+                  <option value="worn-out">too worn out to use</option>
+                </select>
+              </label>
+              <label>
+                Best action
+                <select class="action-select">
+                  <option value="">Choose</option>
+                  <option value="throw">throw them away</option>
+                  <option value="donate">donate them to a school or charity</option>
+                  <option value="repair">take them to an electronics repair shop</option>
+                  <option value="keep">keep every book because someone else could use it</option>
+                </select>
+              </label>
+            </div>
+            <div class="mini-feedback"></div>
+          </article>
+        </div>
+
+        <div class="feedback" id="activity-1-feedback" aria-live="polite"></div>
+
+        <div class="page-navigation">
+          <span></span>
+          <div class="right-actions">
+            <button class="button" type="button" id="check-listings">
+              Check listings
+            </button>
+            <button class="button pink" type="button" data-next disabled>
+              Next activity →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2 -->
+      <section class="activity-page" data-page="1"
+        data-title="Ownership timeline detective">
+        <p class="page-kicker">Activity 2 · Present perfect in context</p>
+        <h2>Ownership timeline detective</h2>
+
+        <p class="page-intro">
+          Use each timeline clue to choose the sentence that accurately describes
+          the person’s experience or the duration of ownership.
+        </p>
+
+        <div class="timeline-layout">
+          <aside class="timeline-rules">
+            <h3>Investigation guide</h3>
+            <div class="rule-strip">
+              <div class="rule-card">
+                <strong>FOR</strong> + a period of time<br>
+                <small>for six months · for many years</small>
+              </div>
+              <div class="rule-card">
+                <strong>SINCE</strong> + a starting point<br>
+                <small>since 2022 · since my birthday</small>
+              </div>
+              <div class="rule-card">
+                <strong>EVER</strong> asks about any time in a person’s life.
+              </div>
+              <div class="rule-card">
+                <strong>NEVER</strong> describes zero experiences up to now.
+              </div>
+            </div>
+          </aside>
+
+          <div class="case-list" id="case-list">
+            <article class="case-card" data-answer="a">
+              <div class="case-head">
+                <span class="case-number">1</span>
+                <h3>Ana’s guitar</h3>
+              </div>
+              <p>Ana bought it in March 2021. She still owns it today.</p>
+              <select>
+                <option value="">Choose the accurate sentence</option>
+                <option value="a">Ana has had the guitar since March 2021.</option>
+                <option value="b">Ana has had the guitar for March 2021.</option>
+                <option value="c">Ana had the guitar since March 2021.</option>
+              </select>
+            </article>
+
+            <article class="case-card" data-answer="b">
+              <div class="case-head">
+                <span class="case-number">2</span>
+                <h3>Leo’s backpack</h3>
+              </div>
+              <p>Leo started using it eighteen months ago and still uses it.</p>
+              <select>
+                <option value="">Choose the accurate sentence</option>
+                <option value="a">Leo has used it since eighteen months.</option>
+                <option value="b">Leo has used it for eighteen months.</option>
+                <option value="c">Leo uses it for eighteen months ago.</option>
+              </select>
+            </article>
+
+            <article class="case-card" data-answer="c">
+              <div class="case-head">
+                <span class="case-number">3</span>
+                <h3>Mina and second-hand shopping</h3>
+              </div>
+              <p>Mina has bought many things, but none of them were second-hand.</p>
+              <select>
+                <option value="">Choose the accurate sentence</option>
+                <option value="a">Mina hasn’t never bought anything second-hand.</option>
+                <option value="b">Mina never bought anything second-hand in her life.</option>
+                <option value="c">Mina has never bought anything second-hand.</option>
+              </select>
+            </article>
+
+            <article class="case-card" data-answer="a">
+              <div class="case-head">
+                <span class="case-number">4</span>
+                <h3>Interview question</h3>
+              </div>
+              <p>You want to know whether Paulo has sold something online at any time in his life.</p>
+              <select>
+                <option value="">Choose the best question</option>
+                <option value="a">Have you ever sold anything online?</option>
+                <option value="b">Did you ever sold anything online?</option>
+                <option value="c">Have you sold ever anything online?</option>
+              </select>
+            </article>
+
+            <article class="case-card" data-answer="b">
+              <div class="case-head">
+                <span class="case-number">5</span>
+                <h3>Nora’s winter coat</h3>
+              </div>
+              <p>Her aunt gave it to her when she was fourteen. Nora is twenty-four now.</p>
+              <select>
+                <option value="">Choose the accurate sentence</option>
+                <option value="a">Nora has had the coat since ten years.</option>
+                <option value="b">Nora has had the coat for ten years.</option>
+                <option value="c">Nora had the coat for she was fourteen.</option>
+              </select>
+            </article>
+
+            <article class="case-card" data-answer="c">
+              <div class="case-head">
+                <span class="case-number">6</span>
+                <h3>The unused coffee machine</h3>
+              </div>
+              <p>Sam bought it three months ago. It is still inside the unopened box.</p>
+              <select>
+                <option value="">Choose the accurate sentence</option>
+                <option value="a">Sam has never bought the coffee machine.</option>
+                <option value="b">Sam hasn’t used the coffee machine since three months.</option>
+                <option value="c">Sam hasn’t used the coffee machine for three months.</option>
+              </select>
+            </article>
+
+            <article class="case-card" data-answer="a">
+              <div class="case-head">
+                <span class="case-number">7</span>
+                <h3>Family photo album</h3>
+              </div>
+              <p>The album became part of the family collection in 1998 and is still there.</p>
+              <select>
+                <option value="">Choose the accurate sentence</option>
+                <option value="a">The family has kept the album since 1998.</option>
+                <option value="b">The family has kept the album for 1998.</option>
+                <option value="c">The family keeps the album since 1998.</option>
+              </select>
+            </article>
+
+            <article class="case-card" data-answer="b">
+              <div class="case-head">
+                <span class="case-number">8</span>
+                <h3>A new experience</h3>
+              </div>
+              <p>Yesterday, Ravi donated clothes for the first time in his life.</p>
+              <select>
+                <option value="">Choose the accurate sentence</option>
+                <option value="a">Ravi has never donated clothes.</option>
+                <option value="b">Ravi has just donated clothes for the first time.</option>
+                <option value="c">Ravi has donated clothes since yesterday for the first time.</option>
+              </select>
+            </article>
+          </div>
+        </div>
+
+        <div class="feedback" id="activity-2-feedback" aria-live="polite"></div>
+
+        <div class="page-navigation">
+          <button class="button secondary" type="button" data-previous>
+            ← Previous
+          </button>
+          <div class="right-actions">
+            <button class="button" type="button" id="check-timelines">
+              Check timelines
+            </button>
+            <button class="button pink" type="button" data-next disabled>
+              Next activity →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3 -->
+      <section class="activity-page" data-page="2"
+        data-title="The one-year box">
+        <p class="page-kicker">Activity 3 · Reading & inference</p>
+        <h2>The one-year box</h2>
+
+        <p class="page-intro">
+          Read about a decluttering experiment. Then identify the main idea,
+          select evidence and infer the meaning of new expressions.
+        </p>
+
+        <div class="reading-layout">
+          <article class="reading-card">
+            <h3>Could you live without the things in this box?</h3>
+
+            <p>
+              When Priya and Lucas moved into a smaller apartment, they discovered
+              that they had far more possessions than space. They did not want to
+              throw everything away, but they also wanted to reduce the
+              <span class="highlight">clutter</span>.
+            </p>
+
+            <p>
+              They created a simple experiment. Any object they were unsure about
+              went into a large box with a date on it. For one year, the box stayed
+              in a storage cupboard. If they needed something, they could take it
+              out. Everything that remained after twelve months had to be reviewed.
+            </p>
+
+            <p>
+              The results surprised them. Lucas sold a camera he had not used for
+              three years. Priya donated two coats that were still in good
+              condition. They recycled a bag of broken cables and repaired a lamp
+              that had belonged to Lucas’s grandmother. The lamp was
+              <span class="highlight">repairable</span> and had sentimental value,
+              so they found it difficult to <span class="highlight">part with</span>.
+            </p>
+
+            <p>
+              They also kept a small box of postcards. The postcards did not take
+              up much space, and they reminded the couple of important trips. For
+              Priya and Lucas, minimalism did not mean owning almost nothing. It
+              meant being more intentional about what they chose to
+              <span class="highlight">hold on to</span>.
+            </p>
+          </article>
+
+          <div>
+            <div class="question-list" id="reading-questions">
+              <article class="question" data-answer="b">
+                <p>1. What is the main idea of the text?</p>
+                <div class="options">
+                  <label class="option"><input type="radio" name="reading-1" value="a">
+                    People should throw away all objects they have not used recently.</label>
+                  <label class="option"><input type="radio" name="reading-1" value="b">
+                    A temporary box helped a couple make more intentional decisions about possessions.</label>
+                  <label class="option"><input type="radio" name="reading-1" value="c">
+                    Moving into a larger home is the best solution to clutter.</label>
+                </div>
+              </article>
+
+              <article class="question" data-answer="c">
+                <p>2. Why did Priya and Lucas create the experiment?</p>
+                <div class="options">
+                  <label class="option"><input type="radio" name="reading-2" value="a">
+                    They wanted to start an online store.</label>
+                  <label class="option"><input type="radio" name="reading-2" value="b">
+                    They needed to collect objects for a charity event.</label>
+                  <label class="option"><input type="radio" name="reading-2" value="c">
+                    They had more possessions than their new home could comfortably hold.</label>
+                </div>
+              </article>
+
+              <article class="question" data-answer="a">
+                <p>3. Why did they keep the lamp?</p>
+                <div class="options">
+                  <label class="option"><input type="radio" name="reading-3" value="a">
+                    It could be repaired and it was emotionally meaningful.</label>
+                  <label class="option"><input type="radio" name="reading-3" value="b">
+                    It was brand-new and extremely expensive.</label>
+                  <label class="option"><input type="radio" name="reading-3" value="c">
+                    They had used it every day for one year.</label>
+                </div>
+              </article>
+            </div>
+
+            <section class="evidence-box">
+              <h3>4. Which four statements are supported by the text?</h3>
+              <p>Select exactly four.</p>
+
+              <div class="evidence-list" id="evidence-list">
+                <label class="evidence-chip">
+                  <input type="checkbox" data-correct="true">
+                  They could remove an object from the box if they needed it.
+                </label>
+                <label class="evidence-chip">
+                  <input type="checkbox" data-correct="false">
+                  Lucas had used the camera the week before the experiment.
+                </label>
+                <label class="evidence-chip">
+                  <input type="checkbox" data-correct="true">
+                  Some objects were donated while they were still usable.
+                </label>
+                <label class="evidence-chip">
+                  <input type="checkbox" data-correct="true">
+                  The postcards were kept because they were meaningful and compact.
+                </label>
+                <label class="evidence-chip">
+                  <input type="checkbox" data-correct="false">
+                  The couple decided that minimalists should own almost nothing.
+                </label>
+                <label class="evidence-chip">
+                  <input type="checkbox" data-correct="true">
+                  Different objects received different solutions.
+                </label>
+                <label class="evidence-chip">
+                  <input type="checkbox" data-correct="false">
+                  Every object stayed inside the box for the complete year.
+                </label>
+              </div>
+            </section>
+
+            <section class="vocab-box">
+              <h3>5. Meaning from context</h3>
+              <p>Choose the closest meaning.</p>
+
+              <div class="vocab-grid" id="vocab-grid">
+                <div class="vocab-row" data-answer="mess">
+                  <strong>clutter</strong>
+                  <select>
+                    <option value="">Choose</option>
+                    <option value="mess">too many disorganized possessions</option>
+                    <option value="value">the emotional importance of an object</option>
+                    <option value="sale">objects prepared for sale</option>
+                  </select>
+                </div>
+
+                <div class="vocab-row" data-answer="fix">
+                  <strong>repairable</strong>
+                  <select>
+                    <option value="">Choose</option>
+                    <option value="old">very old and valuable</option>
+                    <option value="fix">possible to fix</option>
+                    <option value="unused">never used before</option>
+                  </select>
+                </div>
+
+                <div class="vocab-row" data-answer="giveup">
+                  <strong>part with</strong>
+                  <select>
+                    <option value="">Choose</option>
+                    <option value="store">put something into storage</option>
+                    <option value="giveup">give up or let go of something</option>
+                    <option value="repair">pay to repair something</option>
+                  </select>
+                </div>
+
+                <div class="vocab-row" data-answer="keep">
+                  <strong>hold on to</strong>
+                  <select>
+                    <option value="">Choose</option>
+                    <option value="keep">keep something rather than give it away</option>
+                    <option value="sell">sell something for a low price</option>
+                    <option value="carry">carry something in your hands</option>
+                  </select>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="feedback" id="activity-3-feedback" aria-live="polite"></div>
+
+        <div class="page-navigation">
+          <button class="button secondary" type="button" data-previous>
+            ← Previous
+          </button>
+          <div class="right-actions">
+            <button class="button" type="button" id="check-reading">
+              Check reading
+            </button>
+            <button class="button pink" type="button" data-next disabled>
+              Next activity →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 4 -->
+      <section class="activity-page" data-page="3"
+        data-title="Moving-day challenge">
+        <p class="page-kicker">Activity 4 · Decision-making & transfer</p>
+        <h2>Moving-day challenge</h2>
+
+        <p class="page-intro">
+          Your new apartment has less storage space. Choose the most practical,
+          responsible and meaningful solution for each possession.
+        </p>
+
+        <div class="decision-layout">
+          <article class="decision-card">
+            <span class="decision-number" id="decision-number">Decision 1 of 6</span>
+            <h3 id="decision-title"></h3>
+            <p id="decision-text"></p>
+            <div class="decision-options" id="decision-options"></div>
+            <div class="decision-feedback" id="decision-feedback" aria-live="polite"></div>
+          </article>
+
+          <aside class="score-card">
+            <h3>Balanced decision score</h3>
+            <div class="smart-score" id="smart-score">0/6</div>
+            <p id="score-message">
+              Consider condition, usefulness, space, environmental impact and
+              sentimental value.
+            </p>
+          </aside>
+        </div>
+
+        <div class="exit-ticket" id="exit-ticket">
+          <h3>Your real-life plan</h3>
+          <label for="personal-plan">
+            Complete this idea: “I have had ______ for/since ______. I’m going to
+            keep, sell, donate, repair or recycle it because…”
+          </label>
+          <textarea id="personal-plan"
+            placeholder="I have had my old guitar since 2018. I’m going to keep it because..."></textarea>
+          <div class="feedback" id="exit-feedback"></div>
+          <button class="button pink" type="button" id="finish-review" disabled>
+            Complete review
+          </button>
+        </div>
+
+        <div class="completion-panel" id="completion-panel">
+          <h3 id="completion-title">Review complete!</h3>
+          <p id="completion-text"></p>
+
+          <div class="completion-actions">
+            <button class="button secondary" type="button" id="restart-activity">
+              Start again
+            </button>
+            <a class="button pink" href="../../practice-hub/">
+              Return to Practice Hub
+            </a>
+          </div>
+        </div>
+
+        <div class="page-navigation" id="final-navigation">
+          <button class="button secondary" type="button" data-previous>
+            ← Previous
+          </button>
+          <div class="right-actions"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Teacher Loram · Possessions & Minimalism Review · What Stays, What Goes?
+    </div>
+  </footer>
+
+  <script>
+    const pages = [...document.querySelectorAll(".activity-page")];
+    const pageTitles = pages.map((page) => page.dataset.title);
+    let currentPage = 0;
+
+    function updatePageInterface() {
+      pages.forEach((page, index) => {
+        page.classList.toggle("active", index === currentPage);
+      });
+
+      document.getElementById("page-label").textContent =
+        `${currentPage + 1} of ${pages.length}`;
+      document.getElementById("page-name").textContent =
+        pageTitles[currentPage];
+      document.getElementById("progress-bar").style.width =
+        `${((currentPage + 1) / pages.length) * 100}%`;
+
+      window.scrollTo({
+        top: document.querySelector(".page-shell").offsetTop - 102,
+        behavior: "smooth"
+      });
+    }
+
+    document.querySelectorAll("[data-next]").forEach((button) => {
+      button.addEventListener("click", () => {
+        if (currentPage < pages.length - 1) {
+          currentPage += 1;
+          updatePageInterface();
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-previous]").forEach((button) => {
+      button.addEventListener("click", () => {
+        if (currentPage > 0) {
+          currentPage -= 1;
+          updatePageInterface();
+        }
+      });
+    });
+
+    // ---------------------------------------------------------------
+    // Activity 1 — Listing lab
+    // ---------------------------------------------------------------
+    const listingCards = [...document.querySelectorAll(".listing-card")];
+
+    document.getElementById("check-listings").addEventListener("click", () => {
+      const feedback = document.getElementById("activity-1-feedback");
+      const incomplete = listingCards.some((card) =>
+        !card.querySelector(".condition-select").value ||
+        !card.querySelector(".action-select").value
+      );
+
+      listingCards.forEach((card) => {
+        card.classList.remove("correct", "incorrect");
+        card.querySelector(".mini-feedback").textContent = "";
+      });
+
+      if (incomplete) {
+        feedback.className = "feedback";
+        feedback.textContent =
+          "Choose a condition and an action for all six possessions.";
+        return;
+      }
+
+      let allCorrect = true;
+
+      listingCards.forEach((card) => {
+        const condition =
+          card.querySelector(".condition-select").value;
+        const action =
+          card.querySelector(".action-select").value;
+
+        const correct =
+          condition === card.dataset.condition &&
+          action === card.dataset.action;
+
+        card.classList.add(correct ? "correct" : "incorrect");
+        card.querySelector(".mini-feedback").textContent =
+          correct
+            ? "Good description and practical action."
+            : "Try again. Consider the object’s condition, usefulness and value.";
+
+        if (!correct) {
+          allCorrect = false;
+        }
+      });
+
+      if (!allCorrect) {
+        feedback.className = "feedback";
+        feedback.textContent =
+          "Some listings need another look. A valuable object is not always useful, and an old object is not always rubbish.";
+        return;
+      }
+
+      feedback.className = "feedback success";
+      feedback.textContent =
+        "Excellent! You described condition and chose responsible actions.";
+      document.getElementById("check-listings").disabled = true;
+      document.querySelector('[data-page="0"] [data-next]').disabled = false;
+
+      listingCards.forEach((card) => {
+        card.querySelectorAll("select").forEach((select) => {
+          select.disabled = true;
+        });
+      });
+    });
+
+    // ---------------------------------------------------------------
+    // Activity 2 — Timeline detective
+    // ---------------------------------------------------------------
+    const caseCards = [...document.querySelectorAll(".case-card")];
+
+    document.getElementById("check-timelines").addEventListener("click", () => {
+      const feedback = document.getElementById("activity-2-feedback");
+      const incomplete = caseCards.some(
+        (card) => !card.querySelector("select").value
+      );
+
+      caseCards.forEach((card) => {
+        card.classList.remove("correct", "incorrect");
+      });
+
+      if (incomplete) {
+        feedback.className = "feedback";
+        feedback.textContent =
+          "Choose a sentence for all eight case files.";
+        return;
+      }
+
+      let allCorrect = true;
+
+      caseCards.forEach((card) => {
+        const correct =
+          card.querySelector("select").value === card.dataset.answer;
+
+        card.classList.add(correct ? "correct" : "incorrect");
+
+        if (!correct) {
+          allCorrect = false;
+        }
+      });
+
+      if (!allCorrect) {
+        feedback.className = "feedback";
+        feedback.textContent =
+          "Try again. Use FOR with a duration, SINCE with a starting point, and the present perfect for life experience connected to now.";
+        return;
+      }
+
+      feedback.className = "feedback success";
+      feedback.textContent =
+        "Case closed! You used ever, never, for and since accurately.";
+      document.getElementById("check-timelines").disabled = true;
+      document.querySelector('[data-page="1"] [data-next]').disabled = false;
+
+      caseCards.forEach((card) => {
+        card.querySelector("select").disabled = true;
+      });
+    });
+
+    // ---------------------------------------------------------------
+    // Activity 3 — Reading
+    // ---------------------------------------------------------------
+    const readingQuestions = [
+      ...document.querySelectorAll("#reading-questions .question")
+    ];
+    const evidenceChecks = [
+      ...document.querySelectorAll("#evidence-list input")
+    ];
+    const vocabRows = [...document.querySelectorAll(".vocab-row")];
+
+    document.getElementById("check-reading").addEventListener("click", () => {
+      const feedback = document.getElementById("activity-3-feedback");
+      const unanswered = readingQuestions.some(
+        (question) => !question.querySelector('input[type="radio"]:checked')
+      );
+      const selectedEvidence = evidenceChecks.filter((input) => input.checked);
+      const vocabIncomplete = vocabRows.some(
+        (row) => !row.querySelector("select").value
+      );
+
+      readingQuestions.forEach((question) => {
+        question.querySelectorAll(".option").forEach((option) => {
+          option.classList.remove("correct", "incorrect");
+        });
+      });
+
+      vocabRows.forEach((row) => {
+        row.classList.remove("correct", "incorrect");
+      });
+
+      if (unanswered || selectedEvidence.length !== 4 || vocabIncomplete) {
+        feedback.className = "feedback";
+        feedback.textContent =
+          "Answer the three questions, select exactly four supported statements and complete all vocabulary meanings.";
+        return;
+      }
+
+      let questionsCorrect = true;
+
+      readingQuestions.forEach((question) => {
+        const selected =
+          question.querySelector('input[type="radio"]:checked');
+
+        if (selected.value === question.dataset.answer) {
+          selected.closest(".option").classList.add("correct");
+        } else {
+          selected.closest(".option").classList.add("incorrect");
+          questionsCorrect = false;
+        }
+      });
+
+      const evidenceCorrect = evidenceChecks.every((input) =>
+        input.checked === (input.dataset.correct === "true")
+      );
+
+      let vocabularyCorrect = true;
+
+      vocabRows.forEach((row) => {
+        const correct =
+          row.querySelector("select").value === row.dataset.answer;
+
+        row.classList.add(correct ? "correct" : "incorrect");
+
+        if (!correct) {
+          vocabularyCorrect = false;
+        }
+      });
+
+      if (!questionsCorrect || !evidenceCorrect || !vocabularyCorrect) {
+        feedback.className = "feedback";
+        feedback.textContent =
+          "Try again. Use the text as evidence and read the sentences around each highlighted expression.";
+        return;
+      }
+
+      feedback.className = "feedback success";
+      feedback.textContent =
+        "Excellent reading! You identified the main idea, evidence and vocabulary in context.";
+      document.getElementById("check-reading").disabled = true;
+      document.querySelector('[data-page="2"] [data-next]').disabled = false;
+
+      readingQuestions.forEach((question) => {
+        question.querySelectorAll("input").forEach((input) => {
+          input.disabled = true;
+        });
+      });
+
+      evidenceChecks.forEach((input) => {
+        input.disabled = true;
+      });
+
+      vocabRows.forEach((row) => {
+        row.querySelector("select").disabled = true;
+      });
+    });
+
+    // ---------------------------------------------------------------
+    // Activity 4 — Moving day
+    // ---------------------------------------------------------------
+    const decisions = [
+      {
+        title: "A spare tablet you have not used for two years",
+        text: "It still works, has no personal importance and has reasonable second-hand value.",
+        options: [
+          "Sell it while it still has value.",
+          "Keep it in a drawer because it might be useful one day.",
+          "Throw it in the normal rubbish."
+        ],
+        answer: 0,
+        feedback: "Balanced choice: sell a useful object before it becomes outdated."
+      },
+      {
+        title: "A box of childhood letters",
+        text: "They take up little space and connect you to important memories.",
+        options: [
+          "Recycle them without reading them.",
+          "Hold on to them because they have sentimental value.",
+          "Sell them online."
+        ],
+        answer: 1,
+        feedback: "Balanced choice: meaningful, compact possessions can be worth keeping."
+      },
+      {
+        title: "A broken fan you use every summer",
+        text: "A repair costs little, and the fan can work for several more years.",
+        options: [
+          "Have it repaired.",
+          "Buy a new one immediately and throw this one away.",
+          "Keep the broken fan without doing anything."
+        ],
+        answer: 0,
+        feedback: "Balanced choice: repair a useful, repairable object."
+      },
+      {
+        title: "Twelve clean coats that no longer fit",
+        text: "They are in good condition, but you have not worn them for years.",
+        options: [
+          "Donate them to a charity.",
+          "Keep all of them because they once fit.",
+          "Throw them away even though they are usable."
+        ],
+        answer: 0,
+        feedback: "Balanced choice: donate usable clothes so someone else can benefit."
+      },
+      {
+        title: "A bag of damaged cables and dead batteries",
+        text: "They cannot be sold or donated safely.",
+        options: [
+          "Take them to an appropriate recycling point.",
+          "Put them in a donation box.",
+          "Leave them in the new apartment’s cupboard."
+        ],
+        answer: 0,
+        feedback: "Balanced choice: recycle electronic waste responsibly."
+      },
+      {
+        title: "An unopened duplicate blender",
+        text: "You already have one that works, and the second blender has never been used.",
+        options: [
+          "Sell it or give it to someone who needs it.",
+          "Open it and keep both blenders.",
+          "Store it for ten years without deciding."
+        ],
+        answer: 0,
+        feedback: "Balanced choice: let an unused duplicate become useful to someone else."
+      }
+    ];
+
+    let decisionIndex = 0;
+    let balancedScore = 0;
+
+    const decisionTitle = document.getElementById("decision-title");
+    const decisionText = document.getElementById("decision-text");
+    const decisionOptions = document.getElementById("decision-options");
+    const decisionFeedback = document.getElementById("decision-feedback");
+
+    function renderDecision() {
+      const decision = decisions[decisionIndex];
+
+      document.getElementById("decision-number").textContent =
+        `Decision ${decisionIndex + 1} of ${decisions.length}`;
+      decisionTitle.textContent = decision.title;
+      decisionText.textContent = decision.text;
+      decisionFeedback.textContent = "";
+      decisionOptions.innerHTML = "";
+
+      decision.options.forEach((optionText, optionIndex) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "decision-button";
+        button.textContent = optionText;
+
+        button.addEventListener("click", () => {
+          const buttons = [
+            ...decisionOptions.querySelectorAll(".decision-button")
+          ];
+
+          buttons.forEach((item) => {
+            item.disabled = true;
+          });
+
+          if (optionIndex === decision.answer) {
+            button.classList.add("correct-choice");
+            balancedScore += 1;
+          } else {
+            button.classList.add("wrong-choice");
+            buttons[decision.answer].classList.add("correct-choice");
+          }
+
+          decisionFeedback.textContent = decision.feedback;
+          document.getElementById("smart-score").textContent =
+            `${balancedScore}/${decisions.length}`;
+
+          setTimeout(() => {
+            decisionIndex += 1;
+
+            if (decisionIndex < decisions.length) {
+              renderDecision();
+            } else {
+              finishDecisions();
+            }
+          }, 1250);
+        });
+
+        decisionOptions.appendChild(button);
+      });
+    }
+
+    function finishDecisions() {
+      document.getElementById("decision-number").textContent =
+        "All 6 decisions complete";
+      decisionTitle.textContent = "Build your own decluttering sentence";
+      decisionText.textContent =
+        "Use the present perfect and explain one real decision about a possession.";
+      decisionOptions.innerHTML = "";
+      decisionFeedback.textContent = "";
+
+      const scoreMessage = document.getElementById("score-message");
+
+      if (balancedScore === 6) {
+        scoreMessage.textContent =
+          "You balanced usefulness, space, memory and environmental impact in every decision.";
+      } else if (balancedScore >= 4) {
+        scoreMessage.textContent =
+          "You made several balanced decisions. Review the situations where “keeping it just in case” influenced you.";
+      } else {
+        scoreMessage.textContent =
+          "Review how condition, usefulness and sentimental value can lead to different solutions.";
+      }
+
+      document.getElementById("exit-ticket").classList.add("show");
+    }
+
+    const personalPlan = document.getElementById("personal-plan");
+    const finishButton = document.getElementById("finish-review");
+
+    personalPlan.addEventListener("input", () => {
+      const text = personalPlan.value.trim().toLowerCase();
+      const hasLength = text.length >= 35;
+      const hasTimeWord = text.includes(" for ") || text.includes(" since ");
+      const hasAction = [
+        "keep", "sell", "donate", "repair", "recycle", "throw"
+      ].some((word) => text.includes(word));
+
+      finishButton.disabled = !(hasLength && hasTimeWord && hasAction);
+
+      const exitFeedback = document.getElementById("exit-feedback");
+
+      if (!text) {
+        exitFeedback.textContent = "";
+      } else if (!hasTimeWord) {
+        exitFeedback.textContent =
+          "Include FOR + a duration or SINCE + a starting point.";
+      } else if (!hasAction) {
+        exitFeedback.textContent =
+          "Include an action: keep, sell, donate, repair, recycle or throw away.";
+      } else if (!hasLength) {
+        exitFeedback.textContent =
+          "Add a reason for your decision.";
+      } else {
+        exitFeedback.className = "feedback success";
+        exitFeedback.textContent =
+          "Your sentence includes duration, an action and a reason.";
+      }
+    });
+
+    finishButton.addEventListener("click", () => {
+      const completionPanel = document.getElementById("completion-panel");
+      const title = document.getElementById("completion-title");
+      const text = document.getElementById("completion-text");
+
+      if (balancedScore === 6) {
+        title.textContent = "Excellent, intentional decision-maker!";
+        text.textContent =
+          "You described condition, used the present perfect, interpreted a reading and made balanced decisions about possessions.";
+      } else if (balancedScore >= 4) {
+        title.textContent = "Strong work!";
+        text.textContent =
+          "You completed the full review and applied the language to realistic decisions. Revisit the feedback from the challenge for even stronger choices.";
+      } else {
+        title.textContent = "Review complete!";
+        text.textContent =
+          "You worked through all four applications. Focus again on whether an object is useful, meaningful, repairable or better passed on.";
+      }
+
+      completionPanel.classList.add("show");
+      document.getElementById("final-navigation").style.display = "none";
+      document.getElementById("exit-ticket").style.display = "none";
+      document.getElementById("page-label").textContent = "4 of 4 · Complete";
+      document.getElementById("page-name").textContent = "Review finished";
+
+      completionPanel.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    });
+
+    document.getElementById("restart-activity").addEventListener("click", () => {
+      window.location.reload();
+    });
+
+    renderDecision();
+    updatePageInterface();
+  </script>
+</body>
+</html>
