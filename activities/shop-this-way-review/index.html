@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="A four-page B1 vocabulary and reading application about shopping, stores, receipts, returns and smart shopping decisions.">
+  <title>Shop This Way — Vocabulary & Reading | Teacher Loram</title>
+  <link rel="icon" href="../../assets/img/teacher-loram-logo.png">
+
+  <style>
+    :root {
+      --navy: #0a0655;
+      --green: #7cf29d;
+      --green-strong: #00b95c;
+      --pink: #eb0561;
+      --pink-soft: #ff92bb;
+      --orange: #ff7a32;
+      --yellow: #ffd983;
+      --purple: #7676e5;
+      --cream: #f8f4eb;
+      --ink: #2b2d42;
+      --muted: #676b7d;
+      --border: rgba(10, 6, 85, 0.14);
+      --success: #08793f;
+      --success-bg: #edfff4;
+      --danger: #a3154f;
+      --danger-bg: #fff1f6;
+      --shadow: 0 20px 55px rgba(10, 6, 85, 0.13);
+      --content: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 4% 2%, rgba(124, 242, 157, 0.44), transparent 29rem),
+        radial-gradient(circle at 96% 2%, rgba(255, 146, 187, 0.42), transparent 30rem),
+        radial-gradient(circle at 82% 96%, rgba(255, 122, 50, 0.26), transparent 26rem),
+        linear-gradient(180deg, #faf0e3 0%, #f8f4eb 52%, #f3e7d8 100%);
+    }
+
+    button,
+    select,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      touch-action: manipulation;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: min(var(--content), calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .site-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--border);
+      background: rgba(250, 240, 227, 0.92);
+      backdrop-filter: blur(16px);
+    }
+
+    .site-bar-inner {
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand img {
+      display: block;
+      width: 245px;
+      max-height: 78px;
+      object-fit: contain;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      padding: 0 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: white;
+      color: var(--navy);
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .hero {
+      padding: clamp(2.8rem, 6vw, 5rem) 0 1.6rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      margin-bottom: 0.95rem;
+      padding: 0.54rem 0.8rem;
+      border-radius: 999px;
+      background: white;
+      color: var(--navy);
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 22px rgba(10, 6, 85, 0.08);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      color: var(--navy);
+    }
+
+    h1 {
+      max-width: 12ch;
+      margin: 0;
+      font-size: clamp(2.8rem, 7vw, 5.8rem);
+      line-height: 0.95;
+      letter-spacing: -0.055em;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4.5vw, 3.35rem);
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      line-height: 1.3;
+    }
+
+    h4 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .hero p {
+      max-width: 830px;
+      margin: 1.1rem 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.2rem;
+    }
+
+    .skill-tags span {
+      padding: 0.42rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: white;
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 850;
+    }
+
+    .progress-panel {
+      position: sticky;
+      top: 104px;
+      z-index: 30;
+      margin-bottom: 1rem;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      background: rgba(255, 248, 238, 0.96);
+      box-shadow: 0 12px 30px rgba(10, 6, 85, 0.09);
+      backdrop-filter: blur(14px);
+    }
+
+    .progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.7rem;
+      color: var(--navy);
+      font-weight: 900;
+    }
+
+    .progress-track {
+      height: 11px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e8e3ef;
+    }
+
+    .progress-bar {
+      width: 25%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--green-strong), var(--orange), var(--pink));
+      transition: width 0.25s ease;
+    }
+
+    .page-shell {
+      padding-bottom: 5rem;
+    }
+
+    .activity-page {
+      display: none;
+      min-height: 670px;
+      padding: clamp(1.35rem, 3.5vw, 2.5rem);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.98), rgba(255,252,246,0.96));
+      box-shadow: var(--shadow);
+      animation: enter 0.22s ease;
+    }
+
+    .activity-page.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    @keyframes enter {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-kicker {
+      margin: 0 0 0.55rem;
+      color: var(--pink);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .page-intro {
+      max-width: 850px;
+      margin: 0.9rem 0 1.35rem;
+      color: var(--muted);
+      line-height: 1.68;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 1.1rem;
+      border: 0;
+      border-radius: 12px;
+      background: var(--navy);
+      color: white;
+      font-weight: 850;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 10px 22px rgba(10, 6, 85, 0.15);
+    }
+
+    .button.pink {
+      background: var(--pink);
+    }
+
+    .button.orange {
+      background: var(--orange);
+    }
+
+    .button.secondary {
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--navy);
+      box-shadow: none;
+    }
+
+    .button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .page-navigation {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      margin-top: auto;
+      padding-top: 1.5rem;
+    }
+
+    .page-navigation .right-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.65rem;
+    }
+
+    .feedback {
+      min-height: 1.45rem;
+      margin: 0.85rem 0 0;
+      color: var(--danger);
+      font-weight: 780;
+      line-height: 1.5;
+    }
+
+    .feedback.success {
+      color: var(--success);
+    }
+
+    /* Activity 1: store mission */
+    .mission-layout {
+      display: grid;
+      grid-template-columns: minmax(250px, 0.78fr) minmax(0, 1.22fr);
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .directory-card {
+      position: sticky;
+      top: 188px;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: #faf9fd;
+    }
+
+    .directory-card p {
+      margin: 0.45rem 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .directory-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    .directory-button {
+      min-height: 74px;
+      padding: 0.72rem;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      background: white;
+      color: var(--navy);
+      font-weight: 850;
+      line-height: 1.35;
+      cursor: pointer;
+      transition:
+        transform 0.12s ease,
+        border-color 0.12s ease,
+        background 0.12s ease;
+    }
+
+    .directory-button:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: var(--purple);
+    }
+
+    .directory-button.correct-choice {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .directory-button.wrong-choice {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .mission-card {
+      min-height: 430px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(1.3rem, 4vw, 2.5rem);
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 92% 12%, rgba(124,242,157,.23), transparent 14rem),
+        var(--navy);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    .mission-step {
+      color: var(--green);
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .mission-card h3 {
+      margin-top: 0.7rem;
+      color: white;
+      font-size: clamp(1.7rem, 4vw, 2.7rem);
+    }
+
+    .mission-card p {
+      margin: 0.9rem 0 0;
+      color: rgba(255,255,255,.77);
+      font-size: 1.04rem;
+      line-height: 1.65;
+    }
+
+    .mission-feedback {
+      min-height: 3rem;
+      margin-top: 1rem;
+      color: var(--green);
+      font-weight: 800;
+      line-height: 1.55;
+    }
+
+    .mission-progress {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1rem;
+    }
+
+    .mission-dot {
+      width: 2rem;
+      height: 0.55rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,.22);
+    }
+
+    .mission-dot.complete {
+      background: var(--green);
+    }
+
+    /* Activity 2: order summary */
+    .receipt-layout {
+      display: grid;
+      grid-template-columns: minmax(300px, 0.88fr) minmax(0, 1.12fr);
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .receipt-card {
+      position: sticky;
+      top: 188px;
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 1.2rem;
+      border: 1px solid #d8d3c9;
+      border-radius: 8px;
+      background: #fffef9;
+      box-shadow: 0 16px 35px rgba(47,38,26,.13);
+      font-family: "Courier New", monospace;
+    }
+
+    .receipt-title {
+      text-align: center;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+
+    .receipt-subtitle {
+      margin-top: 0.25rem;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+
+    .receipt-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.36rem 0;
+      border-bottom: 1px dotted #bbb6ac;
+      font-size: 0.92rem;
+    }
+
+    .receipt-line.discount {
+      color: #9b174c;
+      font-weight: 800;
+    }
+
+    .receipt-line.total {
+      margin-top: 0.45rem;
+      border-top: 2px solid #3f3b35;
+      border-bottom: 0;
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+
+    .receipt-note {
+      margin-top: 0.9rem;
+      padding: 0.75rem;
+      border: 1px dashed #aaa398;
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+
+    .receipt-note strong {
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .question-list {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .question {
+      padding: 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: white;
+    }
+
+    .question p {
+      margin: 0;
+      color: var(--navy);
+      font-weight: 850;
+      line-height: 1.48;
+    }
+
+    .options {
+      display: grid;
+      gap: 0.48rem;
+      margin-top: 0.72rem;
+    }
+
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.58rem;
+      padding: 0.7rem 0.78rem;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      line-height: 1.42;
+    }
+
+    .option input {
+      margin-top: 0.2rem;
+      accent-color: var(--navy);
+    }
+
+    .option.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .option.incorrect {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    /* Activity 3: review reading */
+    .review-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.03fr) minmax(330px, 0.97fr);
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .review-card {
+      position: sticky;
+      top: 188px;
+      padding: clamp(1rem, 2.8vw, 1.6rem);
+      border-left: 8px solid var(--pink);
+      border-radius: 0 20px 20px 0;
+      background: #faf9fd;
+    }
+
+    .review-card h3 {
+      margin-bottom: 0.9rem;
+    }
+
+    .review-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .review-meta span {
+      padding: 0.36rem 0.55rem;
+      border-radius: 999px;
+      background: white;
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .review-card p {
+      margin: 0;
+      line-height: 1.75;
+    }
+
+    .review-card p + p {
+      margin-top: 0.95rem;
+    }
+
+    .store-reply {
+      margin-top: 1rem;
+      padding: 0.9rem;
+      border-radius: 14px;
+      background: white;
+    }
+
+    .store-reply strong {
+      display: block;
+      margin-bottom: 0.45rem;
+      color: var(--navy);
+    }
+
+    .evidence-box {
+      margin-top: 1rem;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: #faf9fd;
+    }
+
+    .evidence-box p {
+      margin: 0.45rem 0 0.85rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .evidence-list {
+      display: grid;
+      gap: 0.58rem;
+    }
+
+    .evidence-chip {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.72rem;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: white;
+      line-height: 1.45;
+    }
+
+    .evidence-chip input {
+      margin-top: 0.22rem;
+      accent-color: var(--green-strong);
+    }
+
+    .vocab-context-grid {
+      display: grid;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    .vocab-context-row {
+      display: grid;
+      grid-template-columns: minmax(130px, 0.42fr) minmax(0, 1.58fr);
+      gap: 0.7rem;
+      align-items: center;
+      padding: 0.74rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: white;
+    }
+
+    .vocab-context-row strong {
+      color: var(--navy);
+    }
+
+    .vocab-context-row select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 0.72rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: white;
+    }
+
+    .vocab-context-row.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .vocab-context-row.incorrect {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    /* Activity 4: decision game */
+    .decision-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .decision-card {
+      min-height: 430px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(1.3rem, 4vw, 2.5rem);
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(255,146,187,.2), transparent 13rem),
+        var(--navy);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    .decision-number {
+      color: var(--green);
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .decision-card h3 {
+      margin-top: 0.7rem;
+      color: white;
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+    }
+
+    .decision-card p {
+      margin: 0.85rem 0 0;
+      color: rgba(255,255,255,.76);
+      line-height: 1.65;
+    }
+
+    .decision-options {
+      display: grid;
+      gap: 0.65rem;
+      margin-top: 1.2rem;
+    }
+
+    .decision-button {
+      padding: 0.82rem;
+      border: 2px solid rgba(255,255,255,.2);
+      border-radius: 13px;
+      background: rgba(255,255,255,.08);
+      color: white;
+      font-weight: 800;
+      line-height: 1.4;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .decision-button:hover:not(:disabled) {
+      border-color: var(--green);
+      background: rgba(255,255,255,.13);
+    }
+
+    .decision-button.correct-choice {
+      border-color: var(--green);
+      background: rgba(124,242,157,.18);
+    }
+
+    .decision-button.wrong-choice {
+      border-color: var(--pink-soft);
+      background: rgba(255,146,187,.16);
+    }
+
+    .decision-feedback {
+      min-height: 3.1rem;
+      margin-top: 1rem;
+      color: var(--green);
+      font-weight: 800;
+      line-height: 1.55;
+    }
+
+    .score-card {
+      position: sticky;
+      top: 188px;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: #faf9fd;
+    }
+
+    .smart-score {
+      display: grid;
+      place-items: center;
+      width: 145px;
+      height: 145px;
+      margin: 1rem auto;
+      border: 10px solid rgba(10,6,85,.11);
+      border-radius: 50%;
+      background: white;
+      color: var(--navy);
+      font-size: 1.8rem;
+      font-weight: 950;
+    }
+
+    .score-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+      text-align: center;
+    }
+
+    .completion-panel {
+      display: none;
+      margin-top: 1.2rem;
+      padding: clamp(1.3rem, 3vw, 2rem);
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(124,242,157,.22), transparent 14rem),
+        var(--navy);
+      color: white;
+      text-align: center;
+    }
+
+    .completion-panel.show {
+      display: block;
+    }
+
+    .completion-panel h3 {
+      color: white;
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+    }
+
+    .completion-panel p {
+      max-width: 680px;
+      margin: 0.7rem auto 0;
+      color: rgba(255,255,255,.78);
+      line-height: 1.6;
+    }
+
+    .completion-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.7rem;
+      margin-top: 1rem;
+    }
+
+    .footer {
+      padding: 2rem 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 960px) {
+      .mission-layout,
+      .receipt-layout,
+      .review-layout,
+      .decision-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .directory-card,
+      .receipt-card,
+      .review-card,
+      .score-card {
+        position: static;
+      }
+
+      .receipt-card {
+        width: min(100%, 500px);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .site-bar-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        min-height: auto;
+        padding-block: 0.9rem;
+      }
+
+      .brand img {
+        width: 195px;
+        max-height: 68px;
+      }
+
+      .progress-panel {
+        top: 142px;
+      }
+
+      .directory-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .vocab-context-row {
+        grid-template-columns: 1fr;
+      }
+
+      .page-navigation {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .page-navigation .button,
+      .page-navigation .right-actions,
+      .page-navigation .right-actions .button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-bar">
+    <div class="container site-bar-inner">
+      <a class="brand" href="../../" aria-label="Teacher Loram home">
+        <img src="../../assets/img/teacher-loram-logo.png" alt="Teacher Loram">
+      </a>
+
+      <nav class="nav-actions" aria-label="Activity navigation">
+        <a class="nav-link" href="../../practice-hub/">← Practice Hub</a>
+        <a class="nav-link" href="../../">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero">
+      <span class="eyebrow">B1 Vocabulary & Reading Application</span>
+      <h1>Shop This Way</h1>
+
+      <p>
+        Apply the shopping language from class in four new situations: navigate a
+        store, investigate an order summary, read a customer review and make smart
+        shopping decisions.
+      </p>
+
+      <div class="skill-tags">
+        <span>fitting room</span>
+        <span>customer service desk</span>
+        <span>receipt & refund</span>
+        <span>return policy</span>
+        <span>out of stock</span>
+        <span>good value for money</span>
+        <span>impulse purchase</span>
+      </div>
+    </section>
+
+    <section class="container page-shell">
+      <div class="progress-panel">
+        <div class="progress-top">
+          <span id="page-label">1 of 4</span>
+          <span id="page-name">Store mission</span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+      </div>
+
+      <!-- PAGE 1 -->
+      <section class="activity-page active" data-page="0"
+        data-title="Store mission">
+        <p class="page-kicker">Activity 1 · Real-world navigation</p>
+        <h2>Store mission</h2>
+
+        <p class="page-intro">
+          You are helping a customer inside a large store. Read each mission and
+          choose the place they should go to. Each correct choice reveals a useful
+          phrase.
+        </p>
+
+        <div class="mission-layout">
+          <aside class="directory-card">
+            <h3>Store directory</h3>
+            <p>Choose one location for each mission.</p>
+
+            <div class="directory-grid" id="directory-grid">
+              <button class="directory-button" type="button"
+                data-location="fitting-room">Fitting room</button>
+              <button class="directory-button" type="button"
+                data-location="service-desk">Customer service desk</button>
+              <button class="directory-button" type="button"
+                data-location="self-checkout">Self-checkout</button>
+              <button class="directory-button" type="button"
+                data-location="bakery">Bakery</button>
+              <button class="directory-button" type="button"
+                data-location="pharmacy">Pharmacy</button>
+              <button class="directory-button" type="button"
+                data-location="electronics">Electronics section</button>
+              <button class="directory-button" type="button"
+                data-location="checkout">Checkout</button>
+              <button class="directory-button" type="button"
+                data-location="aisle">Aisle</button>
+            </div>
+          </aside>
+
+          <article class="mission-card">
+            <span class="mission-step" id="mission-step">Mission 1 of 8</span>
+            <h3 id="mission-title"></h3>
+            <p id="mission-text"></p>
+            <div class="mission-feedback" id="mission-feedback" aria-live="polite"></div>
+            <div class="mission-progress" id="mission-progress"></div>
+          </article>
+        </div>
+
+        <div class="page-navigation">
+          <span></span>
+          <div class="right-actions">
+            <button class="button pink" type="button" data-next disabled>
+              Next activity →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2 -->
+      <section class="activity-page" data-page="1"
+        data-title="Order summary detective">
+        <p class="page-kicker">Activity 2 · Functional reading</p>
+        <h2>Order summary detective</h2>
+
+        <p class="page-intro">
+          Read the order summary and customer information. Then answer the six
+          questions using the details on the page.
+        </p>
+
+        <div class="receipt-layout">
+          <article class="receipt-card" aria-label="Online order summary">
+            <div class="receipt-title">CITY MARKET ONLINE</div>
+            <div class="receipt-subtitle">ORDER #48219 · 5 AUGUST</div>
+
+            <div class="receipt-line">
+              <span>Whole-grain bread</span><span>$4.20</span>
+            </div>
+            <div class="receipt-line">
+              <span>Breakfast cereal</span><span>$5.50</span>
+            </div>
+            <div class="receipt-line discount">
+              <span>SALE DISCOUNT — cereal</span><span>−$1.50</span>
+            </div>
+            <div class="receipt-line">
+              <span>Shampoo</span><span>$12.90</span>
+            </div>
+            <div class="receipt-line">
+              <span>Reusable bag</span><span>$1.00</span>
+            </div>
+            <div class="receipt-line">
+              <span>Delivery fee</span><span>$3.90</span>
+            </div>
+            <div class="receipt-line total">
+              <span>TOTAL</span><span>$26.00</span>
+            </div>
+
+            <div class="receipt-note">
+              <strong>ORDER UPDATE</strong>
+              Oat milk is <b>out of stock</b>. It was removed from the order and
+              you were not charged.
+            </div>
+
+            <div class="receipt-note">
+              <strong>RETURN POLICY</strong>
+              Keep your receipt. Damaged items may be exchanged or refunded within
+              14 days. Take the product and receipt to the customer service desk.
+            </div>
+
+            <div class="receipt-note">
+              <strong>PAYMENT</strong>
+              Debit card ending in 6072
+            </div>
+          </article>
+
+          <div class="question-list" id="receipt-questions">
+            <article class="question" data-answer="b">
+              <p>1. Which product was on sale?</p>
+              <div class="options">
+                <label class="option"><input type="radio" name="receipt-1" value="a">
+                  Shampoo</label>
+                <label class="option"><input type="radio" name="receipt-1" value="b">
+                  Breakfast cereal</label>
+                <label class="option"><input type="radio" name="receipt-1" value="c">
+                  Bread</label>
+              </div>
+            </article>
+
+            <article class="question" data-answer="a">
+              <p>2. How much did the customer save?</p>
+              <div class="options">
+                <label class="option"><input type="radio" name="receipt-2" value="a">
+                  $1.50</label>
+                <label class="option"><input type="radio" name="receipt-2" value="b">
+                  $3.90</label>
+                <label class="option"><input type="radio" name="receipt-2" value="c">
+                  $5.50</label>
+              </div>
+            </article>
+
+            <article class="question" data-answer="c">
+              <p>3. Why is oat milk not included in the total?</p>
+              <div class="options">
+                <label class="option"><input type="radio" name="receipt-3" value="a">
+                  The customer returned it.</label>
+                <label class="option"><input type="radio" name="receipt-3" value="b">
+                  It was free.</label>
+                <label class="option"><input type="radio" name="receipt-3" value="c">
+                  It was out of stock.</label>
+              </div>
+            </article>
+
+            <article class="question" data-answer="b">
+              <p>4. What should the customer keep?</p>
+              <div class="options">
+                <label class="option"><input type="radio" name="receipt-4" value="a">
+                  The delivery bag</label>
+                <label class="option"><input type="radio" name="receipt-4" value="b">
+                  The receipt</label>
+                <label class="option"><input type="radio" name="receipt-4" value="c">
+                  The price tag</label>
+              </div>
+            </article>
+
+            <article class="question" data-answer="a">
+              <p>5. Where should a damaged item be taken?</p>
+              <div class="options">
+                <label class="option"><input type="radio" name="receipt-5" value="a">
+                  The customer service desk</label>
+                <label class="option"><input type="radio" name="receipt-5" value="b">
+                  The fitting room</label>
+                <label class="option"><input type="radio" name="receipt-5" value="c">
+                  The bakery</label>
+              </div>
+            </article>
+
+            <article class="question" data-answer="c">
+              <p>6. What are the two possible solutions for a damaged item?</p>
+              <div class="options">
+                <label class="option"><input type="radio" name="receipt-6" value="a">
+                  A sale or a coupon</label>
+                <label class="option"><input type="radio" name="receipt-6" value="b">
+                  A new receipt or a delivery fee</label>
+                <label class="option"><input type="radio" name="receipt-6" value="c">
+                  An exchange or a refund</label>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="feedback" id="activity-2-feedback" aria-live="polite"></div>
+
+        <div class="page-navigation">
+          <button class="button secondary" type="button" data-previous>
+            ← Previous
+          </button>
+
+          <div class="right-actions">
+            <button class="button" type="button" id="check-receipt">
+              Check answers
+            </button>
+            <button class="button pink" type="button" data-next disabled>
+              Next activity →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3 -->
+      <section class="activity-page" data-page="2"
+        data-title="Customer review">
+        <p class="page-kicker">Activity 3 · Reading & inference</p>
+        <h2>A cheap jacket that became expensive</h2>
+
+        <p class="page-intro">
+          Read Maya’s customer review and the store’s reply. Then identify the
+          main idea, choose the evidence supported by the text and work out the
+          new vocabulary from context.
+        </p>
+
+        <div class="review-layout">
+          <article class="review-card">
+            <h3>★★☆☆☆ — Great photo, difficult return</h3>
+
+            <div class="review-meta">
+              <span>Maya R.</span>
+              <span>Verified purchase</span>
+              <span>Online order</span>
+            </div>
+
+            <p>
+              I ordered a green jacket from StyleBox because the price looked low
+              and the product had excellent reviews. The website offered free
+              delivery on orders over $40, so I added socks I did not really need.
+              The order-tracking page said the package would arrive on Friday, but
+              it arrived four days late.
+            </p>
+
+            <p>
+              The jacket looked good, but one sleeve was damaged and the size was
+              too small. I checked the return policy and discovered that customers
+              had to pay the return delivery fee. Customer service offered an
+              exchange, but the larger size was sold out. In the end, I asked for
+              a refund. It took another two weeks for the money to return to my
+              account.
+            </p>
+
+            <p>
+              The original price was attractive, but after the extra socks, the
+              return fee and the time I spent solving the problem, the jacket was
+              not good value for money.
+            </p>
+
+            <div class="store-reply">
+              <strong>StyleBox replied:</strong>
+              We are sorry about the damaged item and delivery delay. We have
+              refunded the return fee and reviewed your case with our delivery
+              partner.
+            </div>
+          </article>
+
+          <div>
+            <div class="question-list" id="review-main-question">
+              <article class="question" data-answer="b">
+                <p>1. What is the main message of Maya’s review?</p>
+                <div class="options">
+                  <label class="option"><input type="radio" name="review-main" value="a">
+                    Online shopping is always cheaper than shopping in person.</label>
+                  <label class="option"><input type="radio" name="review-main" value="b">
+                    A low price can become a poor deal when the order causes extra costs and problems.</label>
+                  <label class="option"><input type="radio" name="review-main" value="c">
+                    StyleBox has the best delivery service in the city.</label>
+                </div>
+              </article>
+            </div>
+
+            <section class="evidence-box">
+              <h3>2. Which four statements are supported by the review?</h3>
+              <p>Select exactly four.</p>
+
+              <div class="evidence-list" id="evidence-list">
+                <label class="evidence-chip">
+                  <input type="checkbox" data-correct="true">
+                  Maya added another product to get free delivery.
+                </label>
+                <label class="evidence-chip">
+                  <input type="checkbox" data-correct="false">
+                  The package arrived earlier than expected.
+                </label>
+                <label class="evidence-chip">
+                  <input type="checkbox" data-correct="true">
+                  The jacket had a problem and did not fit.
+                </label>
+                <label class="evidence-chip">
+                  <input type="checkbox" data-correct="true">
+                  The larger jacket was unavailable.
+                </label>
+                <label class="evidence-chip">
+                  <input type="checkbox" data-correct="false">
+                  Maya received her refund immediately.
+                </label>
+                <label class="evidence-chip">
+                  <input type="checkbox" data-correct="true">
+                  The store later returned the delivery fee.
+                </label>
+                <label class="evidence-chip">
+                  <input type="checkbox" data-correct="false">
+                  Maya decided to keep the damaged jacket.
+                </label>
+              </div>
+            </section>
+
+            <section class="evidence-box">
+              <h3>3. Vocabulary from context</h3>
+
+              <div class="vocab-context-grid" id="vocab-context-grid">
+                <div class="vocab-context-row" data-answer="follow">
+                  <strong>order tracking</strong>
+                  <select>
+                    <option value="">Choose a meaning</option>
+                    <option value="follow">a system for following the location or status of an order</option>
+                    <option value="cancel">a system for cancelling a payment</option>
+                    <option value="compare">a system for comparing prices</option>
+                  </select>
+                </div>
+
+                <div class="vocab-context-row" data-answer="available">
+                  <strong>sold out</strong>
+                  <select>
+                    <option value="">Choose a meaning</option>
+                    <option value="cheap">available at a lower price</option>
+                    <option value="available">no longer available because all items were sold</option>
+                    <option value="damaged">broken during delivery</option>
+                  </select>
+                </div>
+
+                <div class="vocab-context-row" data-answer="rules">
+                  <strong>return policy</strong>
+                  <select>
+                    <option value="">Choose a meaning</option>
+                    <option value="rules">the store’s rules for returning or exchanging products</option>
+                    <option value="discount">a special discount for online customers</option>
+                    <option value="receipt">a digital receipt sent after payment</option>
+                  </select>
+                </div>
+
+                <div class="vocab-context-row" data-answer="money">
+                  <strong>refund</strong>
+                  <select>
+                    <option value="">Choose a meaning</option>
+                    <option value="replace">a replacement product</option>
+                    <option value="money">money returned after a purchase is cancelled or returned</option>
+                    <option value="fee">an extra delivery charge</option>
+                  </select>
+                </div>
+
+                <div class="vocab-context-row" data-answer="worth">
+                  <strong>good value for money</strong>
+                  <select>
+                    <option value="">Choose a meaning</option>
+                    <option value="expensive">more expensive than expected</option>
+                    <option value="worth">worth the amount of money paid</option>
+                    <option value="free">available without payment</option>
+                  </select>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="feedback" id="activity-3-feedback" aria-live="polite"></div>
+
+        <div class="page-navigation">
+          <button class="button secondary" type="button" data-previous>
+            ← Previous
+          </button>
+
+          <div class="right-actions">
+            <button class="button" type="button" id="check-review">
+              Check reading
+            </button>
+            <button class="button pink" type="button" data-next disabled>
+              Next activity →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 4 -->
+      <section class="activity-page" data-page="3"
+        data-title="Smart shopper challenge">
+        <p class="page-kicker">Activity 4 · Transfer & decision-making</p>
+        <h2>Smart shopper challenge</h2>
+
+        <p class="page-intro">
+          Apply the vocabulary and reading ideas to six new situations. Choose the
+          smartest response. Your score shows how well you avoid impulse purchases
+          and hidden costs.
+        </p>
+
+        <div class="decision-layout">
+          <article class="decision-card">
+            <span class="decision-number" id="decision-number">Decision 1 of 6</span>
+            <h3 id="decision-title"></h3>
+            <p id="decision-text"></p>
+            <div class="decision-options" id="decision-options"></div>
+            <div class="decision-feedback" id="decision-feedback" aria-live="polite"></div>
+          </article>
+
+          <aside class="score-card">
+            <h3>Smart shopper score</h3>
+            <div class="smart-score" id="smart-score">0/6</div>
+            <p id="score-message">
+              Read carefully and consider the final cost, not only the advertised price.
+            </p>
+          </aside>
+        </div>
+
+        <div class="completion-panel" id="completion-panel">
+          <h3 id="completion-title">Challenge complete!</h3>
+          <p id="completion-text"></p>
+
+          <div class="completion-actions">
+            <button class="button secondary" type="button" id="restart-activity">
+              Start again
+            </button>
+            <a class="button pink" href="../../practice-hub/">
+              Return to Practice Hub
+            </a>
+          </div>
+        </div>
+
+        <div class="page-navigation" id="final-navigation">
+          <button class="button secondary" type="button" data-previous>
+            ← Previous
+          </button>
+          <div class="right-actions"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Teacher Loram · Vocabulary & Reading Application · Shop This Way
+    </div>
+  </footer>
+
+  <script>
+    const pages = [...document.querySelectorAll(".activity-page")];
+    const pageTitles = pages.map((page) => page.dataset.title);
+    let currentPage = 0;
+
+    function updatePageInterface() {
+      pages.forEach((page, index) => {
+        page.classList.toggle("active", index === currentPage);
+      });
+
+      document.getElementById("page-label").textContent =
+        `${currentPage + 1} of ${pages.length}`;
+      document.getElementById("page-name").textContent =
+        pageTitles[currentPage];
+      document.getElementById("progress-bar").style.width =
+        `${((currentPage + 1) / pages.length) * 100}%`;
+
+      window.scrollTo({
+        top: document.querySelector(".page-shell").offsetTop - 102,
+        behavior: "smooth"
+      });
+    }
+
+    document.querySelectorAll("[data-next]").forEach((button) => {
+      button.addEventListener("click", () => {
+        if (currentPage < pages.length - 1) {
+          currentPage += 1;
+          updatePageInterface();
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-previous]").forEach((button) => {
+      button.addEventListener("click", () => {
+        if (currentPage > 0) {
+          currentPage -= 1;
+          updatePageInterface();
+        }
+      });
+    });
+
+    // ---------------------------------------------------------------
+    // Activity 1 — Store mission
+    // ---------------------------------------------------------------
+    const missions = [
+      {
+        title: "The jeans look good, but the customer wants to try them on.",
+        text: "Where should they go?",
+        answer: "fitting-room",
+        feedback: "Correct: try something on in the fitting room."
+      },
+      {
+        title: "A lamp arrived damaged and the customer wants their money back.",
+        text: "Where should they ask for a refund?",
+        answer: "service-desk",
+        feedback: "Correct: ask for a refund at the customer service desk."
+      },
+      {
+        title: "The customer has only two items and wants to scan and pay alone.",
+        text: "Which area is the best choice?",
+        answer: "self-checkout",
+        feedback: "Correct: scan and pay for the items at the self-checkout."
+      },
+      {
+        title: "A customer wants a fresh loaf of bread.",
+        text: "Which section should they visit?",
+        answer: "bakery",
+        feedback: "Correct: buy fresh bread at the bakery."
+      },
+      {
+        title: "A customer needs medicine for a headache.",
+        text: "Which section should they visit?",
+        answer: "pharmacy",
+        feedback: "Correct: buy medicine at the pharmacy."
+      },
+      {
+        title: "A customer is looking for a phone charger.",
+        text: "Where should they go?",
+        answer: "electronics",
+        feedback: "Correct: look for a charger in the electronics section."
+      },
+      {
+        title: "The customer has finished shopping and a cashier will take the payment.",
+        text: "Where should they go?",
+        answer: "checkout",
+        feedback: "Correct: pay for the shopping at the checkout."
+      },
+      {
+        title: "A customer wants to find pasta and tomato sauce.",
+        text: "Where will they look?",
+        answer: "aisle",
+        feedback: "Correct: look for products in the correct aisle."
+      }
+    ];
+
+    let missionIndex = 0;
+    const missionButtons = [...document.querySelectorAll(".directory-button")];
+    const missionTitle = document.getElementById("mission-title");
+    const missionText = document.getElementById("mission-text");
+    const missionFeedback = document.getElementById("mission-feedback");
+    const missionProgress = document.getElementById("mission-progress");
+
+    missions.forEach(() => {
+      const dot = document.createElement("span");
+      dot.className = "mission-dot";
+      missionProgress.appendChild(dot);
+    });
+
+    function renderMission() {
+      const mission = missions[missionIndex];
+
+      document.getElementById("mission-step").textContent =
+        `Mission ${missionIndex + 1} of ${missions.length}`;
+      missionTitle.textContent = mission.title;
+      missionText.textContent = mission.text;
+      missionFeedback.textContent = "";
+
+      missionButtons.forEach((button) => {
+        button.disabled = false;
+        button.classList.remove("correct-choice", "wrong-choice");
+      });
+
+      [...missionProgress.children].forEach((dot, index) => {
+        dot.classList.toggle("complete", index < missionIndex);
+      });
+    }
+
+    missionButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const mission = missions[missionIndex];
+
+        if (button.dataset.location !== mission.answer) {
+          button.classList.add("wrong-choice");
+          missionFeedback.style.color = "var(--pink-soft)";
+          missionFeedback.textContent =
+            "Not this place. Read the situation again and try another location.";
+          return;
+        }
+
+        button.classList.add("correct-choice");
+        missionFeedback.style.color = "var(--green)";
+        missionFeedback.textContent = mission.feedback;
+
+        missionButtons.forEach((item) => {
+          item.disabled = true;
+        });
+
+        setTimeout(() => {
+          missionIndex += 1;
+
+          if (missionIndex < missions.length) {
+            renderMission();
+          } else {
+            [...missionProgress.children].forEach((dot) => {
+              dot.classList.add("complete");
+            });
+
+            document.getElementById("mission-step").textContent =
+              "All 8 missions complete";
+            missionTitle.textContent = "You can navigate the store!";
+            missionText.textContent =
+              "You applied the new vocabulary to realistic customer needs.";
+            missionFeedback.textContent =
+              "Excellent! You used fitting room, customer service desk, self-checkout, bakery, pharmacy, electronics section, checkout and aisle.";
+            document.querySelector('[data-page="0"] [data-next]').disabled = false;
+          }
+        }, 850);
+      });
+    });
+
+    // ---------------------------------------------------------------
+    // Generic question checker
+    // ---------------------------------------------------------------
+    function checkRadioQuestions(questionSelector, feedbackId, nextSelector) {
+      const questions = [...document.querySelectorAll(questionSelector)];
+      const feedback = document.getElementById(feedbackId);
+      const unanswered = questions.some(
+        (question) => !question.querySelector('input[type="radio"]:checked')
+      );
+
+      questions.forEach((question) => {
+        question.querySelectorAll(".option").forEach((option) => {
+          option.classList.remove("correct", "incorrect");
+        });
+      });
+
+      if (unanswered) {
+        feedback.className = "feedback";
+        feedback.textContent = "Answer every question before checking.";
+        return false;
+      }
+
+      let allCorrect = true;
+
+      questions.forEach((question) => {
+        const selected = question.querySelector('input[type="radio"]:checked');
+
+        if (selected.value === question.dataset.answer) {
+          selected.closest(".option").classList.add("correct");
+        } else {
+          selected.closest(".option").classList.add("incorrect");
+          allCorrect = false;
+        }
+      });
+
+      if (!allCorrect) {
+        feedback.className = "feedback";
+        feedback.textContent =
+          "Some answers need another look. Use the information in the text or document.";
+        return false;
+      }
+
+      feedback.className = "feedback success";
+      feedback.textContent = "Excellent! All answers are correct.";
+
+      questions.forEach((question) => {
+        question.querySelectorAll("input").forEach((input) => {
+          input.disabled = true;
+        });
+
+        const correctInput =
+          question.querySelector(`input[value="${question.dataset.answer}"]`);
+        correctInput.closest(".option").classList.add("correct");
+      });
+
+      document.querySelector(nextSelector).disabled = false;
+      return true;
+    }
+
+    document.getElementById("check-receipt").addEventListener("click", () => {
+      const complete = checkRadioQuestions(
+        "#receipt-questions .question",
+        "activity-2-feedback",
+        '[data-page="1"] [data-next]'
+      );
+
+      if (complete) {
+        document.getElementById("check-receipt").disabled = true;
+      }
+    });
+
+    // ---------------------------------------------------------------
+    // Activity 3 — Customer review
+    // ---------------------------------------------------------------
+    const vocabRows = [...document.querySelectorAll(".vocab-context-row")];
+    const evidenceChecks = [...document.querySelectorAll("#evidence-list input")];
+
+    document.getElementById("check-review").addEventListener("click", () => {
+      const feedback = document.getElementById("activity-3-feedback");
+      const mainQuestion =
+        document.querySelector("#review-main-question .question");
+      const mainSelected =
+        mainQuestion.querySelector('input[type="radio"]:checked');
+
+      const selectedEvidence = evidenceChecks.filter((input) => input.checked);
+      const vocabIncomplete = vocabRows.some(
+        (row) => !row.querySelector("select").value
+      );
+
+      mainQuestion.querySelectorAll(".option").forEach((option) => {
+        option.classList.remove("correct", "incorrect");
+      });
+
+      vocabRows.forEach((row) => {
+        row.classList.remove("correct", "incorrect");
+      });
+
+      if (!mainSelected || selectedEvidence.length !== 4 || vocabIncomplete) {
+        feedback.className = "feedback";
+        feedback.textContent =
+          "Choose the main idea, select exactly four supported statements and complete all vocabulary meanings.";
+        return;
+      }
+
+      const mainCorrect = mainSelected.value === mainQuestion.dataset.answer;
+
+      if (mainCorrect) {
+        mainSelected.closest(".option").classList.add("correct");
+      } else {
+        mainSelected.closest(".option").classList.add("incorrect");
+      }
+
+      const evidenceCorrect = evidenceChecks.every((input) =>
+        input.checked === (input.dataset.correct === "true")
+      );
+
+      let vocabCorrect = true;
+
+      vocabRows.forEach((row) => {
+        const correct = row.querySelector("select").value === row.dataset.answer;
+        row.classList.add(correct ? "correct" : "incorrect");
+
+        if (!correct) {
+          vocabCorrect = false;
+        }
+      });
+
+      if (!mainCorrect || !evidenceCorrect || !vocabCorrect) {
+        feedback.className = "feedback";
+        feedback.textContent =
+          "Try again. Check what the review explicitly says and use the surrounding sentences to infer vocabulary.";
+        return;
+      }
+
+      feedback.className = "feedback success";
+      feedback.textContent =
+        "Excellent reading! You identified the argument, supported evidence and new vocabulary.";
+      document.getElementById("check-review").disabled = true;
+      document.querySelector('[data-page="2"] [data-next]').disabled = false;
+
+      mainQuestion.querySelectorAll("input").forEach((input) => {
+        input.disabled = true;
+      });
+
+      evidenceChecks.forEach((input) => {
+        input.disabled = true;
+      });
+
+      vocabRows.forEach((row) => {
+        row.querySelector("select").disabled = true;
+      });
+    });
+
+    // ---------------------------------------------------------------
+    // Activity 4 — Smart shopper challenge
+    // ---------------------------------------------------------------
+    const decisions = [
+      {
+        title: "A jacket is 50% off, but you do not need a jacket.",
+        text: "What is the smartest response?",
+        options: [
+          "Buy it because the discount is large.",
+          "Ask whether you would buy it at the full price and leave it if the answer is no.",
+          "Buy two because the second one may be useful later."
+        ],
+        answer: 1,
+        feedback: "Smart choice: avoid an impulse purchase just because something is on sale."
+      },
+      {
+        title: "An online store has the lowest product price, but it adds a high delivery fee.",
+        text: "What should you do before paying?",
+        options: [
+          "Compare the final total with other stores.",
+          "Ignore the delivery fee because the product price is low.",
+          "Add extra items that you do not need."
+        ],
+        answer: 0,
+        feedback: "Smart choice: compare the final price, including every fee."
+      },
+      {
+        title: "The shoes you bought are too small.",
+        text: "What is the best next step?",
+        options: [
+          "Throw them away.",
+          "Keep the receipt and ask for an exchange.",
+          "Wear them until they become comfortable."
+        ],
+        answer: 1,
+        feedback: "Smart choice: keep the receipt and check the exchange policy."
+      },
+      {
+        title: "You are hungry before going to the grocery store.",
+        text: "What can reduce unnecessary purchases?",
+        options: [
+          "Go immediately and look at every aisle.",
+          "Eat first and take a shopping list.",
+          "Buy the first products you see."
+        ],
+        answer: 1,
+        feedback: "Smart choice: eat first and stick to a shopping list."
+      },
+      {
+        title: "The product you want is out of stock.",
+        text: "What is a practical response?",
+        options: [
+          "Ask when it will be available again or compare an alternative.",
+          "Buy the most expensive product automatically.",
+          "Pay for the unavailable item anyway."
+        ],
+        answer: 0,
+        feedback: "Smart choice: ask about restocking or compare a suitable alternative."
+      },
+      {
+        title: "A website says, “Only two left!”",
+        text: "What should you do before buying?",
+        options: [
+          "Buy immediately because the message creates urgency.",
+          "Check whether you need it, read reviews and compare the price.",
+          "Buy it and decide later."
+        ],
+        answer: 1,
+        feedback: "Smart choice: pause before an urgency message causes an impulse purchase."
+      }
+    ];
+
+    let decisionIndex = 0;
+    let smartScore = 0;
+    const decisionTitle = document.getElementById("decision-title");
+    const decisionText = document.getElementById("decision-text");
+    const decisionOptions = document.getElementById("decision-options");
+    const decisionFeedback = document.getElementById("decision-feedback");
+
+    function renderDecision() {
+      const decision = decisions[decisionIndex];
+
+      document.getElementById("decision-number").textContent =
+        `Decision ${decisionIndex + 1} of ${decisions.length}`;
+      decisionTitle.textContent = decision.title;
+      decisionText.textContent = decision.text;
+      decisionFeedback.textContent = "";
+      decisionOptions.innerHTML = "";
+
+      decision.options.forEach((optionText, optionIndex) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "decision-button";
+        button.textContent = optionText;
+
+        button.addEventListener("click", () => {
+          const buttons = [...decisionOptions.querySelectorAll(".decision-button")];
+
+          buttons.forEach((item) => {
+            item.disabled = true;
+          });
+
+          if (optionIndex === decision.answer) {
+            button.classList.add("correct-choice");
+            smartScore += 1;
+          } else {
+            button.classList.add("wrong-choice");
+            buttons[decision.answer].classList.add("correct-choice");
+          }
+
+          decisionFeedback.textContent = decision.feedback;
+          document.getElementById("smart-score").textContent =
+            `${smartScore}/${decisions.length}`;
+
+          setTimeout(() => {
+            decisionIndex += 1;
+
+            if (decisionIndex < decisions.length) {
+              renderDecision();
+            } else {
+              finishChallenge();
+            }
+          }, 1250);
+        });
+
+        decisionOptions.appendChild(button);
+      });
+    }
+
+    function finishChallenge() {
+      document.getElementById("decision-number").textContent =
+        "All 6 decisions complete";
+      decisionTitle.textContent = "Your smart-shopping profile";
+      decisionText.textContent =
+        "You applied the new vocabulary to realistic shopping decisions.";
+      decisionOptions.innerHTML = "";
+      decisionFeedback.textContent = "";
+
+      const completionPanel = document.getElementById("completion-panel");
+      const title = document.getElementById("completion-title");
+      const text = document.getElementById("completion-text");
+      const scoreMessage = document.getElementById("score-message");
+
+      if (smartScore === 6) {
+        title.textContent = "Excellent smart shopper!";
+        text.textContent =
+          "You considered the final price, return policy, real need and hidden shopping pressure in every situation.";
+        scoreMessage.textContent =
+          "You consistently avoided impulse purchases and hidden costs.";
+      } else if (smartScore >= 4) {
+        title.textContent = "Strong shopping decisions!";
+        text.textContent =
+          "You made several careful decisions. Review the situations where urgency or discounts influenced the choice.";
+        scoreMessage.textContent =
+          "You usually shop strategically, with a few areas to review.";
+      } else {
+        title.textContent = "Pause before you purchase!";
+        text.textContent =
+          "Review the difference between a low advertised price and good value for money.";
+        scoreMessage.textContent =
+          "Focus on comparing final costs, keeping receipts and avoiding impulse purchases.";
+      }
+
+      completionPanel.classList.add("show");
+      document.getElementById("final-navigation").style.display = "none";
+      document.getElementById("page-label").textContent = "4 of 4 · Complete";
+      document.getElementById("page-name").textContent = "Review finished";
+
+      completionPanel.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    }
+
+    document.getElementById("restart-activity").addEventListener("click", () => {
+      window.location.reload();
+    });
+
+    renderMission();
+    renderDecision();
+    updatePageInterface();
+  </script>
+</body>
+</html>

@@ -1214,3 +1214,8 @@ h3 {
 .activity-card.jobs-card {
   border-top: 7px solid var(--green-strong);
 }
+
+
+.activity-card.shopping-card {
+  border-top: 7px solid var(--pink);
+}
