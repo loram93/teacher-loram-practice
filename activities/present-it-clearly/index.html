@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An A2 professional presentation activity based on a BBC Learning English video.">
+  <title>Present It Clearly | Teacher Loram</title>
+  <link rel="icon" href="../../assets/img/teacher-loram-logo.png">
+  <link rel="stylesheet" href="assets/activity.css">
+</head>
+<body data-page="video">
+
+  <header class="activity-header">
+    <div class="container header-inner">
+      <a class="logo" href="../../" aria-label="Teacher Loram home">
+        <img src="../../assets/img/teacher-loram-logo.png" alt="Teacher Loram">
+      </a>
+
+      <nav class="header-links" aria-label="Activity navigation">
+        <a class="header-link" href="../../practice-hub/">← Practice Hub</a>
+        <a class="header-link" href="../../">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="course-bar">
+    <div class="container course-bar-inner">
+      <span class="step-counter" id="step-counter">Step 1 of 7</span>
+      <div class="progress-track" aria-label="Activity progress">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <span class="saved-status" id="saved-status">Progress saved locally</span>
+    </div>
+  </div>
+
+  <main class="page-main">
+    <section class="container page-hero">
+      <div>
+        <span class="eyebrow">A2 Professional English</span>
+        <h1>Present It Clearly</h1>
+        <p class="lead">
+          Learn a small set of useful presentation phrases and use them to give
+          a clear 45–60-second professional presentation about a simple workplace idea.
+        </p>
+
+        <div class="skill-tags">
+          <span>Opening a presentation</span>
+          <span>Organizing ideas</span>
+          <span>Describing benefits</span>
+          <span>Audio recording</span>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-shell">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/1afHeCHquf0?rel=0"
+            title="Opening a presentation — BBC Learning English"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen></iframe>
+        </div>
+        <div class="video-caption">
+          <p>BBC Learning English — Opening a presentation</p>
+          <a href="https://www.youtube.com/watch?v=1afHeCHquf0"
+            target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container page-card">
+      <div class="section-intro">
+        <div>
+          <span class="eyebrow">Watch for the main idea</span>
+          <h2>Understanding the situation</h2>
+        </div>
+        <p>
+          Watch once without pausing. Focus on Anna's professional situation,
+          how she feels and what makes her presentation clearer.
+        </p>
+      </div>
+
+      <div class="question-list">
+          <article class="question"
+            data-name="video1" data-answer="a">
+            <div class="question-header">
+              <span class="question-number">1</span>
+              <p class="question-title">What is Anna preparing to do?</p>
+            </div>
+            <div class="options">
+              <label class="option">
+                <input type="radio" name="video1" value="a">
+                <span>Present a new product.</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="video1" value="b">
+                <span>Interview a new employee.</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="video1" value="c">
+                <span>Organize a company party.</span>
+              </label>
+            </div>
+            <div class="feedback"><strong>Correct:</strong> Anna is preparing to present a new product. The professional situation gives a clear reason for using presentation language.</div>
+          </article>
+          <article class="question"
+            data-name="video2" data-answer="b">
+            <div class="question-header">
+              <span class="question-number">2</span>
+              <p class="question-title">How does Anna feel before the presentation?</p>
+            </div>
+            <div class="options">
+              <label class="option">
+                <input type="radio" name="video2" value="a">
+                <span>Bored and uninterested.</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="video2" value="b">
+                <span>Nervous and worried.</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="video2" value="c">
+                <span>Angry with the audience.</span>
+              </label>
+            </div>
+            <div class="feedback"><strong>Correct:</strong> Anna feels nervous. The video shows that a simple structure can help a speaker feel more prepared and confident.</div>
+          </article>
+          <article class="question"
+            data-name="video3" data-answer="c">
+            <div class="question-header">
+              <span class="question-number">3</span>
+              <p class="question-title">What helps Anna make the opening clearer?</p>
+            </div>
+            <div class="options">
+              <label class="option">
+                <input type="radio" name="video3" value="a">
+                <span>Speaking as fast as possible.</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="video3" value="b">
+                <span>Using longer and more technical words.</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="video3" value="c">
+                <span>Using phrases that organize the presentation.</span>
+              </label>
+            </div>
+            <div class="feedback"><strong>Correct:</strong> Anna uses signposting phrases such as <em>Today I'm going to…</em>, <em>I'll start by…</em> and <em>Finally…</em>. These phrases tell the audience what is coming next.</div>
+          </article>
+      </div>
+
+      <div class="score-summary" id="score-summary"></div>
+      <div class="section-message" id="section-message" aria-live="polite"></div>
+
+      <div class="page-actions">
+        <button class="button secondary" type="button" data-restart>Start again</button>
+        <div class="action-group">
+          <button class="button green" type="button" id="check-answers">
+            Check answers
+          </button>
+          <a class="button pink disabled" id="next-page" href="vocabulary.html">
+            Next: useful vocabulary →
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Teacher Loram · A2 Professional Presentation Practice
+    </div>
+  </footer>
+  <script src="assets/activity.js"></script>
+</body>
+</html>

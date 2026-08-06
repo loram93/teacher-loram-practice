@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Record and self-assess a short A2 professional presentation.">
+  <title>Record Your Presentation | Teacher Loram</title>
+  <link rel="icon" href="../../assets/img/teacher-loram-logo.png">
+  <link rel="stylesheet" href="assets/activity.css">
+</head>
+<body data-page="record">
+
+  <header class="activity-header">
+    <div class="container header-inner">
+      <a class="logo" href="../../" aria-label="Teacher Loram home">
+        <img src="../../assets/img/teacher-loram-logo.png" alt="Teacher Loram">
+      </a>
+
+      <nav class="header-links" aria-label="Activity navigation">
+        <a class="header-link" href="../../practice-hub/">← Practice Hub</a>
+        <a class="header-link" href="../../">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="course-bar">
+    <div class="container course-bar-inner">
+      <span class="step-counter" id="step-counter">Step 1 of 7</span>
+      <div class="progress-track" aria-label="Activity progress">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <span class="saved-status" id="saved-status">Progress saved locally</span>
+    </div>
+  </div>
+
+  <main class="page-main">
+    <section class="container">
+      <div class="section-intro">
+        <div>
+          <span class="eyebrow">Step 7</span>
+          <h1>Record Your Presentation</h1>
+        </div>
+        <p>
+          Practise once, then record a 45–60-second presentation. Focus on clear
+          organization, useful chunks and intelligible speech.
+        </p>
+      </div>
+
+      <section class="page-card">
+        <div class="record-layout">
+          <div class="record-card">
+            <h3>Your script</h3>
+            <div class="record-script" id="record-script"></div>
+
+            <div class="record-actions">
+              <button class="button pink" type="button" id="start-recording">
+                ● Start recording
+              </button>
+              <button class="button secondary" type="button"
+                id="stop-recording" disabled>Stop</button>
+              <span class="timer" id="timer">00:00</span>
+              <span class="record-status" id="record-status">Ready</span>
+            </div>
+
+            <audio id="audio-playback" controls></audio>
+
+            <p class="lead" style="font-size:.92rem;">
+              The audio stays in your browser and is not uploaded. When recording
+              is unavailable, use your phone recorder and complete the checklist.
+            </p>
+          </div>
+
+          <div class="checklist-card">
+            <h3>Self-assessment</h3>
+            <p class="lead" style="font-size:.92rem; margin-top:.5rem;">
+              Listen to your recording and check each point honestly.
+            </p>
+
+            <div class="checklist">
+            <label class="check-item">
+              <input type="checkbox" class="self-check" data-index="0">
+              <span>I recorded the presentation at least once.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="self-check" data-index="1">
+              <span>I introduced my topic clearly.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="self-check" data-index="2">
+              <span>I used first, next and finally.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="self-check" data-index="3">
+              <span>I explained the problem.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="self-check" data-index="4">
+              <span>I presented my solution.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="self-check" data-index="5">
+              <span>I mentioned two benefits.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="self-check" data-index="6">
+              <span>I finished with thanks and an invitation for questions.</span>
+            </label>
+            </div>
+
+            <p id="check-progress"
+              style="color:var(--green-strong); font-weight:850; margin-top:1rem;">
+              0/7 points checked
+            </p>
+
+            <button class="button green" type="button"
+              id="finish-activity" disabled>
+              Complete the activity
+            </button>
+          </div>
+        </div>
+
+        <div class="completion-panel" id="completion-panel">
+          <h3>Presentation complete!</h3>
+          <p>
+            You created a short professional presentation with a clear beginning,
+            middle and ending. Repeat the recording later and try to use the same
+            chunks with a different workplace idea.
+          </p>
+
+          <p><strong>Controlled-practice score: <span id="final-score">0/31</span></strong></p>
+
+          <div class="breakdown">
+            <div><strong id="video-score">0/3</strong><span>Video</span></div>
+            <div><strong id="vocabulary-score">0/8</strong><span>Vocabulary</span></div>
+            <div><strong id="order-score">0/7</strong><span>Order</span></div>
+            <div><strong id="chunks-score">0/7</strong><span>Chunks</span></div>
+            <div><strong id="language-score">0/6</strong><span>Clear language</span></div>
+          </div>
+
+          <div class="page-actions">
+            <button class="button secondary" type="button" data-restart>
+              Restart activity
+            </button>
+            <a class="button pink" href="../../practice-hub/">
+              Return to Practice Hub
+            </a>
+          </div>
+        </div>
+
+        <div class="page-actions">
+          <a class="button secondary" href="plan.html">← Edit my plan</a>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Teacher Loram · A2 Professional Presentation Practice
+    </div>
+  </footer>
+  <script src="assets/activity.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Put a simple professional presentation in a clear order.">
+  <title>Build the Presentation | Teacher Loram</title>
+  <link rel="icon" href="../../assets/img/teacher-loram-logo.png">
+  <link rel="stylesheet" href="assets/activity.css">
+</head>
+<body data-page="order">
+
+  <header class="activity-header">
+    <div class="container header-inner">
+      <a class="logo" href="../../" aria-label="Teacher Loram home">
+        <img src="../../assets/img/teacher-loram-logo.png" alt="Teacher Loram">
+      </a>
+
+      <nav class="header-links" aria-label="Activity navigation">
+        <a class="header-link" href="../../practice-hub/">← Practice Hub</a>
+        <a class="header-link" href="../../">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="course-bar">
+    <div class="container course-bar-inner">
+      <span class="step-counter" id="step-counter">Step 1 of 7</span>
+      <div class="progress-track" aria-label="Activity progress">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <span class="saved-status" id="saved-status">Progress saved locally</span>
+    </div>
+  </div>
+
+  <main class="page-main">
+    <section class="container">
+      <div class="section-intro">
+        <div>
+          <span class="eyebrow">Step 3</span>
+          <h1>Build the Presentation</h1>
+        </div>
+        <p>
+          Select the lines in the order you want to say them. A clear presentation
+          needs an opening, an organized middle and a polite ending.
+        </p>
+      </div>
+
+      <section class="page-card">
+        <div class="sequence-layout">
+          <div class="sequence-bank">
+            <h3>Choose the lines</h3>
+            <div class="sequence-list" id="sequence-bank">
+            <button class="sequence-item" type="button"
+              data-id="final">Finally, I'll show you the benefits.</button>
+            <button class="sequence-item" type="button"
+              data-id="greeting">Good morning, everyone.</button>
+            <button class="sequence-item" type="button"
+              data-id="questions">Do you have any questions?</button>
+            <button class="sequence-item" type="button"
+              data-id="next">Next, let's look at how it works.</button>
+            <button class="sequence-item" type="button"
+              data-id="topic">Today, I'm going to talk about my idea.</button>
+            <button class="sequence-item" type="button"
+              data-id="thanks">Thank you for listening.</button>
+            <button class="sequence-item" type="button"
+              data-id="first">First, I'll explain the problem.</button>
+            </div>
+          </div>
+
+          <div class="sequence-answer">
+            <h3>Your presentation order</h3>
+            <div class="sequence-list" id="sequence-answer"></div>
+          </div>
+        </div>
+
+        <div class="feedback" id="sequence-feedback"></div>
+        <div class="score-summary" id="score-summary"></div>
+        <div class="section-message" id="section-message" aria-live="polite"></div>
+
+        <div class="page-actions">
+          <a class="button secondary" href="vocabulary.html">← Vocabulary</a>
+          <div class="action-group">
+            <button class="button secondary" type="button" id="undo-sequence">
+              Undo last
+            </button>
+            <button class="button secondary" type="button" id="reset-sequence">
+              Reset
+            </button>
+            <button class="button green" type="button" id="check-sequence">
+              Check order
+            </button>
+            <a class="button pink disabled" id="next-page" href="chunks.html">
+              Next: complete the chunks →
+            </a>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Teacher Loram · A2 Professional Presentation Practice
+    </div>
+  </footer>
+  <script src="assets/activity.js"></script>
+</body>
+</html>
