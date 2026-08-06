@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Practise pausing, sentence stress and information chunking with timestamped extracts.">
+  <title>Pronunciation and Academic Delivery | Teacher Loram</title>
+  <link rel="icon" href="../../assets/img/teacher-loram-logo.png">
+  <link rel="stylesheet" href="assets/activity.css">
+</head>
+<body data-page="delivery">
+
+  <header class="activity-header">
+    <div class="container header-inner">
+      <a class="logo" href="../../" aria-label="Teacher Loram home">
+        <img src="../../assets/img/teacher-loram-logo.png" alt="Teacher Loram">
+      </a>
+
+      <nav class="header-links" aria-label="Activity navigation">
+        <a class="header-link" href="../../practice-hub/">← Practice Hub</a>
+        <a class="header-link" href="../../">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="course-bar">
+    <div class="container course-bar-inner">
+      <span class="step-counter" id="step-counter">Step 1 of 10</span>
+      <div class="progress-track" aria-label="Activity progress">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <span class="saved-status" id="saved-status">Progress saved locally</span>
+    </div>
+  </div>
+
+  <main class="page-main">
+    <section class="container page-hero">
+      <div>
+        <span class="eyebrow">Step 8</span>
+        <h1>Pronunciation and Academic Delivery</h1>
+        <p class="lead">
+          Long technical sentences become easier to follow when they are divided
+          into information units. Practise pausing, sentence stress and contrast
+          rather than trying to imitate every sound.
+        </p>
+
+        <div class="notice-grid">
+          <div class="notice-card">
+            <strong>Pause between functions</strong>
+            <span>Separate identity, purpose, method, result and implication.</span>
+          </div>
+          <div class="notice-card">
+            <strong>Stress the scientific contrast</strong>
+            <span>Highlight terms such as hydrostatic versus wet delay.</span>
+          </div>
+          <div class="notice-card">
+            <strong>Slow down before numbers</strong>
+            <span>Give dates, units and station identifiers extra space.</span>
+          </div>
+          <div class="notice-card">
+            <strong>Reduce support words</strong>
+            <span>Keep content words clear while allowing natural reductions around them.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-shell">
+          <div id="video-player" aria-label="YouTube video player"></div>
+        </div>
+        <div class="video-caption">
+          <p>Use the timestamp buttons below to play short extracts.</p>
+          <a href="https://www.youtube.com/watch?v=ie_QU3On0_E"
+            target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container page-card">
+      <div class="clip-toolbar">
+        <label for="playback-speed">Clip speed:</label>
+        <select id="playback-speed">
+          <option value="0.75">0.75× — slower practice</option>
+          <option value="1" selected>1× — original speed</option>
+        </select>
+        <span id="shadow-progress"
+          style="color:var(--green-strong);font-weight:850;">
+          0/5 extracts practised
+        </span>
+      </div>
+
+      <div class="shadow-list">
+        <article class="shadow-card">
+          <button class="clip-button" type="button"
+            data-start="3" data-end="18">▶ 00:03</button>
+          <div>
+            <span class="shadow-line">“Hi, I’m Angeline Moore… and I’m here to give you a brief tour of the troposphere Earth Science Data Record.”</span>
+            <span class="shadow-focus">Pause after your name and role. Stress BRIEF TOUR and TROPOSPHERE.</span>
+          </div>
+          <label class="shadow-check">
+            <input type="checkbox" class="shadow-done"> Practised
+          </label>
+        </article>
+        <article class="shadow-card">
+          <button class="clip-button" type="button"
+            data-start="24" data-end="43">▶ 00:24</button>
+          <div>
+            <span class="shadow-line">“What we’re really doing is measuring very accurately the amount of time it takes for signals to travel…”</span>
+            <span class="shadow-focus">Chunk after DOING and ACCURATELY. Do not rush the relative clause.</span>
+          </div>
+          <label class="shadow-check">
+            <input type="checkbox" class="shadow-done"> Practised
+          </label>
+        </article>
+        <article class="shadow-card">
+          <button class="clip-button" type="button"
+            data-start="52" data-end="74">▶ 00:52</button>
+          <div>
+            <span class="shadow-line">“The total troposphere delay can be further broken down into two pieces: one hydrostatic, or dry, delay, and also a wet delay.”</span>
+            <span class="shadow-focus">Use contrastive stress on HYDROSTATIC / DRY and WET.</span>
+          </div>
+          <label class="shadow-check">
+            <input type="checkbox" class="shadow-done"> Practised
+          </label>
+        </article>
+        <article class="shadow-card">
+          <button class="clip-button" type="button"
+            data-start="127" data-end="148">▶ 02:07</button>
+          <div>
+            <span class="shadow-line">“If you’re interested in obtaining the troposphere products from our project website…”</span>
+            <span class="shadow-focus">Stress INTERESTED, OBTAINING and PRODUCTS. Pause before the archive instructions.</span>
+          </div>
+          <label class="shadow-check">
+            <input type="checkbox" class="shadow-done"> Practised
+          </label>
+        </article>
+        <article class="shadow-card">
+          <button class="clip-button" type="button"
+            data-start="319" data-end="343">▶ 05:19</button>
+          <div>
+            <span class="shadow-line">“This is an example of a very long time series back into 1994…”</span>
+            <span class="shadow-focus">Pause after EXAMPLE and 1994. Stress the contrast between the two records.</span>
+          </div>
+          <label class="shadow-check">
+            <input type="checkbox" class="shadow-done"> Practised
+          </label>
+        </article>
+      </div>
+
+      <div class="recorder">
+        <h3>Optional browser recording</h3>
+        <p>
+          Record one or more extracts and compare your pauses, stressed words and
+          clarity. The audio stays in this browser and is not uploaded.
+        </p>
+
+        <div class="recorder-actions">
+          <button class="button pink" type="button" id="start-recording">
+            ● Start recording
+          </button>
+          <button class="button secondary" type="button"
+            id="stop-recording" disabled>Stop</button>
+          <span class="record-status" id="record-status">Ready</span>
+        </div>
+
+        <audio id="audio-playback" controls></audio>
+      </div>
+
+      <div class="score-summary" id="score-summary"></div>
+
+      <div class="page-actions">
+        <a class="button secondary" href="precision.html">← Precision</a>
+        <div class="action-group">
+          <button class="button green" type="button"
+            id="complete-delivery" disabled>
+            Complete delivery practice
+          </button>
+          <a class="button pink disabled" id="next-page" href="plan.html">
+            Next: build your presentation →
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Teacher Loram · Academic Presentation Practice · GNSS &amp; Troposphere
+    </div>
+  </footer>
+  <script src="assets/activity.js"></script>
+</body>
+</html>

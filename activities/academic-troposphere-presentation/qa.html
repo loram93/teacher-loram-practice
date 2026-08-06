@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Prepare and record two academic answers about method, limitations, sensitivity or applications.">
+  <title>Academic Q&A Practice | Teacher Loram</title>
+  <link rel="icon" href="../../assets/img/teacher-loram-logo.png">
+  <link rel="stylesheet" href="assets/activity.css">
+</head>
+<body data-page="qa">
+
+  <header class="activity-header">
+    <div class="container header-inner">
+      <a class="logo" href="../../" aria-label="Teacher Loram home">
+        <img src="../../assets/img/teacher-loram-logo.png" alt="Teacher Loram">
+      </a>
+
+      <nav class="header-links" aria-label="Activity navigation">
+        <a class="header-link" href="../../practice-hub/">← Practice Hub</a>
+        <a class="header-link" href="../../">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="course-bar">
+    <div class="container course-bar-inner">
+      <span class="step-counter" id="step-counter">Step 1 of 10</span>
+      <div class="progress-track" aria-label="Activity progress">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <span class="saved-status" id="saved-status">Progress saved locally</span>
+    </div>
+  </div>
+
+  <main class="page-main">
+    <section class="container">
+      <div class="section-intro">
+        <div>
+          <span class="eyebrow">Step 10</span>
+          <h1>Academic Q&amp;A Practice</h1>
+        </div>
+        <p>
+          Choose two different questions. Prepare a concise answer using an
+          appropriate response frame, then record both answers together.
+        </p>
+      </div>
+
+      <section class="page-card">
+        <div class="qa-grid">
+          <article class="qa-card">
+            <div class="form-field">
+              <label for="question1">Question 1</label>
+              <select id="question1">
+                <option value="">Choose a question</option>
+              </select>
+            </div>
+
+            <p class="feedback show" id="starter1">
+              Choose a question to see a response starter.
+            </p>
+
+            <div class="form-field">
+              <label for="answer1">Your answer</label>
+              <textarea id="answer1"
+                placeholder="Write a concise 30–45 second answer."></textarea>
+            </div>
+          </article>
+
+          <article class="qa-card">
+            <div class="form-field">
+              <label for="question2">Question 2</label>
+              <select id="question2">
+                <option value="">Choose a question</option>
+              </select>
+            </div>
+
+            <p class="feedback show" id="starter2">
+              Choose a question to see a response starter.
+            </p>
+
+            <div class="form-field">
+              <label for="answer2">Your answer</label>
+              <textarea id="answer2"
+                placeholder="Write a concise 30–45 second answer."></textarea>
+            </div>
+          </article>
+        </div>
+
+        <div class="recorder">
+          <h3>Record the two answers</h3>
+          <p>
+            Give both answers in one recording. The audio stays in your browser
+            and is not uploaded. Recording is optional for technical completion,
+            but strongly recommended.
+          </p>
+
+          <div class="recorder-actions">
+            <button class="button pink" type="button" id="start-recording">
+              ● Start recording
+            </button>
+            <button class="button secondary" type="button"
+              id="stop-recording" disabled>Stop</button>
+            <span class="record-status" id="record-status">Ready</span>
+          </div>
+
+          <audio id="audio-playback" controls></audio>
+        </div>
+
+        <div class="section-message" id="section-message" aria-live="polite"></div>
+
+        <div class="page-actions">
+          <a class="button secondary" href="plan.html">← Edit presentation</a>
+          <div class="action-group">
+            <button class="button green" type="button"
+              id="complete-activity" disabled>
+              Complete the activity
+            </button>
+          </div>
+        </div>
+
+        <div class="final-panel" id="final-panel">
+          <h3>Academic presentation pathway complete!</h3>
+          <p>
+            You analyzed a real technical talk, practised research language,
+            built a presentation scaffold and prepared for academic questions.
+            The next step is to apply the same structure to your actual slides.
+          </p>
+
+          <p><strong>Controlled-practice score:
+            <span id="final-score">0/49</span></strong></p>
+
+          <div class="breakdown">
+            <div><strong id="structure-score">0/10</strong><span>Structure</span></div>
+            <div><strong id="signposting-score">0/8</strong><span>Signposting</span></div>
+            <div><strong id="definitions-score">0/6</strong><span>Definitions</span></div>
+            <div><strong id="process-score">0/7</strong><span>Process</span></div>
+            <div><strong id="visuals-score">0/6</strong><span>Visuals</span></div>
+            <div><strong id="terminology-score">0/6</strong><span>Terminology</span></div>
+            <div><strong id="precision-score">0/6</strong><span>Precision</span></div>
+          </div>
+
+          <div class="page-actions">
+            <button class="button secondary" type="button" data-restart>
+              Restart activity
+            </button>
+            <a class="button pink" href="../../practice-hub/">
+              Return to Practice Hub
+            </a>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Teacher Loram · Academic Presentation Practice · GNSS &amp; Troposphere
+    </div>
+  </footer>
+  <script src="assets/activity.js"></script>
+</body>
+</html>

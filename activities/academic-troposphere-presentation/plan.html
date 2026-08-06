@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Plan a three- to four-minute presentation connected to the student's own tropospheric GNSS research.">
+  <title>Build Your Academic Presentation | Teacher Loram</title>
+  <link rel="icon" href="../../assets/img/teacher-loram-logo.png">
+  <link rel="stylesheet" href="assets/activity.css">
+</head>
+<body data-page="plan">
+
+  <header class="activity-header">
+    <div class="container header-inner">
+      <a class="logo" href="../../" aria-label="Teacher Loram home">
+        <img src="../../assets/img/teacher-loram-logo.png" alt="Teacher Loram">
+      </a>
+
+      <nav class="header-links" aria-label="Activity navigation">
+        <a class="header-link" href="../../practice-hub/">← Practice Hub</a>
+        <a class="header-link" href="../../">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="course-bar">
+    <div class="container course-bar-inner">
+      <span class="step-counter" id="step-counter">Step 1 of 10</span>
+      <div class="progress-track" aria-label="Activity progress">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <span class="saved-status" id="saved-status">Progress saved locally</span>
+    </div>
+  </div>
+
+  <main class="page-main">
+    <section class="container">
+      <div class="section-intro">
+        <div>
+          <span class="eyebrow">Step 9</span>
+          <h1>Build Your Academic Presentation</h1>
+        </div>
+        <p>
+          Plan a three- to four-minute presentation connected to your real work.
+          The scaffold organizes the talk, but you should adapt the wording to
+          your actual data, methods, figures and claims.
+        </p>
+      </div>
+
+      <section class="page-card">
+        <div class="planner-grid">
+          <form class="form-card">
+            <h3>Research content</h3>
+            <div class="form-grid">
+            <div class="form-field">
+              <label for="title">1. Presentation topic or study title</label>
+              <textarea id="title" placeholder="GNSS-derived tropospheric delay over…"></textarea>
+            </div>
+            <div class="form-field">
+              <label for="problem">2. What is the research problem?</label>
+              <textarea id="problem" placeholder="the effect of… on…"></textarea>
+            </div>
+            <div class="form-field">
+              <label for="importance">3. Why is it important?</label>
+              <textarea id="importance" placeholder="it affects positioning / atmospheric analysis / regional monitoring"></textarea>
+            </div>
+            <div class="form-field">
+              <label for="data">4. What data or stations are used?</label>
+              <textarea id="data" placeholder="daily GNSS products from…"></textarea>
+            </div>
+            <div class="form-field">
+              <label for="method">5. What is the main method?</label>
+              <textarea id="method" placeholder="estimate / compare / convert / analyze…"></textarea>
+            </div>
+            <div class="form-field">
+              <label for="visual">6. What will the main figure show?</label>
+              <textarea id="visual" placeholder="a time series / station map / seasonal pattern…"></textarea>
+            </div>
+            <div class="form-field">
+              <label for="result">7. What is the main result?</label>
+              <textarea id="result" placeholder="the analysis indicates that…"></textarea>
+            </div>
+            <div class="form-field">
+              <label for="limitation">8. What is one limitation?</label>
+              <textarea id="limitation" placeholder="limited meteorological observations / data gaps / station distribution…"></textarea>
+            </div>
+            <div class="form-field">
+              <label for="application">9. What is one application or implication?</label>
+              <textarea id="application" placeholder="weather analysis / InSAR correction / precise positioning…"></textarea>
+            </div>
+            </div>
+          </form>
+
+          <aside class="script-card">
+            <h3>Generated presentation scaffold</h3>
+            <p class="lead" style="font-size:.94rem;margin-top:.5rem;">
+              This is a speaking scaffold, not a script to read word for word.
+              Replace generic expressions with the language used in your field.
+            </p>
+            <div class="script-preview" id="script-preview"></div>
+          </aside>
+        </div>
+
+        <div class="score-summary" id="score-summary"></div>
+        <div class="section-message" id="section-message" aria-live="polite"></div>
+
+        <div class="page-actions">
+          <a class="button secondary" href="delivery.html">← Delivery</a>
+          <div class="action-group">
+            <button class="button green" type="button" id="check-plan">
+              Check my plan
+            </button>
+            <a class="button pink disabled" id="next-page" href="qa.html">
+              Next: academic Q&amp;A →
+            </a>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Teacher Loram · Academic Presentation Practice · GNSS &amp; Troposphere
+    </div>
+  </footer>
+  <script src="assets/activity.js"></script>
+</body>
+</html>

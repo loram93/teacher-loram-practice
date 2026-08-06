@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Organize the GNSS troposphere processing explanation into a logical spoken sequence.">
+  <title>Explaining the Scientific Process | Teacher Loram</title>
+  <link rel="icon" href="../../assets/img/teacher-loram-logo.png">
+  <link rel="stylesheet" href="assets/activity.css">
+</head>
+<body data-page="process">
+
+  <header class="activity-header">
+    <div class="container header-inner">
+      <a class="logo" href="../../" aria-label="Teacher Loram home">
+        <img src="../../assets/img/teacher-loram-logo.png" alt="Teacher Loram">
+      </a>
+
+      <nav class="header-links" aria-label="Activity navigation">
+        <a class="header-link" href="../../practice-hub/">← Practice Hub</a>
+        <a class="header-link" href="../../">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="course-bar">
+    <div class="container course-bar-inner">
+      <span class="step-counter" id="step-counter">Step 1 of 10</span>
+      <div class="progress-track" aria-label="Activity progress">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <span class="saved-status" id="saved-status">Progress saved locally</span>
+    </div>
+  </div>
+
+  <main class="page-main">
+    <section class="container">
+      <div class="section-intro">
+        <div>
+          <span class="eyebrow">Step 4</span>
+          <h1>Explaining the Scientific Process</h1>
+        </div>
+        <p>
+          Select the steps in a sequence that an interdisciplinary audience can
+          follow. A strong method explanation makes the measurement problem,
+          correction and derived product explicit.
+        </p>
+      </div>
+
+      <section class="page-card">
+        <div class="sequence-layout">
+          <div class="sequence-bank">
+            <h3>Choose the process steps</h3>
+            <div class="sequence-list">
+            <button class="sequence-item" type="button"
+              data-id="convert">When pressure and temperature measurements are available, convert the wet delay into precipitable water or integrated water vapor.</button>
+            <button class="sequence-item" type="button"
+              data-id="total">Recognize that the measured delay contains both geometric distance and atmospheric effects.</button>
+            <button class="sequence-item" type="button"
+              data-id="signals">Receive GNSS signals that travel from orbiting satellites to the station antenna.</button>
+            <button class="sequence-item" type="button"
+              data-id="subtract">Subtract the estimated tropospheric contribution when determining the geometric component for precise positioning.</button>
+            <button class="sequence-item" type="button"
+              data-id="measure">Measure the signal travel time very accurately.</button>
+            <button class="sequence-item" type="button"
+              data-id="separate">Separate the total tropospheric delay into hydrostatic and wet components.</button>
+            <button class="sequence-item" type="button"
+              data-id="estimate">Estimate how much of the total delay is caused by the troposphere.</button>
+            </div>
+          </div>
+
+          <div class="sequence-answer">
+            <h3>Your method sequence</h3>
+            <div class="sequence-list" id="sequence-answer"></div>
+          </div>
+        </div>
+
+        <div class="feedback" id="sequence-feedback"></div>
+        <div class="score-summary" id="score-summary"></div>
+        <div class="section-message" id="section-message" aria-live="polite"></div>
+
+        <div class="page-actions">
+          <a class="button secondary" href="definitions.html">← Definitions</a>
+          <div class="action-group">
+            <button class="button secondary" type="button" id="undo-sequence">
+              Undo last
+            </button>
+            <button class="button secondary" type="button" id="reset-sequence">
+              Reset
+            </button>
+            <button class="button green" type="button" id="check-sequence">
+              Check sequence
+            </button>
+            <a class="button pink disabled" id="next-page" href="visuals.html">
+              Next: figures and data →
+            </a>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Teacher Loram · Academic Presentation Practice · GNSS &amp; Troposphere
+    </div>
+  </footer>
+  <script src="assets/activity.js"></script>
+</body>
+</html>
